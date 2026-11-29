@@ -40,7 +40,7 @@ export default function MainAppShell() {
 
   return (
     <AppShell
-      className={classes["shell"]}
+      padding="sm"
       header={{ height: HEADER_HEIGHT }}
       navbar={{
         width: 200,
@@ -75,7 +75,7 @@ export default function MainAppShell() {
       <AppShellNavbar className={classes["navbar"]}>
         <NavButtons selectedNav={selectedNav} orientation="vertical" />
       </AppShellNavbar>
-      <AppShellMain>
+      <AppShellMain className={classes["main"]}>
         <div className={classes["content"]}>
           <Outlet />
         </div>
