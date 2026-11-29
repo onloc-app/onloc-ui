@@ -29,6 +29,12 @@ export default function Settings() {
       defaultValue: "true",
       type: SettingType.SWITCH,
     },
+    {
+      key: PreferencesKey.CLUSTER_LOCATIONS,
+      desc: "pages.settings.cluster_locations",
+      defaultValue: "false",
+      type: SettingType.SWITCH,
+    },
   ]
 
   const { data: userPreferences = [], isLoading: isUserPreferencesLoading } =

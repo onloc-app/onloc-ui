@@ -329,6 +329,7 @@
       "globe": "Globe",
       "projection": "Default projection method",
       "map_animations": "Map animations",
+      "cluster_locations": "Cluster locations",
       "map": "Map"
     },
     "profile": {

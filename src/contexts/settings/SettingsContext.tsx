@@ -4,6 +4,7 @@ import { createContext } from "react"
 interface SettingsContextType {
   defaultProjection: MapProjection
   mapAnimations: boolean
+  clusterLocations: boolean
 }
 
 const SettingsContext = createContext<SettingsContextType | null>(null)

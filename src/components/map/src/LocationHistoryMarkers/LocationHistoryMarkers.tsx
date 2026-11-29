@@ -13,6 +13,7 @@ import {
   DirectionLines,
   PastLocationMarker,
 } from "@/components"
+import { useSettings } from "@/hooks/useSettings"
 
 interface LocationHistoryMarkersProps {
   clusters: (ClusterFeature<AnyProps> | PointFeature<AnyProps>)[]
@@ -35,18 +36,11 @@ function LocationHistoryMarkers({
   mapRef,
   mapAnimations,
 }: LocationHistoryMarkersProps) {
+  const { clusterLocations } = useSettings()
+
   const color = useMemo(
     () => selectedDevice.color ?? stringToHexColor(selectedDevice.name),
     [selectedDevice.color, selectedDevice.name],
-  )
-
-  const deviceLocations = useMemo(
-    () =>
-      locations.filter(
-        (location) =>
-          location.device_id.toString() === selectedDevice.id.toString(),
-      ),
-    [locations, selectedDevice.id],
   )
 
   const handleLocationSelect = useCallback(
@@ -56,75 +50,107 @@ function LocationHistoryMarkers({
     [onLocationSelect],
   )
 
-  return (
-    <>
-      {selectedDevice.id && (
-        <DirectionLines
-          key={selectedDevice.id}
-          id={selectedDevice.id}
-          locations={deviceLocations}
-          color={selectedDevice.color ?? stringToHexColor(selectedDevice.name)}
-        />
-      )}
+  const latestLocation = useMemo(
+    () => locations.find((l) => l.id === selectedDevice.latest_location?.id),
+    [locations, selectedDevice.latest_location?.id],
+  )
 
-      {clusters.map((cluster) => {
-        const [longitude, latitude] = cluster.geometry.coordinates
-
-        if (cluster.properties.cluster) {
-          const count = cluster.properties.point_count
-
-          if (cluster.id) {
-            return (
-              <ClusterMarker
-                key={cluster.id}
-                id={cluster.id}
-                longitude={longitude}
-                latitude={latitude}
-                count={count}
-                color={color}
-                onClick={() => {
-                  if (typeof cluster.id === "number") {
-                    const expansionZoom = clusterIndex.getClusterExpansionZoom(
-                      cluster.id,
-                    )
-                    mapRef?.flyTo({
-                      center: [longitude, latitude],
-                      zoom: expansionZoom,
-                      bearing: 0,
-                      pitch: 0,
-                      animate: mapAnimations,
-                    })
-                  }
-                }}
-              />
-            )
-          }
-        }
-
-        const location = cluster.properties as Location
-
-        return selectedDevice.latest_location?.id === location.id ? (
+  function renderUnclusteredMarkers() {
+    return (
+      <>
+        {latestLocation && (
           <AccuracyMarker
-            key={location.id}
-            id={location.id}
-            location={location}
+            key={latestLocation.id}
+            id={latestLocation.id}
+            location={latestLocation}
             color={color}
             showCone={true}
-            onClick={() => handleLocationSelect(location)}
+            onClick={() => handleLocationSelect(latestLocation)}
           />
-        ) : (
+        )}
+        {selectedLocation && selectedLocation.id !== latestLocation?.id && (
           <PastLocationMarker
-            key={location.id}
-            id={location.id}
-            location={location}
-            showAccuracy={selectedLocation?.id === location.id}
-            color={
-              selectedDevice.color ?? stringToHexColor(selectedDevice.name)
-            }
-            onClick={() => handleLocationSelect(location)}
+            key={selectedLocation.id}
+            id={selectedLocation.id}
+            location={selectedLocation}
+            showAccuracy={true}
+            color={color}
+            onClick={() => handleLocationSelect(selectedLocation)}
           />
-        )
-      })}
+        )}
+      </>
+    )
+  }
+
+  return (
+    <>
+      <DirectionLines
+        key={selectedDevice.id}
+        id={selectedDevice.id}
+        locations={locations}
+        color={color}
+      />
+
+      {clusterLocations
+        ? clusters.map((cluster) => {
+            if (cluster.properties.cluster) {
+              const [longitude, latitude] = cluster.geometry.coordinates
+              const count = cluster.properties.point_count
+
+              if (cluster.id) {
+                return (
+                  <ClusterMarker
+                    key={cluster.id}
+                    id={cluster.id}
+                    longitude={longitude}
+                    latitude={latitude}
+                    count={count}
+                    color={color}
+                    onClick={() => {
+                      if (typeof cluster.id === "number") {
+                        const expansionZoom =
+                          clusterIndex.getClusterExpansionZoom(cluster.id)
+                        mapRef?.flyTo({
+                          center: [longitude, latitude],
+                          zoom: expansionZoom,
+                          bearing: 0,
+                          pitch: 0,
+                          animate: mapAnimations,
+                        })
+                      }
+                    }}
+                  />
+                )
+              } else return
+            }
+
+            const location = cluster.properties as Location
+
+            if (location.id === latestLocation?.id) {
+              return (
+                <AccuracyMarker
+                  key={location.id}
+                  id={location.id}
+                  location={location}
+                  color={color}
+                  showCone={true}
+                  onClick={() => handleLocationSelect(location)}
+                />
+              )
+            } else {
+              return (
+                <PastLocationMarker
+                  key={location.id}
+                  id={location.id}
+                  location={location}
+                  showAccuracy={selectedLocation?.id === location.id}
+                  color={color}
+                  onClick={() => handleLocationSelect(location)}
+                />
+              )
+            }
+          })
+        : renderUnclusteredMarkers()}
     </>
   )
 }

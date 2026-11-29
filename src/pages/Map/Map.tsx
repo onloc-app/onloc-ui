@@ -153,7 +153,12 @@ export default function Map() {
   const filteredLocations = useMemo<Location[]>(() => {
     if (selectedDeviceId) {
       if (!locations) return []
-      if (!restrictedHours) return locations
+
+      const deviceLocations = locations.filter(
+        (l) => l.device_id === selectedDeviceId,
+      )
+
+      if (!restrictedHours) return deviceLocations
 
       let formattedRestrictedHours = restrictedHours
 
@@ -161,12 +166,11 @@ export default function Map() {
         formattedRestrictedHours = [0, 23]
       }
 
-      const filtered = locations.filter((location) =>
-        location.created_at
-          ? isAllowedHour(location.created_at, formattedRestrictedHours)
+      return deviceLocations.filter((l) =>
+        l.created_at
+          ? isAllowedHour(l.created_at, formattedRestrictedHours)
           : false,
       )
-      return filtered
     } else {
       const latestLocations = listLatestLocations([
         ...devices,

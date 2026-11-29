@@ -35,11 +35,20 @@ export default function SettingsProvider({ children }: SettingsProviderProps) {
     return preference.value === "true"
   }, [preferences])
 
+  const clusterLocations = useMemo<boolean>(() => {
+    const preference = preferences?.find(
+      (preference) => preference.key === PreferencesKey.CLUSTER_LOCATIONS,
+    )
+    if (!preference?.value) return false
+    return preference.value === "true"
+  }, [preferences])
+
   return (
     <SettingsContext.Provider
       value={{
         defaultProjection,
         mapAnimations,
+        clusterLocations,
       }}
     >
       {children}

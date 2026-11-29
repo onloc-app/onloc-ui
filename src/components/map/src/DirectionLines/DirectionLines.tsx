@@ -56,7 +56,7 @@ function DirectionLines({ id, locations, color }: DirectionLinesProps) {
             paint={{
               "line-color": color,
               "line-width": 3,
-              "line-dasharray": [2, 4],
+              "line-dasharray": [2, 2],
               "line-opacity": 0.9,
             }}
           />

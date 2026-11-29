@@ -78,11 +78,15 @@ export const MapProjection = {
   GLOBE: "globe",
 } as const
 
-export type PreferencesKey = "default_projection" | "map_animations"
+export type PreferencesKey =
+  | "default_projection"
+  | "map_animations"
+  | "cluster_locations"
 
 export const PreferencesKey = {
   DEFAULT_PROJECTION: "default_projection",
   MAP_ANIMATIONS: "map_animations",
+  CLUSTER_LOCATIONS: "cluster_locations",
 } as const
 
 export type DeviceType = "tracker" | "mobile_app"
