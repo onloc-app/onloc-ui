@@ -1,14 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
 
+import "@mantine/core/styles.css"
+import "@mantine/dates/styles.css"
+import "@mantine/notifications/styles.css"
 import { getTheme, setTheme } from "@/helpers/localStorage"
 import { baseTheme } from "@/themes"
 import { MantineProvider } from "@mantine/core"
-import "@mantine/core/styles.css"
-import "@mantine/dates/styles.css"
-import { emotionTransform, MantineEmotionProvider } from "@mantine/emotion"
 import { useMediaQuery } from "@mantine/hooks"
 import { Notifications } from "@mantine/notifications"
-import "@mantine/notifications/styles.css"
 import {
   createContext,
   type ReactNode,
@@ -48,15 +47,9 @@ const CustomThemeProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <ColorModeContext.Provider value={{ mode, resolvedMode, setMode }}>
-      <MantineProvider
-        theme={baseTheme}
-        forceColorScheme={resolvedMode}
-        stylesTransform={emotionTransform}
-      >
-        <MantineEmotionProvider>
-          <Notifications />
-          {children}
-        </MantineEmotionProvider>
+      <MantineProvider theme={baseTheme} forceColorScheme={resolvedMode}>
+        <Notifications />
+        {children}
       </MantineProvider>
     </ColorModeContext.Provider>
   )

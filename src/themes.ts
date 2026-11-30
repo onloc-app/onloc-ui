@@ -1,4 +1,5 @@
 import { createTheme, rem } from "@mantine/core"
+import classes from "./themes.module.css"
 
 export const baseTheme = createTheme({
   fontFamily: "Outfit",
@@ -106,8 +107,8 @@ export const baseTheme = createTheme({
         size: "xl",
         color: "default",
       },
-      styles: {
-        root: { ":active": { transform: "none" } },
+      classNames: {
+        root: classes["no-active"],
       },
     },
     Badge: {
@@ -119,8 +120,8 @@ export const baseTheme = createTheme({
       defaultProps: {
         color: "brand.3",
       },
-      styles: {
-        root: { ":active": { transform: "none" } },
+      classNames: {
+        root: classes["no-active"],
       },
     },
     Input: {
