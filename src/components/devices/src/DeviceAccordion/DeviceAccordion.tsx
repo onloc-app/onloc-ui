@@ -123,9 +123,6 @@ export default function DeviceAccordion({ device }: DeviceAccordionProps) {
               )}
             </div>
           </div>
-          <div className={classes["control__outside-info"]}>
-            <DeviceInformationBadges device={device} />
-          </div>
           <div className={classes["control__status"]}>
             {device.is_connected && <ConnectionDot />}
             {user?.id !== device.user_id && (

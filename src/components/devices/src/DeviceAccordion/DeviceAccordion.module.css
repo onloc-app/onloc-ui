@@ -45,12 +45,6 @@
     color: var(--mantine-color-dimmed);
   }
 
-  &__outside-info {
-    @mixin larger-than $mantine-breakpoint-sm {
-      display: none;
-    }
-  }
-
   &__status {
     display: flex;
     flex-direction: row;
