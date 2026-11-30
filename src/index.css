@@ -32,23 +32,6 @@ code {
     source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  border-radius: 15px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #393939;
-  background-clip: padding-box;
-  border: 2px solid transparent;
-  border-radius: 15px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-  border: 1px solid transparent;
+* {
+  scrollbar-color: var(--mantine-color-default-border) transparent;
 }
