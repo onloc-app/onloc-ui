@@ -1,11 +1,14 @@
 import { getSettings, getTiers, patchSetting, postSetting } from "@/api"
 import { SettingList, TierAccordionList, UsersTable } from "@/components"
-import { SettingType } from "@/types/enums"
-import type { Setting, SettingTemplate, Tier } from "@/types/types"
+import type { Setting, Tier } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import classes from "./Admin.module.css"
+import type SettingTemplate from "@/types/settings/SettingTemplate"
+import SwitchSettingTemplate from "@/types/settings/SwitchSettingTemplate"
+import SelectSettingTemplate from "@/types/settings/SelectSettingTemplate"
+import { SettingsKey } from "@/types/enums"
 
 export default function Admin() {
   const queryClient = useQueryClient()
@@ -44,19 +47,17 @@ export default function Admin() {
 
   const serverSettingTemplates: SettingTemplate[] = useMemo(() => {
     return [
-      {
-        key: "registration",
-        desc: "pages.admin.settings.registration.description",
-        defaultValue: "false",
-        type: SettingType.SWITCH,
-      },
-      {
-        key: "default_tier",
-        desc: "pages.admin.settings.default_tier.description",
-        defaultValue: "",
-        type: SettingType.SELECT,
-        options: defaultTierOptions,
-      },
+      new SwitchSettingTemplate(
+        SettingsKey.REGISTRATION,
+        "pages.admin.settings.registration.description",
+        false,
+      ),
+      new SelectSettingTemplate(
+        SettingsKey.DEFAULT_TIER,
+        "pages.admin.settings.default_tier.description",
+        "",
+        defaultTierOptions,
+      ),
     ]
   }, [defaultTierOptions])
 

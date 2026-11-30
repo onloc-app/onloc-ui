@@ -9,7 +9,7 @@ import {
   mdiTablet,
 } from "@mdi/js"
 
-export type Severity = "success" | "info" | "warning" | "error"
+type ValueOf<T> = T[keyof T]
 
 export const Severity = {
   SUCCESS: "success",
@@ -17,13 +17,13 @@ export const Severity = {
   WARNING: "warning",
   ERROR: "error",
 } as const
-
-export type Sort = "name" | "latest_location"
+export type Severity = ValueOf<typeof Severity>
 
 export const Sort = {
-  NAME: "name" as Sort,
-  LATEST_LOCATION: "latest_location" as Sort,
-}
+  NAME: "name",
+  LATEST_LOCATION: "latest_location",
+} as const
+export type Sort = ValueOf<typeof Sort>
 
 export const AvailableIcons: Record<string, string> = {
   place: mdiMapMarker,
@@ -36,15 +36,6 @@ export const AvailableIcons: Record<string, string> = {
   satellite_variant: mdiSatelliteVariant,
 }
 
-export type NavOptions =
-  | "dashboard"
-  | "map"
-  | "devices"
-  | "profile"
-  | "admin"
-  | "settings"
-  | "connections"
-
 export const NavOptions = {
   DASHBOARD: "dashboard",
   MAP: "map",
@@ -54,49 +45,39 @@ export const NavOptions = {
   SETTINGS: "settings",
   CONNECTIONS: "connections",
 } as const
-
-export type SettingType = "switch" | "toggle" | "select"
-
-export const SettingType = {
-  SWITCH: "switch",
-  TOGGLE: "toggle",
-  SELECT: "select",
-} as const
-
-export type CrudAction = "create" | "update" | "delete"
+export type NavOptions = ValueOf<typeof NavOptions>
 
 export const CrudAction = {
   CREATE: "create",
   UPDATE: "update",
   DELETE: "delete",
 } as const
-
-export type MapProjection = "mercator" | "globe"
+export type CrudAction = ValueOf<typeof CrudAction>
 
 export const MapProjection = {
   MERCATOR: "mercator",
   GLOBE: "globe",
 } as const
+export type MapProjection = ValueOf<typeof MapProjection>
 
-export type PreferencesKey =
-  | "default_projection"
-  | "map_animations"
-  | "cluster_locations"
+export const SettingsKey = {
+  REGISTRATION: "registration",
+  DEFAULT_TIER: "default_tier",
+} as const
+export type SettingsKey = ValueOf<typeof SettingsKey>
 
 export const PreferencesKey = {
   DEFAULT_PROJECTION: "default_projection",
   MAP_ANIMATIONS: "map_animations",
   CLUSTER_LOCATIONS: "cluster_locations",
 } as const
-
-export type DeviceType = "tracker" | "mobile_app"
+export type PreferencesKey = ValueOf<typeof PreferencesKey>
 
 export const DeviceType = {
   TRACKER: "tracker",
   MOBILE_APP: "mobile_app",
 } as const
-
-export type ConnectionStatus = "PENDING" | "ACCEPTED" | "REJECTED" | "BLOCKED"
+export type DeviceType = ValueOf<typeof DeviceType>
 
 export const ConnectionStatus = {
   PENDING: "PENDING",
@@ -104,3 +85,4 @@ export const ConnectionStatus = {
   REJECTED: "REJECTED",
   BLOCKED: "BLOCKED",
 } as const
+export type ConnectionStatus = ValueOf<typeof ConnectionStatus>

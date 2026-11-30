@@ -1,4 +1,4 @@
-import type { ConnectionStatus, CrudAction, SettingType } from "@/types/enums"
+import type { ConnectionStatus, CrudAction } from "@/types/enums"
 
 export interface Device {
   id: bigint
@@ -63,19 +63,6 @@ export interface Setting {
   id: bigint
   key: string
   value: string
-}
-
-export interface SettingTemplate {
-  key: string
-  desc: string
-  defaultValue: string
-  type: SettingType
-  options?: SettingOption[]
-}
-
-export interface SettingOption {
-  value: string
-  name: string
 }
 
 export interface Preference {

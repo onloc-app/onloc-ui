@@ -1,7 +1,8 @@
 import { SettingCard } from "@/components"
-import type { Preference, Setting, SettingTemplate } from "@/types/types"
+import type { Preference, Setting } from "@/types/types"
 import { Skeleton, Title } from "@mantine/core"
 import classes from "./SettingList.module.css"
+import type SettingTemplate from "@/types/settings/SettingTemplate"
 
 interface SettingListProps {
   name: string

@@ -1,11 +1,14 @@
 import { getPreferences, patchPreference, postPreference } from "@/api"
 import { KeyList, SessionList, SettingList } from "@/components"
 import { useAuth } from "@/hooks/useAuth"
-import { MapProjection, PreferencesKey, SettingType } from "@/types/enums"
-import type { Preference, Setting, SettingTemplate } from "@/types/types"
+import { MapProjection, PreferencesKey } from "@/types/enums"
+import type { Preference, Setting } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import classes from "./Settings.module.css"
+import type SettingTemplate from "@/types/settings/SettingTemplate"
+import SelectSettingTemplate from "@/types/settings/SelectSettingTemplate"
+import SwitchSettingTemplate from "@/types/settings/SwitchSettingTemplate"
 
 export default function Settings() {
   const auth = useAuth()
@@ -13,28 +16,25 @@ export default function Settings() {
   const { t } = useTranslation()
 
   const mapSettingTemplates: SettingTemplate[] = [
-    {
-      key: PreferencesKey.DEFAULT_PROJECTION,
-      desc: "pages.settings.projection",
-      defaultValue: MapProjection.MERCATOR,
-      type: SettingType.TOGGLE,
-      options: [
+    new SelectSettingTemplate(
+      PreferencesKey.DEFAULT_PROJECTION,
+      "pages.settings.projection",
+      MapProjection.MERCATOR,
+      [
         { value: MapProjection.MERCATOR, name: "pages.settings.mercator" },
         { value: MapProjection.GLOBE, name: "pages.settings.globe" },
       ],
-    },
-    {
-      key: PreferencesKey.MAP_ANIMATIONS,
-      desc: "pages.settings.map_animations",
-      defaultValue: "true",
-      type: SettingType.SWITCH,
-    },
-    {
-      key: PreferencesKey.CLUSTER_LOCATIONS,
-      desc: "pages.settings.cluster_locations",
-      defaultValue: "false",
-      type: SettingType.SWITCH,
-    },
+    ),
+    new SwitchSettingTemplate(
+      PreferencesKey.MAP_ANIMATIONS,
+      "pages.settings.map_animations",
+      true,
+    ),
+    new SwitchSettingTemplate(
+      PreferencesKey.CLUSTER_LOCATIONS,
+      "pages.settings.cluster_locations",
+      false,
+    ),
   ]
 
   const { data: userPreferences = [], isLoading: isUserPreferencesLoading } =

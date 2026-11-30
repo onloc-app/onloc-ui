@@ -1,6 +1,8 @@
-import { SettingType } from "@/types/enums"
-import type { Setting, SettingTemplate } from "@/types/types"
-import { Card, SegmentedControl, Select, Switch, Text } from "@mantine/core"
+import SelectSettingTemplate from "@/types/settings/SelectSettingTemplate"
+import type SettingTemplate from "@/types/settings/SettingTemplate"
+import SwitchSettingTemplate from "@/types/settings/SwitchSettingTemplate"
+import type { Setting } from "@/types/types"
+import { Card, Select, Switch, Text } from "@mantine/core"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import classes from "./SettingCard.module.css"
@@ -13,112 +15,73 @@ interface SettingCardProps {
 
 export default function SettingCard({
   setting,
-  settingTemplate: { key, desc, defaultValue, type, options },
+  settingTemplate,
   onChange,
 }: SettingCardProps) {
   const { t } = useTranslation()
+  const { key, desc, defaultValue } = settingTemplate
 
-  const [localValue, setLocalValue] = useState(setting?.value ?? defaultValue)
+  const [localValue, setLocalValue] = useState<string>(
+    setting?.value ?? String(defaultValue),
+  )
 
   useEffect(() => {
     if (setting?.value !== undefined) {
       setLocalValue(setting.value)
-    } else if (type === SettingType.SELECT) {
-      setLocalValue("")
+    } else if (settingTemplate instanceof SelectSettingTemplate) {
+      setLocalValue(settingTemplate.defaultValue)
     }
-  }, [setting, type])
+  }, [setting, settingTemplate])
 
-  switch (type) {
-    case SettingType.SWITCH: {
-      return (
-        <Card withBorder>
-          <div className={classes["switch-card"]}>
-            <Text>{t(desc)}</Text>
-            <Switch
-              checked={localValue === "true"}
-              onChange={(event) => {
-                const value = event.target.checked ? "true" : "false"
-
-                setLocalValue(value)
-
-                const newSetting: Setting = {
-                  id: setting?.id || -1n,
-                  key: setting?.key || key,
-                  value: value,
-                }
-                onChange(newSetting)
-              }}
-            />
-          </div>
-        </Card>
-      )
-    }
-    case SettingType.TOGGLE: {
-      return (
-        <Card withBorder>
-          <div className={classes["toggle-card"]}>
-            {t(desc)}
-            {options && options.length >= 2 && (
-              <SegmentedControl
-                value={localValue}
-                onChange={(newValue) => {
-                  if (!newValue) return
-
-                  setLocalValue(newValue)
-
-                  const newSetting: Setting = {
-                    id: setting?.id || -1n,
-                    key: setting?.key || key,
-                    value: newValue,
-                  }
-                  onChange(newSetting)
-                }}
-                data={options.map(({ value, name }) => ({
-                  value,
-                  label: t(name),
-                }))}
-              />
-            )}
-          </div>
-        </Card>
-      )
-    }
-    case SettingType.SELECT: {
-      const selectOptions =
-        options?.map((option) => ({
-          label: option.name,
-          value: option.value,
-        })) ?? []
-
-      return (
-        <Card withBorder>
-          <div className={classes["select-card"]}>
-            {t(desc)}
-            {options && (
-              <Select
-                placeholder={t("pages.admin.settings.select_label")}
-                data={selectOptions}
-                value={localValue || null}
-                onChange={(value) => {
-                  const newValue = value || defaultValue
-
-                  setLocalValue(newValue)
-
-                  const newSetting: Setting = {
-                    id: setting?.id || -1n,
-                    key: setting?.key || key,
-                    value: newValue,
-                  }
-
-                  onChange(newSetting)
-                }}
-                checkIconPosition="right"
-                clearable
-              />
-            )}
-          </div>
-        </Card>
-      )
-    }
+  const emitChange = (value: string) => {
+    setLocalValue(value)
+    onChange({
+      id: setting?.id || -1n,
+      key: setting?.key || key,
+      value,
+    })
   }
+
+  if (settingTemplate instanceof SwitchSettingTemplate) {
+    return (
+      <Card withBorder>
+        <div className={classes["switch-card"]}>
+          <Text>{t(desc)}</Text>
+          <Switch
+            checked={localValue === "true"}
+            onChange={(event) => {
+              emitChange(event.target.checked ? "true" : "false")
+            }}
+          />
+        </div>
+      </Card>
+    )
+  }
+
+  if (settingTemplate instanceof SelectSettingTemplate) {
+    const selectOptions = settingTemplate.options.map((option) => ({
+      label: t(option.name),
+      value: option.value,
+    }))
+
+    return (
+      <Card withBorder>
+        <div className={classes["select-card"]}>
+          <Text>{t(desc)}</Text>
+          <Select
+            placeholder={t("pages.admin.settings.select_label")}
+            data={selectOptions}
+            value={localValue || null}
+            onChange={(value) => {
+              emitChange(value || settingTemplate.defaultValue)
+            }}
+            checkIconPosition="right"
+            clearable
+          />
+        </div>
+      </Card>
+    )
+  }
+
+  return null
 }
