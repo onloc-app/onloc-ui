@@ -35,8 +35,7 @@
       "disable_auto_focus": "Aufhören dem letzten Standort zu folgen",
       "zoom_in": "Vergrößern",
       "zoom_out": "Verkleinern",
-      "fit_bounds": "Auf die Position zoomen",
-      "range": "Bereich"
+      "fit_bounds": "Auf die Position zoomen"
     },
     "location_details": {
       "details": "Details",
@@ -65,9 +64,7 @@
       "lock_tooltip": "Sperre {{deviceName}}"
     },
     "delete_device_button": {
-      "delete": "Löschen",
       "description": "Das Gerät und alle seine Daten werden permanent gelöscht.",
-      "cancel": "Abbrechen",
       "deleted_message": "Gerät entfernt",
       "title": "{{deviceName}} löschen"
     },
@@ -118,8 +115,6 @@
       "copy_success": "Schlüssel erfolgreich kopiert"
     },
     "delete_api_key_button": {
-      "delete": "Löschen",
-      "cancel": "Abbrechen",
       "title": "API-Schlüssel für {{name}} löschen?"
     },
     "create_api_key_button": {
@@ -142,13 +137,7 @@
     "delete_user_button": {
       "error": "Benutzer konnte nicht entfernt werden",
       "title": "{{name}} löschen",
-      "account_title": "Konto löschen",
-      "account_tooltip": "Konto löschen",
-      "your_account": "Ihr Konto",
-      "user": "Benutzer {{name}}",
-      "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. {{name}} und alle zugehörigen Daten werden endgültig gelöscht. Möchten Sie wirklich fortfahren?",
-      "cancel": "Abbrechen",
-      "delete": "Löschen"
+      "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. {{name}} und alle zugehörigen Daten werden endgültig gelöscht. Möchten Sie wirklich fortfahren?"
     },
     "devices_select": {
       "devices": "Geräte",
@@ -183,11 +172,7 @@
     },
     "delete_tier_button": {
       "title": "Rang {{name}} löschen?",
-      "description": "Der Rang {{name}} wird endgültig gelöscht. Möchten Sie wirklich fortfahren?",
-      "actions": {
-        "cancel": "Abbrechen",
-        "delete": "Löchen"
-      }
+      "description": "Der Rang {{name}} wird endgültig gelöscht. Möchten Sie wirklich fortfahren?"
     },
     "users_table": {
       "title": "Benutzer",
@@ -222,11 +207,7 @@
     "delete_user_locations_button": {
       "tooltip": "Standorte löschen",
       "title": "Standorte löschen",
-      "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. Alle mit dem Benutzer {{username}} verknüpften Standorte werden endgültig gelöscht. Möchten Sie wirklich fortfahren?",
-      "actions": {
-        "cancel": "Abbrechen",
-        "delete": "Löschen"
-      }
+      "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. Alle mit dem Benutzer {{username}} verknüpften Standorte werden endgültig gelöscht. Möchten Sie wirklich fortfahren?"
     },
     "connection_card": {
       "status": {

@@ -40,15 +40,12 @@
       "latest_location": "(paskiausia vietovė)"
     },
     "lock_device_button": {
-      "lock": "Užrakinti",
       "cancel": "Atsisakyti",
       "lock_sent": "Užraktas išsiųstas",
       "lock_label": "Užrakinti",
       "lock_tooltip": "Užrakinti {{deviceName}}"
     },
     "delete_device_button": {
-      "delete": "Ištrinti",
-      "cancel": "Atsisakyti",
       "deleted_message": "Įrenginys ištrintas",
       "title": "Ištrinti {{deviceName}}"
     },
@@ -95,10 +92,6 @@
       "copy_error": "Nepavyko nukopijuoti API rakto",
       "copy_success": "Raktas sėkmingai nukopijuotas"
     },
-    "delete_api_key_button": {
-      "delete": "Ištrinti",
-      "cancel": "Atsisakyti"
-    },
     "create_api_key_button": {
       "create": "Sukurti",
       "cancel": "Atsisakyti",
@@ -118,13 +111,7 @@
     },
     "delete_user_button": {
       "error": "Nepavyko ištrinti naudotojo",
-      "title": "Ištrinti {{name}}",
-      "account_title": "Ištrinti paskyrą",
-      "account_tooltip": "Ištrinti paskyrą",
-      "your_account": "Jūsų paskyra",
-      "cancel": "Atsisakyti",
-      "delete": "Ištrinti",
-      "user": "Naudotojas {{name}}"
+      "title": "Ištrinti {{name}}"
     },
     "devices_select": {
       "devices": "Įrenginiai"
@@ -147,10 +134,6 @@
       "title": "Sukurti pakopą"
     },
     "delete_tier_button": {
-      "actions": {
-        "cancel": "Atsisakyti",
-        "delete": "Ištrinti"
-      },
       "title": "Ištrinti pakopą {{name}}?",
       "description": "Pakopa {{name}} bus visam laikui ištrinta. Ar tikrai norite tęsti?"
     },
@@ -185,10 +168,6 @@
       "empty_table_message": "Nerasta jokių naudotojų"
     },
     "delete_user_locations_button": {
-      "actions": {
-        "cancel": "Atsisakyti",
-        "delete": "Ištrinti"
-      },
       "tooltip": "Ištrinti vietoves",
       "title": "Ištrinti vietoves",
       "description": "Šį veiksmą bus neįmanoma atšaukti. Kiekviena su naudotoju {{username}} susijusi vietovė bus ištrinta visam laikui. Ar tikrai norite tęsti?"

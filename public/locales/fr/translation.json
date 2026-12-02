@@ -25,7 +25,6 @@
       "tune_location_settings": "Ajuster les paramètres de localisation",
       "date": "Date",
       "latest_location": "Dernière localisation",
-      "range": "Intervalle",
       "export_to_gpx": "Exporter en GPX",
       "go_to": {
         "first_location": "Aller à la première localisation",
@@ -72,9 +71,7 @@
       "lock_tooltip": "Verrouiller {{deviceName}}"
     },
     "delete_device_button": {
-      "delete": "Supprimer",
       "description": "L'appareil et toutes ses données associées seront supprimés de manière permanente.",
-      "cancel": "Annuler",
       "deleted_message": "Appareil supprimé",
       "title": "Supprimer {{deviceName}}"
     },
@@ -125,8 +122,6 @@
       "copy_success": "Clé copié avec succès"
     },
     "delete_api_key_button": {
-      "delete": "Supprimer",
-      "cancel": "Annuler",
       "title": "Supprimer la clé API pour {{name}} ?"
     },
     "create_api_key_button": {
@@ -149,13 +144,7 @@
     "delete_user_button": {
       "error": "L'utilisateur n'a pas pu être supprimé",
       "title": "Supprimer {{name}}",
-      "account_title": "Supprimer le compte",
-      "account_tooltip": "Supprimer le compte",
-      "your_account": "Votre compte",
-      "user": "L'utilisateur {{name}}",
-      "description": "Cette action est irréversible. {{name}} et toutes les données associées seront définitivement supprimées. Voulez-vous vraiment continuer ?",
-      "cancel": "Annuler",
-      "delete": "Supprimer"
+      "description": "Cette action est irréversible. {{name}} et toutes les données associées seront définitivement supprimées. Voulez-vous vraiment continuer ?"
     },
     "devices_select": {
       "devices": "Appareils",
@@ -190,11 +179,7 @@
     },
     "delete_tier_button": {
       "title": "Supprimer le niveau {{name}} ?",
-      "description": "Le niveau {{name}} sera définitivement supprimé. Voulez-vous vraiment continuer ?",
-      "actions": {
-        "cancel": "Annuler",
-        "delete": "Supprimer"
-      }
+      "description": "Le niveau {{name}} sera définitivement supprimé. Voulez-vous vraiment continuer ?"
     },
     "users_table": {
       "title": "Utilisateurs",
@@ -229,11 +214,7 @@
     "delete_user_locations_button": {
       "tooltip": "Supprimer les localisations",
       "title": "Supprimer les localisations",
-      "description": "Cette action est irréversible. Chaque localisation associé à l'utilisateur {{username}} sera définitivement supprimé. Voulez-vous vraiment continuer ?",
-      "actions": {
-        "cancel": "Annuler",
-        "delete": "Supprimer"
-      }
+      "description": "Cette action est irréversible. Chaque localisation associé à l'utilisateur {{username}} sera définitivement supprimé. Voulez-vous vraiment continuer ?"
     },
     "connection_card": {
       "status": {

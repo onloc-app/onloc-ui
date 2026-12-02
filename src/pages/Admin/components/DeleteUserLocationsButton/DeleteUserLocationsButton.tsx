@@ -1,12 +1,12 @@
 import { deleteLocationsByUserId } from "@/api"
 import type { User } from "@/types/types"
-import { ActionIcon, Button, Modal, Text, Tooltip } from "@mantine/core"
+import { ActionIcon, Tooltip } from "@mantine/core"
 import { mdiMapMarkerRemoveOutline } from "@mdi/js"
 import { Icon } from "@mdi/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import classes from "./DeleteUserLocationsButton.module.css"
+import { ConfirmModal } from "@/components"
 
 interface DeleteUserLocationsButtonProps {
   user: User
@@ -32,10 +32,7 @@ export default function DeleteUserLocationsButton({
     },
   })
 
-  const handleDeleteLocations = () => {
-    deleteLocationsMutation.mutate(user.id)
-  }
-
+  const handleDeleteLocations = () => deleteLocationsMutation.mutate(user.id)
   const handleOpen = () => setOpened(true)
   const handleClose = () => setOpened(false)
 
@@ -46,29 +43,16 @@ export default function DeleteUserLocationsButton({
           <Icon path={mdiMapMarkerRemoveOutline} size={1} />
         </ActionIcon>
       </Tooltip>
-
-      <Modal
+      <ConfirmModal
         opened={opened}
-        onClose={handleClose}
         title={t("components.delete_user_locations_button.title")}
-        centered
-      >
-        <div className={classes["container"]}>
-          <Text>
-            {t("components.delete_user_locations_button.description", {
-              username: user.username,
-            })}
-          </Text>
-          <div className={classes["container__actions"]}>
-            <Button variant="subtle" onClick={handleClose}>
-              {t("components.delete_user_locations_button.actions.cancel")}
-            </Button>
-            <Button onClick={handleDeleteLocations} color="error.5">
-              {t("components.delete_user_locations_button.actions.delete")}
-            </Button>
-          </div>
-        </div>
-      </Modal>
+        description={t("components.delete_user_locations_button.description", {
+          username: user.username,
+        })}
+        onClose={handleClose}
+        onConfirm={handleDeleteLocations}
+        destructive={true}
+      />
     </>
   )
 }

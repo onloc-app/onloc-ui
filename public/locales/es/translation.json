@@ -25,7 +25,6 @@
       "tune_location_settings": "Ajustes de ubicación de tune",
       "date": "Fecha",
       "latest_location": "Ubicación más reciente",
-      "range": "Rango",
       "export_to_gpx": "Exportar a GPX",
       "go_to": {
         "first_location": "Vaya a la primera ubicación",
@@ -70,9 +69,7 @@
       "message_label": "Mensaje"
     },
     "delete_device_button": {
-      "delete": "Suprimir",
       "description": "El dispositivo y todos sus datos asociados serán eliminados permanentemente.",
-      "cancel": "Cancelar",
       "deleted_message": "Dispositivo eliminado"
     },
     "add_device_button": {
@@ -121,8 +118,6 @@
       "copy_error": "No se pudo copiar la clave de API"
     },
     "delete_api_key_button": {
-      "delete": "Suprimir",
-      "cancel": "Cancelar",
       "title": "Eliminar la clave de API para {{name}}?"
     },
     "create_api_key_button": {
@@ -145,13 +140,7 @@
     "delete_user_button": {
       "error": "No se puede eliminar el usuario",
       "title": "Suprimir {{name}}",
-      "account_title": "Suprimir la Cuenta",
-      "account_tooltip": "Suprimir la cuenta",
-      "your_account": "Su cuenta",
-      "user": "Usuario {{name}}",
-      "description": "Esta acción es irreversible. {{name}} y todos los datos asociados serán eliminados permanentemente. ¿Seguro que quieres continuar?",
-      "cancel": "Cancelar",
-      "delete": "Suprimir"
+      "description": "Esta acción es irreversible. {{name}} y todos los datos asociados serán eliminados permanentemente. ¿Seguro que quieres continuar?"
     },
     "devices_select": {
       "categories": {
@@ -186,11 +175,7 @@
     },
     "delete_tier_button": {
       "title": "Eliminar {{name}} Tier?",
-      "description": "Tier {{name}} será eliminado permanentemente. ¿Seguro que quieres continuar?",
-      "actions": {
-        "cancel": "Cancelar",
-        "delete": "Suprimir"
-      }
+      "description": "Tier {{name}} será eliminado permanentemente. ¿Seguro que quieres continuar?"
     },
     "users_table": {
       "title": "Usuarios",
@@ -225,11 +210,7 @@
     "delete_user_locations_button": {
       "tooltip": "Elimina ubicaciones",
       "title": "Elimina Ubicaciones",
-      "description": "Esta acción es irreversible. Cada ubicación asociada con el usuario {{username}} será eliminada permanentemente. ¿Seguro que quieres continuar?",
-      "actions": {
-        "cancel": "Cancelar",
-        "delete": "Suprimir"
-      }
+      "description": "Esta acción es irreversible. Cada ubicación asociada con el usuario {{username}} será eliminada permanentemente. ¿Seguro que quieres continuar?"
     },
     "connection_card": {
       "status": {

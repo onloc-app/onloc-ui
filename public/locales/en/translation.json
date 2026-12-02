@@ -2,6 +2,7 @@
   "components": {
     "confirm_modal": {
       "confirm": "Confirm",
+      "delete": "Delete",
       "cancel": "Cancel"
     },
     "main_app_bar": {
@@ -29,7 +30,6 @@
       "tune_location_settings": "Tune location settings",
       "date": "Date",
       "latest_location": "Latest location",
-      "range": "Range",
       "export_to_gpx": "Export to GPX",
       "go_to": {
         "first_location": "Go to the first location",
@@ -82,10 +82,8 @@
       "flash_tooltip": "Flash {{deviceName}}"
     },
     "delete_device_button": {
-      "delete": "Delete",
       "title": "Delete {{deviceName}}",
       "description": "The device and all of its associated data will be permanently deleted.",
-      "cancel": "Cancel",
       "deleted_message": "Device deleted"
     },
     "add_device_button": {
@@ -135,8 +133,6 @@
       "copy_success": "Key copied successfully"
     },
     "delete_api_key_button": {
-      "delete": "Delete",
-      "cancel": "Cancel",
       "title": "Delete the API key for {{name}}?"
     },
     "create_api_key_button": {
@@ -159,14 +155,12 @@
     "delete_user_button": {
       "error": "Could not delete user",
       "title": "Delete {{name}}",
-      "description": "This action is irreversible. User {{name}} and all associated data will be permanently deleted. Are you sure you want to continue?",
-      "delete": "Delete"
+      "description": "This action is irreversible. User {{name}} and all associated data will be permanently deleted. Are you sure you want to continue?"
     },
     "delete_account_button": {
       "error": "Could not delete account",
       "title": "Delete Account",
-      "description": "This action is irreversible. Your account and all associated data will be permanently deleted. Are you sure you want to continue?",
-      "delete": "Delete"
+      "description": "This action is irreversible. Your account and all associated data will be permanently deleted. Are you sure you want to continue?"
     },
     "devices_select": {
       "devices": "Devices",
@@ -201,11 +195,7 @@
     },
     "delete_tier_button": {
       "title": "Delete {{name}} Tier?",
-      "description": "Tier {{name}} will be permanently deleted. Are you sure you want to continue?",
-      "actions": {
-        "cancel": "Cancel",
-        "delete": "Delete"
-      }
+      "description": "Tier {{name}} will be permanently deleted. Are you sure you want to continue?"
     },
     "users_table": {
       "title": "Users",
@@ -240,11 +230,7 @@
     "delete_user_locations_button": {
       "tooltip": "Delete locations",
       "title": "Delete Locations",
-      "description": "This action is irreversible. Every location associated with user {{username}} will be permanently deleted. Are you sure you want to continue?",
-      "actions": {
-        "cancel": "Cancel",
-        "delete": "Delete"
-      }
+      "description": "This action is irreversible. Every location associated with user {{username}} will be permanently deleted. Are you sure you want to continue?"
     },
     "connection_card": {
       "status": {

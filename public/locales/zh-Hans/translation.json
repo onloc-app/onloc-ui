@@ -25,7 +25,6 @@
       "tune_location_settings": "调整定位设置",
       "date": "日期",
       "latest_location": "最新位置",
-      "range": "范围",
       "export_to_gpx": "导出为 GPX",
       "go_to": {
         "first_location": "跳转到第一个位置",
@@ -78,10 +77,8 @@
       "flash_tooltip": "让 {{deviceName}} 闪烁"
     },
     "delete_device_button": {
-      "delete": "删除",
       "title": "删除 {{deviceName}}",
       "description": "该设备及其所有关联数据将被永久删除。",
-      "cancel": "取消",
       "deleted_message": "设备已删除"
     },
     "add_device_button": {
@@ -131,8 +128,6 @@
       "copy_success": "密钥已成功复制"
     },
     "delete_api_key_button": {
-      "delete": "删除",
-      "cancel": "取消",
       "title": "确定要删除 {{name}} 的 API 密钥吗？"
     },
     "create_api_key_button": {
@@ -155,13 +150,7 @@
     "delete_user_button": {
       "error": "无法删除用户",
       "title": "删除 {{name}}",
-      "account_title": "删除账号",
-      "account_tooltip": "删除账号",
-      "your_account": "您的账号",
-      "user": "用户 {{name}}",
-      "description": "此操作不可撤销，{{name}} 及其所有关联数据将被永久删除，确定要继续吗？",
-      "cancel": "取消",
-      "delete": "删除"
+      "description": "此操作不可撤销，{{name}} 及其所有关联数据将被永久删除，确定要继续吗？"
     },
     "devices_select": {
       "devices": "设备",
@@ -196,11 +185,7 @@
     },
     "delete_tier_button": {
       "title": "删除 {{name}} 等级？",
-      "description": "等级 {{name}} 将被永久删除。确定要继续吗？",
-      "actions": {
-        "cancel": "取消",
-        "delete": "删除"
-      }
+      "description": "等级 {{name}} 将被永久删除。确定要继续吗？"
     },
     "users_table": {
       "title": "用户",
@@ -235,11 +220,7 @@
     "delete_user_locations_button": {
       "tooltip": "删除位置记录",
       "title": "删除位置记录",
-      "description": "此操作不可撤销，与用户 {{username}} 关联的所有位置记录都将被永久删除，确定要继续吗？",
-      "actions": {
-        "cancel": "取消",
-        "delete": "删除"
-      }
+      "description": "此操作不可撤销，与用户 {{username}} 关联的所有位置记录都将被永久删除，确定要继续吗？"
     },
     "connection_card": {
       "status": {

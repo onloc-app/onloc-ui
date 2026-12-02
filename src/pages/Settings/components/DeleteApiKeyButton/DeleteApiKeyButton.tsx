@@ -2,13 +2,13 @@ import { ApiError, deleteApiKey } from "@/api"
 import { useAuth } from "@/hooks/useAuth"
 import { Severity } from "@/types/enums"
 import type { ApiKey } from "@/types/types"
-import { ActionIcon, Button, Modal, Tooltip } from "@mantine/core"
+import { ActionIcon, Tooltip } from "@mantine/core"
 import { mdiDeleteOutline } from "@mdi/js"
 import { Icon } from "@mdi/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import classes from "./DeleteApiKeyButton.module.css"
+import { ConfirmModal } from "@/components"
 
 interface DeleteApiKeyButtonProps {
   apiKey: ApiKey
@@ -34,13 +34,9 @@ export default function DeleteApiKeyButton({
     },
   })
 
-  const handleOpen = () => {
-    setOpened(true)
-  }
-
-  const handleClose = () => {
-    setOpened(false)
-  }
+  const handleDeleteApiKey = () => deleteApiKeyMutation.mutate()
+  const handleOpen = () => setOpened(true)
+  const handleClose = () => setOpened(false)
 
   return (
     <>
@@ -53,29 +49,15 @@ export default function DeleteApiKeyButton({
           <Icon path={mdiDeleteOutline} size={1} />
         </ActionIcon>
       </Tooltip>
-
-      <Modal
+      <ConfirmModal
         opened={opened}
-        onClose={handleClose}
         title={t("components.delete_api_key_button.title", {
           name: apiKey.name,
         })}
-        centered
-      >
-        <div className={classes["content"]}>
-          <Button variant="subtle" onClick={handleClose}>
-            {t("components.delete_api_key_button.cancel")}
-          </Button>
-          <Button
-            color="error.5"
-            onClick={() => {
-              deleteApiKeyMutation.mutate()
-            }}
-          >
-            {t("components.delete_api_key_button.delete")}
-          </Button>
-        </div>
-      </Modal>
+        onClose={handleClose}
+        onConfirm={handleDeleteApiKey}
+        destructive={true}
+      />
     </>
   )
 }

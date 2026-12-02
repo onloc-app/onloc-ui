@@ -14,8 +14,6 @@ interface DeleteUserButtonProps {
   user: User
 }
 
-// TODO i18n strings
-
 export default function DeleteUserButton({ user }: DeleteUserButtonProps) {
   const auth = useAuth()
   const queryClient = useQueryClient()
@@ -36,16 +34,9 @@ export default function DeleteUserButton({ user }: DeleteUserButtonProps) {
     },
   })
 
-  const handleDeleteUser = () => {
-    deleteUserMutation.mutate(user.id)
-  }
-
-  const handleOpen = () => {
-    setOpened(true)
-  }
-  const handleClose = () => {
-    setOpened(false)
-  }
+  const handleDeleteUser = () => deleteUserMutation.mutate(user.id)
+  const handleOpen = () => setOpened(true)
+  const handleClose = () => setOpened(false)
 
   return (
     <>
@@ -68,7 +59,7 @@ export default function DeleteUserButton({ user }: DeleteUserButtonProps) {
         })}
         onClose={handleClose}
         onConfirm={handleDeleteUser}
-        confirmLabel={t("components.delete_user_button.delete")}
+        destructive={true}
         confirmTimeout={5}
       />
     </>

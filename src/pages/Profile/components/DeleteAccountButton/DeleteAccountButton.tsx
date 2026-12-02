@@ -7,8 +7,6 @@ import { useMutation } from "@tanstack/react-query"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-// TODO i18n strings
-
 export default function DeleteAccountButton() {
   const auth = useAuth()
   if (!auth || !auth.user) return null
@@ -27,16 +25,9 @@ export default function DeleteAccountButton() {
       ),
   })
 
-  const handleDeleteAccount = () => {
-    deleteUserMutation.mutate()
-  }
-
-  const handleOpen = () => {
-    setOpened(true)
-  }
-  const handleClose = () => {
-    setOpened(false)
-  }
+  const handleDeleteAccount = () => deleteUserMutation.mutate()
+  const handleOpen = () => setOpened(true)
+  const handleClose = () => setOpened(false)
 
   return (
     <>
@@ -49,7 +40,7 @@ export default function DeleteAccountButton() {
         description={t("components.delete_account_button.description")}
         onClose={handleClose}
         onConfirm={handleDeleteAccount}
-        confirmLabel={t("components.delete_account_button.delete")}
+        destructive={true}
         confirmTimeout={5}
       />
     </>

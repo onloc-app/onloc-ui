@@ -7,22 +7,24 @@ import { useTranslation } from "react-i18next"
 interface ConfirmModalProps {
   opened: boolean
   title: string
-  description: string
   onClose: () => void
   onConfirm: () => void
+  description?: string | null
   confirmLabel?: string | null
   cancelLabel?: string | null
+  destructive?: boolean
   confirmTimeout?: number
 }
 
 export default function ConfirmModal({
   opened,
   title,
-  description,
   onClose,
   onConfirm,
+  description = null,
   confirmLabel = null,
   cancelLabel = null,
+  destructive = false,
   confirmTimeout = 0,
 }: ConfirmModalProps) {
   const { t } = useTranslation()
@@ -53,19 +55,20 @@ export default function ConfirmModal({
   }, [opened])
 
   const enableConfirm = secondsLeft <= 0
+  const finalConfirmLabel = destructive
+    ? t("components.confirm_modal.delete")
+    : t("components.confirm_modal.confirm")
 
   return (
     <Modal opened={opened} onClose={onClose} title={title} centered>
       <div className={classes["container"]}>
-        <Text>{description}</Text>
+        {description && <Text>{description}</Text>}
         <div className={classes["container__actions"]}>
           <Button variant="subtle" onClick={onClose}>
             {cancelLabel ?? t("components.confirm_modal.cancel")}
           </Button>
           <Button onClick={onConfirm} disabled={!enableConfirm} color="error.5">
-            {enableConfirm
-              ? (confirmLabel ?? t("components.confirm_modal.confirm"))
-              : secondsLeft}
+            {enableConfirm ? (confirmLabel ?? finalConfirmLabel) : secondsLeft}
           </Button>
         </div>
       </div>

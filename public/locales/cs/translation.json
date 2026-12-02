@@ -23,7 +23,6 @@
       "tune_location_settings": "Ladit nastavení polohy",
       "date": "Datum",
       "latest_location": "Poslední umístění",
-      "range": "Rozsah",
       "export_to_gpx": "Exportovat do GPX",
       "go_to": {
         "first_location": "Jít na první umístění",
@@ -72,10 +71,8 @@
       "message_label": "Zpráva"
     },
     "delete_device_button": {
-      "delete": "Smazat",
       "title": "Smazat {{deviceName}}",
       "description": "Zařízení a veškerá jeho přidružená data budou navždy ostraněna.",
-      "cancel": "Zrušit",
       "deleted_message": "Zařízení smazáno"
     },
     "add_device_button": {
@@ -125,8 +122,6 @@
       "copy_success": "Klíč byl úspěšně zkopírován"
     },
     "delete_api_key_button": {
-      "delete": "Smazat",
-      "cancel": "Zrušit",
       "title": "Opravdu chcete smazat API klíč pro {{name}}?"
     },
     "create_api_key_button": {
@@ -149,13 +144,7 @@
     "delete_user_button": {
       "error": "Uživatel nemůže být smazán",
       "title": "Smazat {{name}}",
-      "account_title": "Smazat účet",
-      "account_tooltip": "Smazat účet",
-      "your_account": "Můj účet",
-      "user": "Uživatel {{name}}",
-      "description": "Tato akce je nevratná. {{name}} a všechna jeho přidružená data budou navždy smazána. Opravdu si přejete pokračovat?",
-      "cancel": "Zrušit",
-      "delete": "Smazat"
+      "description": "Tato akce je nevratná. {{name}} a všechna jeho přidružená data budou navždy smazána. Opravdu si přejete pokračovat?"
     },
     "devices_select": {
       "devices": "Zařízení",
@@ -186,10 +175,6 @@
       "title": "Vytvořit úroveň"
     },
     "delete_tier_button": {
-      "actions": {
-        "cancel": "Zrušit",
-        "delete": "Smazat"
-      },
       "title": "Opravdu smazat úroveň {{name}}?",
       "description": "Uroveň {{name}} bude navždy smazána. Opravdu chcete pokračovat?"
     },
@@ -226,11 +211,7 @@
     "delete_user_locations_button": {
       "tooltip": "Smazat všechna umístění",
       "title": "Smazat všechna umístění",
-      "description": "Tato akce je nevratná. Všechna umístění přidružená uživateli {{username}} budou navždy smazána. Opravdu si přejete pokračovat?",
-      "actions": {
-        "cancel": "Zrušit",
-        "delete": "Smazat"
-      }
+      "description": "Tato akce je nevratná. Všechna umístění přidružená uživateli {{username}} budou navždy smazána. Opravdu si přejete pokračovat?"
     },
     "connection_card": {
       "status": {

@@ -25,7 +25,6 @@
       "tune_location_settings": "Locatie-instellingen afstemmen",
       "date": "Datum",
       "latest_location": "Laatste locatie",
-      "range": "Bereik",
       "export_to_gpx": "Exporteer als GPX",
       "go_to": {
         "first_location": "Ga naar de eerste locatie",
@@ -78,10 +77,8 @@
       "flash_tooltip": "Flits {{deviceName}}"
     },
     "delete_device_button": {
-      "delete": "Verwijder",
       "title": "Verwijder {{deviceName}}",
       "description": "Het apparaat en alle bijbehorende gegevens worden permanent verwijderd.",
-      "cancel": "Annuleer",
       "deleted_message": "Apparaat verwijderd"
     },
     "add_device_button": {
@@ -131,8 +128,6 @@
       "copy_success": "Sleutel succesvol gekopieerd"
     },
     "delete_api_key_button": {
-      "delete": "Verwijder",
-      "cancel": "Annuleer",
       "title": "De API-sleutel voor {{name}} verwijderen?"
     },
     "create_api_key_button": {
@@ -155,13 +150,7 @@
     "delete_user_button": {
       "error": "Kon gebruiker niet verwijderen",
       "title": "Verwijder {{name}}",
-      "account_title": "Verwijder Account",
-      "account_tooltip": "Verwijder account",
-      "your_account": "Jouw account",
-      "user": "Gebruiker {{name}}",
-      "description": "Deze actie is onomkeerbaar. {{name}} en alle bijbehorende gegevens worden permanent verwijderd. Weet je zeker dat je wilt doorgaan?",
-      "cancel": "Annuleer",
-      "delete": "Verwijder"
+      "description": "Deze actie is onomkeerbaar. {{name}} en alle bijbehorende gegevens worden permanent verwijderd. Weet je zeker dat je wilt doorgaan?"
     },
     "devices_select": {
       "devices": "Apparaten",
@@ -196,11 +185,7 @@
     },
     "delete_tier_button": {
       "title": "Verwijder {{name}} niveau?",
-      "description": "Niveau {{name}} zal permanent worden verwijderd. Weet je zeker dat je verder wilt gaan?",
-      "actions": {
-        "cancel": "Annuleer",
-        "delete": "Verwijder"
-      }
+      "description": "Niveau {{name}} zal permanent worden verwijderd. Weet je zeker dat je verder wilt gaan?"
     },
     "users_table": {
       "title": "Gebruikers",
@@ -235,11 +220,7 @@
     "delete_user_locations_button": {
       "tooltip": "Verwijder locaties",
       "title": "Verwijder Locaties",
-      "description": "Deze actie is onomkeerbaar. Elke locatie die is gekoppeld aan gebruiker {{username}} wordt permanent verwijderd. Weet u zeker dat u wilt doorgaan?",
-      "actions": {
-        "cancel": "Annuleer",
-        "delete": "Verwijder"
-      }
+      "description": "Deze actie is onomkeerbaar. Elke locatie die is gekoppeld aan gebruiker {{username}} wordt permanent verwijderd. Weet u zeker dat u wilt doorgaan?"
     },
     "connection_card": {
       "status": {
