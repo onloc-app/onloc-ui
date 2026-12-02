@@ -3,7 +3,7 @@ import {
   ChangePasswordButton,
   ChangeUsernameInput,
   DeleteAccountButton,
-} from "@/components"
+} from "./components"
 import { Title } from "@mantine/core"
 import { useTranslation } from "react-i18next"
 import classes from "./Profile.module.css"

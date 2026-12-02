@@ -1,5 +1,6 @@
 import { getDevices, getSharedDevices } from "@/api"
-import { AddDeviceButton, DeviceAccordionList, SortSelect } from "@/components"
+import { SortSelect } from "@/components"
+import { AddDeviceButton, DeviceAccordionList } from "./components"
 import { sortDevices } from "@/helpers/utils"
 import { useAuth } from "@/hooks/useAuth"
 import { Sort } from "@/types/enums"

@@ -1,5 +1,6 @@
 import { getSettings, getTiers, patchSetting, postSetting } from "@/api"
-import { SettingList, TierAccordionList, UsersTable } from "@/components"
+import { SettingList } from "@/components"
+import { TierAccordionList, UsersTable } from "./components"
 import type { Setting, Tier } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useMemo } from "react"

@@ -3,7 +3,7 @@ import {
   AddConnectionButton,
   ConnectionCard,
   NotificationBadge,
-} from "@/components"
+} from "./components"
 import { useAuth } from "@/hooks/useAuth"
 import { ConnectionStatus } from "@/types/enums"
 import type { Connection } from "@/types/types"

@@ -1,5 +1,9 @@
 {
   "components": {
+    "confirm_modal": {
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
     "main_app_bar": {
       "dashboard": "Dashboard",
       "map": "Map",
@@ -155,12 +159,13 @@
     "delete_user_button": {
       "error": "Could not delete user",
       "title": "Delete {{name}}",
-      "account_title": "Delete Account",
-      "account_tooltip": "Delete account",
-      "your_account": "Your account",
-      "user": "User {{name}}",
-      "description": "This action is irreversible. {{name}} and all associated data will be permanently deleted. Are you sure you want to continue?",
-      "cancel": "Cancel",
+      "description": "This action is irreversible. User {{name}} and all associated data will be permanently deleted. Are you sure you want to continue?",
+      "delete": "Delete"
+    },
+    "delete_account_button": {
+      "error": "Could not delete account",
+      "title": "Delete Account",
+      "description": "This action is irreversible. Your account and all associated data will be permanently deleted. Are you sure you want to continue?",
       "delete": "Delete"
     },
     "devices_select": {

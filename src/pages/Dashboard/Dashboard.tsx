@@ -7,7 +7,7 @@ import {
   MapControlBar,
   WebGLWarning,
 } from "@/components"
-import { DeviceList } from "@/components/dashboard"
+import { DeviceList } from "./components"
 import { useColorMode } from "@/contexts/theme/ThemeContext"
 import { stringToHexColor } from "@/helpers/utils"
 import { isWebglSupported } from "@/helpers/webgl"

@@ -1,15 +1,13 @@
+import { CustomAttribution, GeolocationMarker, WebGLWarning } from "@/components"
 import {
   BottomActions,
-  CustomAttribution,
   DeviceMarkers,
   EndActions,
-  GeolocationMarker,
   LocationHistoryMarkers,
   MapCanvas,
   StartActions,
   TopActions,
-  WebGLWarning,
-} from "@/components"
+} from "./components"
 import { useColorMode } from "@/contexts/theme/ThemeContext"
 import { isAllowedHour } from "@/helpers/utils"
 import { isWebglSupported } from "@/helpers/webgl"

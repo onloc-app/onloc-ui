@@ -1,5 +1,6 @@
 import { getPreferences, patchPreference, postPreference } from "@/api"
-import { KeyList, SessionList, SettingList } from "@/components"
+import { SettingList } from "@/components"
+import { KeyList, SessionList } from "./components"
 import { useAuth } from "@/hooks/useAuth"
 import { MapProjection, PreferencesKey } from "@/types/enums"
 import type { Preference, Setting } from "@/types/types"
