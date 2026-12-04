@@ -1,10 +1,5 @@
-import {
-  AccountButton,
-  LanguageSelect,
-  NavButtons,
-  OnlocLogo,
-  ThemeToggle,
-} from "@/components"
+import { LanguageSelect, OnlocLogo, ThemeToggle } from "@/components"
+import { AccountButton, NavButtons } from "./components"
 import { useAuth } from "@/hooks/useAuth"
 import { NavOptions } from "@/types/enums"
 import {

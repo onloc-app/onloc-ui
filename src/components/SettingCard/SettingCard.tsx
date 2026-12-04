@@ -1,8 +1,9 @@
 import SelectSettingTemplate from "@/types/settings/SelectSettingTemplate"
 import type SettingTemplate from "@/types/settings/SettingTemplate"
 import SwitchSettingTemplate from "@/types/settings/SwitchSettingTemplate"
+import ToggleSettingTemplate from "@/types/settings/ToggleSettingTemplate"
 import type { Setting } from "@/types/types"
-import { Card, Select, Switch, Text } from "@mantine/core"
+import { Card, SegmentedControl, Select, Switch, Text } from "@mantine/core"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import classes from "./SettingCard.module.css"
@@ -25,13 +26,15 @@ export default function SettingCard({
     setting?.value ?? String(defaultValue),
   )
 
+  const isSelect = settingTemplate instanceof SelectSettingTemplate
+
   useEffect(() => {
     if (setting?.value !== undefined) {
       setLocalValue(setting.value)
-    } else if (settingTemplate instanceof SelectSettingTemplate) {
-      setLocalValue(settingTemplate.defaultValue)
+    } else if (isSelect) {
+      setLocalValue(String(defaultValue))
     }
-  }, [setting, settingTemplate])
+  }, [setting?.value, isSelect, defaultValue])
 
   const emitChange = (value: string) => {
     setLocalValue(value)
@@ -53,6 +56,29 @@ export default function SettingCard({
               emitChange(event.target.checked ? "true" : "false")
             }}
           />
+        </div>
+      </Card>
+    )
+  }
+
+  if (settingTemplate instanceof ToggleSettingTemplate) {
+    return (
+      <Card withBorder>
+        <div className={classes["toggle-card"]}>
+          <Text>{t(desc)}</Text>
+          {settingTemplate.options.length >= 2 && (
+            <SegmentedControl
+              value={localValue}
+              onChange={(newValue) => {
+                if (!newValue) return
+                emitChange(newValue)
+              }}
+              data={settingTemplate.options.map(({ value, name }) => ({
+                value,
+                label: t(name),
+              }))}
+            />
+          )}
         </div>
       </Card>
     )

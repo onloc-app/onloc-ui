@@ -8,35 +8,35 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import classes from "./Settings.module.css"
 import type SettingTemplate from "@/types/settings/SettingTemplate"
-import SelectSettingTemplate from "@/types/settings/SelectSettingTemplate"
 import SwitchSettingTemplate from "@/types/settings/SwitchSettingTemplate"
+import ToggleSettingTemplate from "@/types/settings/ToggleSettingTemplate"
+
+const mapSettingTemplates: SettingTemplate[] = [
+  new ToggleSettingTemplate(
+    PreferencesKey.DEFAULT_PROJECTION,
+    "pages.settings.projection",
+    MapProjection.MERCATOR,
+    [
+      { value: MapProjection.MERCATOR, name: "pages.settings.mercator" },
+      { value: MapProjection.GLOBE, name: "pages.settings.globe" },
+    ],
+  ),
+  new SwitchSettingTemplate(
+    PreferencesKey.MAP_ANIMATIONS,
+    "pages.settings.map_animations",
+    true,
+  ),
+  new SwitchSettingTemplate(
+    PreferencesKey.CLUSTER_LOCATIONS,
+    "pages.settings.cluster_locations",
+    false,
+  ),
+]
 
 export default function Settings() {
   const auth = useAuth()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-
-  const mapSettingTemplates: SettingTemplate[] = [
-    new SelectSettingTemplate(
-      PreferencesKey.DEFAULT_PROJECTION,
-      "pages.settings.projection",
-      MapProjection.MERCATOR,
-      [
-        { value: MapProjection.MERCATOR, name: "pages.settings.mercator" },
-        { value: MapProjection.GLOBE, name: "pages.settings.globe" },
-      ],
-    ),
-    new SwitchSettingTemplate(
-      PreferencesKey.MAP_ANIMATIONS,
-      "pages.settings.map_animations",
-      true,
-    ),
-    new SwitchSettingTemplate(
-      PreferencesKey.CLUSTER_LOCATIONS,
-      "pages.settings.cluster_locations",
-      false,
-    ),
-  ]
 
   const { data: userPreferences = [], isLoading: isUserPreferencesLoading } =
     useQuery<Preference[]>({

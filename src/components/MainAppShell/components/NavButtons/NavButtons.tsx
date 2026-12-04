@@ -1,4 +1,4 @@
-import { NavButton } from "@/components"
+import NavButton from "../NavButton"
 import { NavOptions } from "@/types/enums"
 import { FloatingIndicator, Tabs, TabsList, TabsTab } from "@mantine/core"
 import { usePrevious } from "@mantine/hooks"
