@@ -310,7 +310,8 @@
       "globe": "地球仪",
       "projection": "默认投影方式",
       "map_animations": "地图动画",
-      "map": "地图"
+      "map": "地图",
+      "cluster_locations": "聚集位置"
     },
     "profile": {
       "account": "账号",
