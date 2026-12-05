@@ -1,22 +1,68 @@
 {
-  "components": {
-    "main_app_bar": {
-      "dashboard": "Salpicadero",
-      "map": "Mapa",
-      "devices": "Dispositivos",
-      "admin": "Administrador",
-      "settings": "Ajustes",
-      "logout": "Cerrar sesión",
-      "connections": "Conexiones"
+  "common": {
+    "actions": {
+      "cancel": "Cancelar",
+      "add": "Añadir",
+      "save": "Guardar",
+      "reset": "Reset",
+      "create": "Crear",
+      "send": "Enviar"
     },
+    "fields": {
+      "name": "Nombre",
+      "username": "Nombre de usuario",
+      "password": "Contraseña"
+    },
+    "validation": {
+      "name_required": "El nombre es necesario",
+      "username_required": "Se requiere el nombre de usuario",
+      "password_required": "Se requiere contraseña",
+      "password_confirmation_required": "Se requiere confirmación de contraseña",
+      "passwords_dont_match": "Las contraseñas no coinciden"
+    },
+    "errors": {
+      "generic": "Se produjo un error",
+      "geolocation": "No podía conseguir la ubicación actual"
+    },
+    "geolocation": {
+      "go_to_current_location": "Vaya a la ubicación actual"
+    }
+  },
+  "nav": {
+    "dashboard": "Salpicadero",
+    "map": "Mapa",
+    "devices": "Dispositivos",
+    "connections": "Conexiones",
+    "admin": "Administrador",
+    "settings": "Ajustes",
+    "logout": "Cerrar sesión"
+  },
+  "auth": {
+    "username_taken": "Nombre de usuario ya tomado",
+    "invalid_credentials": "Credenciales inválidos",
+    "login": {
+      "title": "Iniciar sesión",
+      "description": "Inicie sesión para iniciar el seguimiento de sus dispositivos"
+    },
+    "register": {
+      "title": "Registro",
+      "password_confirmation": "Confirmación de contraseña",
+      "description": "Registrar una cuenta",
+      "setup_description": "Configurar este servidor registrando una cuenta de administrador"
+    }
+  },
+  "dashboard": {
+    "devices": "Dispositivos",
+    "no_device_found": "No hay dispositivo encontrado",
+    "manage_devices": "Gestionar dispositivos",
     "device_row": {
       "latest_location": "Ubicación más reciente",
       "locate_device": "Localizar el dispositivo",
       "go_to_details": "Ir a detalles"
-    },
-    "map_controls": {
-      "go_to_current_location": "Vaya a la ubicación actual",
-      "geolocation_error": "No podía conseguir la ubicación actual",
+    }
+  },
+  "map": {
+    "controls": {
       "change_map_projection": "Cambiar la proyección del mapa",
       "zoom_in": "Zoom en",
       "zoom_out": "Reducir zoom",
@@ -48,187 +94,81 @@
         "speed": "Velocidad",
         "battery": "Batería"
       }
+    }
+  },
+  "devices": {
+    "title": "Dispositivos",
+    "shared": "Compartida",
+    "accordion": {
+      "latest_location": "Ubicación más reciente",
+      "see_on_map": "Ver en el mapa"
     },
-    "sort_select": {
-      "inverse_list": "Lista inversa"
+    "icon_label": "Icon",
+    "add": {
+      "title": "Agregar un dispositivo",
+      "type": "Tipo",
+      "added": "Dispositivo añadido"
     },
-    "device_accordion": {
-      "see_on_map": "Ver en el mapa",
-      "latest_location": "Ubicación más reciente"
+    "edit": {
+      "title": "Editar {{name}}"
     },
-    "ring_device_button": {
-      "ring_sent": "La red envió",
-      "ring_queued": "Llamada en espera",
-      "ring_label": "Anillo"
+    "delete": {
+      "description": "El dispositivo y todos sus datos asociados serán eliminados permanentemente.",
+      "deleted": "Dispositivo eliminado"
     },
-    "lock_device_button": {
-      "lock_sent": "La cerradura envió",
-      "lock_queued": "Bloqueo en espera",
-      "lock_label": "Cerradura",
-      "cancel": "Cancelar",
+    "ring": {
+      "sent": "La red envió",
+      "queued": "Llamada en espera",
+      "label": "Anillo"
+    },
+    "lock": {
+      "sent": "La cerradura envió",
+      "queued": "Bloqueo en espera",
+      "label": "Cerradura",
       "message_label": "Mensaje"
     },
-    "delete_device_button": {
-      "description": "El dispositivo y todos sus datos asociados serán eliminados permanentemente.",
-      "deleted_message": "Dispositivo eliminado"
+    "flash": {
+      "sent": "Señal enviada",
+      "queued": "Señal en cola",
+      "label": "Hacer parpadear"
     },
-    "add_device_button": {
-      "add_a_device": "Agregar un dispositivo",
-      "cancel": "Cancelar",
-      "add": "Añadir",
-      "device_added": "Dispositivo añadido",
-      "name_required": "El nombre es necesario",
-      "fields": {
-        "name": "Nombre",
-        "color": "Color",
-        "type": "Tipo"
-      }
+    "select": {
+      "devices": "Dispositivos",
+      "personal": "Personal"
     },
-    "edit_device_button": {
-      "title": "Editar {{deviceName}}",
-      "cancel": "Cancelar",
-      "save": "Guardar",
-      "reset": "Reset",
-      "fields": {
-        "name": "Nombre",
-        "color": "Color",
-        "can_ring": "Puede hacer sonar",
-        "can_lock": "Puede bloquear",
-        "can_flash": "Puede parpadear"
-      }
+    "sort": {
+      "inverse_list": "Lista inversa"
     },
-    "device_icons_select": {
-      "label": "Icon"
+    "fields": {
+      "color": "Color"
     },
-    "session_list": {
-      "sessions": "Período de sesiones",
-      "no_session": "No hay sesiones activas"
+    "permissions": {
+      "can_ring": "Puede hacer sonar",
+      "can_lock": "Puede bloquear",
+      "can_flash": "Puede parpadear"
+    }
+  },
+  "connections": {
+    "title": "Conexiones",
+    "tabs": {
+      "connections": "Conexiones",
+      "pending": "Pendiente",
+      "sent": "Enviado"
     },
-    "session_row": {
-      "current": "Sesión actual",
-      "last_used": "Último usado",
-      "delete_session": "13o período de sesiones",
-      "logout": "Cerrar sesión"
+    "card": {
+      "shared_devices": "Dispositivos compartidos"
     },
-    "key_list": {
-      "api_keys": "Claves de API"
-    },
-    "key_row": {
-      "copy_clipboard": "Copiado para el portapapeles",
-      "copy_error": "No se pudo copiar la clave de API"
-    },
-    "delete_api_key_button": {
-      "title": "Eliminar la clave de API para {{name}}?"
-    },
-    "create_api_key_button": {
-      "create": "Crear",
-      "cancel": "Cancelar",
-      "name": "Nombre",
-      "name_required": "El nombre es necesario",
-      "title": "Crear una clave de API"
-    },
-    "change_password_button": {
-      "title": "Cambiar contraseña",
-      "new_password": "Nueva contraseña",
-      "new_password_confirmation": "Nueva confirmación de contraseña",
-      "change": "Cambio",
-      "cancel": "Cancelar",
-      "password_required": "Se requiere contraseña",
-      "password_confirmation_required": "Se requiere confirmación de contraseña",
-      "passwords_dont_match": "Las contraseñas no coinciden"
-    },
-    "delete_user_button": {
-      "error": "No se puede eliminar el usuario",
-      "title": "Suprimir {{name}}",
-      "description": "Esta acción es irreversible. {{name}} y todos los datos asociados serán eliminados permanentemente. ¿Seguro que quieres continuar?"
-    },
-    "devices_select": {
-      "categories": {
-        "personal": "Personal",
-        "shared": "Compartida"
-      },
-      "devices": "Dispositivos"
-    },
-    "tier_accordion_list": {
-      "title": "Tiros"
-    },
-    "tier_accordion": {
-      "actions": {
-        "save": "Guardar",
-        "reset": "Reset"
-      }
-    },
-    "max_devices_field": {
-      "label": "Dispositivos máximos",
-      "unlimited": "Ilimitados"
-    },
-    "create_tier_button": {
-      "tooltip": "Crear un nivel",
-      "title": "Crear un Tier",
-      "name_field": {
-        "label": "Nombre"
-      },
-      "actions": {
-        "cancel": "Cancelar",
-        "create": "Crear"
-      }
-    },
-    "delete_tier_button": {
-      "title": "Eliminar {{name}} Tier?",
-      "description": "Tier {{name}} será eliminado permanentemente. ¿Seguro que quieres continuar?"
-    },
-    "users_table": {
-      "title": "Usuarios",
-      "empty_table_message": "No se encontraron usuarios",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "created_at": {
-          "name": "Creado en"
-        },
-        "updated_at": {
-          "name": "Actualizado en"
-        },
-        "number_of_locations": {
-          "name": "Lugares"
-        },
-        "tier": {
-          "name": "Nivel"
-        },
-        "actions": {
-          "name": "Acciones"
-        },
-        "username": {
-          "name": "Nombre de usuario"
-        },
-        "number_of_devices": {
-          "name": "Dispositivos"
-        }
-      }
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Elimina ubicaciones",
-      "title": "Elimina Ubicaciones",
-      "description": "Esta acción es irreversible. Cada ubicación asociada con el usuario {{username}} será eliminada permanentemente. ¿Seguro que quieres continuar?"
-    },
-    "connection_card": {
-      "status": {
-        "pending": "Pendiente"
-      },
-      "shared_devices": {
-        "title": "Dispositivos compartidos"
-      }
-    },
-    "add_connection_button": {
+    "add": {
       "title": "Agregar una conexión",
       "select_label": "Usuario",
-      "connection_added": "Solicitud de conexión enviada",
-      "connection_exists": "Ya existe conexión",
-      "send": "Enviar",
-      "cancel": "Cancelar"
+      "added": "Solicitud de conexión enviada",
+      "exists": "Ya existe conexión"
     },
-    "reject_connection_button": {
+    "accept": {
+      "accepted": "Solicitud de conexión aceptada",
+      "error": "No se puede aceptar la solicitud de conexión"
+    },
+    "reject": {
       "rejected": "Solicitud de conexión rechazada",
       "canceled": "Solicitud de conexión cancelada",
       "removed": "Conexión retirada",
@@ -238,106 +178,98 @@
         "removed": "No se puede eliminar la conexión"
       }
     },
-    "accept_connection_button": {
-      "accepted": "Solicitud de conexión aceptada",
-      "error": "No se puede aceptar la solicitud de conexión"
-    },
-    "add_shared_device_button": {
-      "title": "Agregar un dispositivo compartido",
-      "cancel": "Cancelar",
-      "add": "Añadir",
-      "can_ring_label": "Puede hacer sonar",
-      "can_lock_label": "Puede bloquear",
-      "can_flash_label": "Puede parpadear"
-    },
-    "avatar_picker": {
-      "avatar": "Avatar",
+    "share_device": {
+      "title": "Agregar un dispositivo compartido"
+    }
+  },
+  "profile": {
+    "account": "Cuenta",
+    "avatar": {
+      "title": "Avatar",
       "upload": "Subir"
     },
-    "flash_device_button": {
-      "flash_sent": "Señal enviada",
-      "flash_queued": "Señal en cola",
-      "flash_label": "Hacer parpadear"
-    }
+    "change_password": {
+      "title": "Cambiar contraseña",
+      "new_password": "Nueva contraseña",
+      "new_password_confirmation": "Nueva confirmación de contraseña",
+      "change": "Cambio"
+    },
+    "updated": "Usuario parcheado"
   },
-  "pages": {
-    "login": {
-      "register": "Registro",
-      "description": "Inicie sesión para iniciar el seguimiento de sus dispositivos",
-      "username_required": "Se requiere el nombre de usuario",
-      "password_required": "Se requiere contraseña",
-      "login": "Iniciar sesión",
-      "username": "Nombre de usuario",
-      "password": "Contraseña"
-    },
-    "register": {
-      "register": "Registro",
-      "password_confirmation": "Confirmación de contraseña",
-      "description": "Registrar una cuenta",
-      "setup_description": "Configurar este servidor registrando una cuenta de administrador",
-      "username_required": "Se requiere el nombre de usuario",
-      "password_required": "Se requiere contraseña",
-      "password_confirmation_required": "Se requiere confirmación de contraseña",
-      "passwords_dont_match": "Las contraseñas no coinciden",
-      "login": "Iniciar sesión",
-      "username": "Nombre de usuario",
-      "password": "Contraseña"
-    },
-    "dashboard": {
-      "no_device_found": "No hay dispositivo encontrado",
-      "manage_devices": "Gestionar dispositivos",
-      "devices": "Dispositivos"
-    },
-    "devices": {
-      "shared": "Compartida",
-      "title": "Dispositivos"
-    },
-    "settings": {
+  "settings": {
+    "map": {
+      "title": "Mapa",
+      "projection": "Método de proyección predeterminada",
       "mercator": "Mercator",
       "globe": "Globo",
-      "projection": "Método de proyección predeterminada",
-      "map_animations": "Animaciones de mapa",
-      "map": "Mapa"
+      "animations": "Animaciones de mapa"
     },
-    "profile": {
-      "save": "Guardar",
-      "account": "Cuenta",
-      "username": "Nombre de usuario"
+    "sessions": {
+      "title": "Período de sesiones",
+      "empty": "No hay sesiones activas",
+      "current": "Sesión actual",
+      "last_used": "Último usado",
+      "delete": "13o período de sesiones"
     },
-    "admin": {
-      "setting_list": {
-        "title": "Configuración del servidor"
+    "api_keys": {
+      "title": "Claves de API",
+      "copy_clipboard": "Copiado para el portapapeles",
+      "copy_error": "No se pudo copiar la clave de API",
+      "create": {
+        "title": "Crear una clave de API"
       },
-      "settings": {
-        "registration": {
-          "description": "Permitir nuevo registro de usuarios"
-        },
-        "default_tier": {
-          "description": "Tier por defecto asignado a nuevos usuarios"
-        },
-        "select_label": "Nivel"
+      "delete": {
+        "title": "Eliminar la clave de API para {{name}}?"
       }
-    },
-    "connections": {
-      "tabs": {
-        "pending": {
-          "title": "Pendiente"
-        },
-        "sent": {
-          "title": "Enviado"
-        },
-        "connections": {
-          "title": "Conexiones"
-        }
-      },
-      "title": "Conexiones"
     }
   },
-  "auth": {
-    "user_patched": "Usuario parcheado",
-    "username_taken": "Nombre de usuario ya tomado",
-    "generic_error": "Se produjo un error",
-    "invalid_credentials": "Credenciales inválidos"
+  "admin": {
+    "settings": {
+      "title": "Configuración del servidor",
+      "registration": {
+        "description": "Permitir nuevo registro de usuarios"
+      },
+      "default_tier": {
+        "description": "Tier por defecto asignado a nuevos usuarios",
+        "placeholder": "Nivel"
+      }
+    },
+    "tiers": {
+      "title": "Tiros",
+      "max_devices": "Dispositivos máximos",
+      "unlimited": "Ilimitados",
+      "create": {
+        "tooltip": "Crear un nivel",
+        "title": "Crear un Tier"
+      },
+      "delete": {
+        "title": "Eliminar {{name}} Tier?",
+        "description": "Tier {{name}} será eliminado permanentemente. ¿Seguro que quieres continuar?"
+      }
+    },
+    "users": {
+      "title": "Usuarios",
+      "empty": "No se encontraron usuarios",
+      "columns": {
+        "id": "ID",
+        "created_at": "Creado en",
+        "updated_at": "Actualizado en",
+        "devices": "Dispositivos",
+        "locations": "Lugares",
+        "actions": "Acciones",
+        "tier": "Nivel"
+      },
+      "delete": {
+        "title": "Suprimir {{name}}",
+        "description": "Esta acción es irreversible. {{name}} y todos los datos asociados serán eliminados permanentemente. ¿Seguro que quieres continuar?",
+        "error": "No se puede eliminar el usuario"
+      },
+      "delete_locations": {
+        "tooltip": "Elimina ubicaciones",
+        "title": "Elimina Ubicaciones",
+        "description": "Esta acción es irreversible. Cada ubicación asociada con el usuario {{name}} será eliminada permanentemente. ¿Seguro que quieres continuar?"
+      }
+    }
   },
   "enums": {
     "sort": {

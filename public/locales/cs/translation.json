@@ -1,25 +1,78 @@
 {
-  "components": {
-    "main_app_bar": {
-      "dashboard": "Ovládací panel",
-      "map": "Mapa",
-      "devices": "Zařízení",
-      "admin": "Administrátor",
-      "settings": "Nastavení",
-      "logout": "Odhlásit se",
-      "connections": "Připojení"
+  "common": {
+    "actions": {
+      "cancel": "Zrušit",
+      "add": "Přidat",
+      "save": "Uložit",
+      "reset": "Resetovat",
+      "create": "Vytvořit",
+      "send": "Poslat",
+      "delete": "Smazat"
     },
+    "fields": {
+      "name": "Jméno",
+      "username": "Uživatelské jméno",
+      "password": "Heslo"
+    },
+    "validation": {
+      "name_required": "Je požadováno jméno",
+      "username_required": "Je vyžadováno uživatelské jméno",
+      "password_required": "Je vyžadováno heslo",
+      "password_confirmation_required": "Je vyžadováno potvrzení hesla",
+      "passwords_dont_match": "Hesla se neshodují"
+    },
+    "errors": {
+      "generic": "Nastala chyba",
+      "webgl_unsupported": "WebGL je deaktivováno nebo jej váš prohlížeč nepodporuje.",
+      "geolocation": "Nebylo možné získat aktuální polohu"
+    },
+    "geolocation": {
+      "go_to_current_location": "Jít na aktuální polohu"
+    },
+    "warnings": {
+      "server_outdated": "Verze tohoto serveru je zastaralá. K dispozici je již novější verze Onloc."
+    }
+  },
+  "nav": {
+    "dashboard": "Ovládací panel",
+    "map": "Mapa",
+    "devices": "Zařízení",
+    "connections": "Připojení",
+    "admin": "Administrátor",
+    "settings": "Nastavení",
+    "logout": "Odhlásit se"
+  },
+  "auth": {
+    "username_taken": "Uživatelské jméno je již zabrané",
+    "invalid_credentials": "Neplatné přihlašovací údaje",
+    "login": {
+      "title": "Přihlásit se",
+      "description": "Přihlaste se, abyste mohli sledovat svá zařízení"
+    },
+    "register": {
+      "title": "Registrace",
+      "password_confirmation": "Potvrzení hesla",
+      "description": "Zaregistrujte se",
+      "setup_description": "Nastavte tento server registrací účtu administrátora"
+    }
+  },
+  "dashboard": {
+    "devices": "Zařízení",
+    "no_device_found": "Nebyla nalezena žádná zařízení",
+    "manage_devices": "Spravovat zařízení",
     "device_row": {
       "latest_location": "Poslední umístění",
-      "go_to_details": "Zobrazit detaily",
-      "locate_device": "Lokalizovat zařízení"
-    },
-    "map_controls": {
-      "go_to_current_location": "Jít na aktuální polohu",
-      "geolocation_error": "Nebylo možné získat aktuální polohu",
+      "locate_device": "Lokalizovat zařízení",
+      "go_to_details": "Zobrazit detaily"
+    }
+  },
+  "map": {
+    "controls": {
+      "change_map_projection": "Změnit zobrazení mapy",
       "zoom_in": "Přiblížit",
       "zoom_out": "Oddálit",
-      "change_map_projection": "Změnit zobrazení mapy",
+      "fit_bounds": "Přizpůsobit zobrazení",
+      "reset_heading_pitch": "Resetovat orientaci",
       "tune_location_settings": "Ladit nastavení polohy",
       "date": "Datum",
       "latest_location": "Poslední umístění",
@@ -33,9 +86,7 @@
       "show_avatars": "Ukázat avatary",
       "hide_avatars": "Skrýt avatary",
       "enable_auto_focus": "Následovat aktuální umístění",
-      "disable_auto_focus": "Zastavit následování aktuálního umístění",
-      "fit_bounds": "Přizpůsobit zobrazení",
-      "reset_heading_pitch": "Resetovat orientaci"
+      "disable_auto_focus": "Zastavit následování aktuálního umístění"
     },
     "location_details": {
       "details": "Detaily",
@@ -48,188 +99,85 @@
         "speed": "Rychlost",
         "battery": "Baterie"
       }
-    },
-    "sort_select": {
-      "inverse_list": "Převrátit zobrazení"
-    },
-    "device_accordion": {
+    }
+  },
+  "devices": {
+    "title": "Zařízení",
+    "shared": "Sdílené",
+    "accordion": {
       "latest_location": "Poslední umístění",
       "see_on_map": "Najít na mapě"
     },
-    "ring_device_button": {
-      "ring_sent": "Prozvonění odesláno",
-      "ring_queued": "Prozvonění zařazeno do fronty",
-      "ring_label": "Prozvonit",
-      "ring_tooltip": "Prozvonit {{deviceName}}"
+    "icon_label": "Ikona",
+    "add": {
+      "title": "Přidat zařízení",
+      "type": "Typ",
+      "added": "Zařízení přidáno"
     },
-    "lock_device_button": {
-      "lock_sent": "Uzamknutí posláno",
-      "lock_queued": "Uzamknutí zařazeno do fronty",
-      "lock_label": "Uzamknout",
-      "lock_tooltip": "Uzamknout {{deviceName}}",
-      "cancel": "Zrušit",
+    "edit": {
+      "title": "Upravit {{name}}"
+    },
+    "delete": {
+      "title": "Smazat {{name}}",
+      "description": "Zařízení a veškerá jeho přidružená data budou navždy ostraněna.",
+      "deleted": "Zařízení smazáno"
+    },
+    "ring": {
+      "sent": "Prozvonění odesláno",
+      "queued": "Prozvonění zařazeno do fronty",
+      "label": "Prozvonit",
+      "tooltip": "Prozvonit {{name}}"
+    },
+    "lock": {
+      "sent": "Uzamknutí posláno",
+      "queued": "Uzamknutí zařazeno do fronty",
+      "label": "Uzamknout",
+      "tooltip": "Uzamknout {{name}}",
       "message_label": "Zpráva"
     },
-    "delete_device_button": {
-      "title": "Smazat {{deviceName}}",
-      "description": "Zařízení a veškerá jeho přidružená data budou navždy ostraněna.",
-      "deleted_message": "Zařízení smazáno"
+    "flash": {
+      "sent": "Zasvícení bylo posláno",
+      "queued": "Zasvícení bylo zařazeno do fronty",
+      "label": "Zasvítit",
+      "tooltip": "Zasvítit {{name}}"
     },
-    "add_device_button": {
-      "add_a_device": "Přidat zařízení",
-      "cancel": "Zrušit",
-      "add": "Přidat",
-      "device_added": "Zařízení přidáno",
-      "name_required": "Je požadováno jméno",
-      "fields": {
-        "name": "Jméno",
-        "color": "Barva",
-        "type": "Typ"
-      }
-    },
-    "edit_device_button": {
-      "title": "Upravit {{deviceName}}",
-      "cancel": "Zrušit",
-      "save": "Uložit",
-      "reset": "Resetovat",
-      "fields": {
-        "name": "Jméno",
-        "color": "Barva",
-        "can_ring": "Může být prozvoněno",
-        "can_lock": "Může být uzamčeno",
-        "can_flash": "Může zasvítit"
-      }
-    },
-    "device_icons_select": {
-      "label": "Ikona"
-    },
-    "session_list": {
-      "sessions": "Sezení",
-      "no_session": "Žádná aktivní sezení"
-    },
-    "session_row": {
-      "current": "Aktuální sezení",
-      "last_used": "Poslední použité",
-      "logout": "Odhlásit se",
-      "delete_session": "Smazat sezení"
-    },
-    "key_list": {
-      "api_keys": "API klíče"
-    },
-    "key_row": {
-      "copy_clipboard": "Zkopírovat do schránky",
-      "copy_error": "Kopírování API klíče selhalo",
-      "copy_success": "Klíč byl úspěšně zkopírován"
-    },
-    "delete_api_key_button": {
-      "title": "Opravdu chcete smazat API klíč pro {{name}}?"
-    },
-    "create_api_key_button": {
-      "create": "Vytvořit",
-      "cancel": "Zrušit",
-      "name": "Jméno",
-      "name_required": "Je vyžadováno jméno",
-      "title": "Vytvořit API klíč"
-    },
-    "change_password_button": {
-      "title": "Změnit heslo",
-      "new_password": "Nové heslo",
-      "new_password_confirmation": "Nové heslo znovu",
-      "change": "Změnit",
-      "cancel": "Zrušit",
-      "password_required": "Je vyžadováno heslo",
-      "password_confirmation_required": "Je vyžadováno potvrzení hesla",
-      "passwords_dont_match": "Hesla se neshodují"
-    },
-    "delete_user_button": {
-      "error": "Uživatel nemůže být smazán",
-      "title": "Smazat {{name}}",
-      "description": "Tato akce je nevratná. {{name}} a všechna jeho přidružená data budou navždy smazána. Opravdu si přejete pokračovat?"
-    },
-    "devices_select": {
+    "select": {
       "devices": "Zařízení",
-      "categories": {
-        "personal": "Osobní",
-        "shared": "Sdílené"
-      }
+      "personal": "Osobní"
     },
-    "tier_accordion": {
-      "actions": {
-        "save": "Uložit",
-        "reset": "Resetovat"
-      }
+    "sort": {
+      "inverse_list": "Převrátit zobrazení"
     },
-    "max_devices_field": {
-      "label": "Maximální počet zařízení",
-      "unlimited": "Neomezený"
+    "fields": {
+      "color": "Barva"
     },
-    "create_tier_button": {
-      "name_field": {
-        "label": "Jméno"
-      },
-      "actions": {
-        "cancel": "Zrušit",
-        "create": "Vytvořit"
-      },
-      "tooltip": "Vytvořit úroveň",
-      "title": "Vytvořit úroveň"
+    "permissions": {
+      "can_ring": "Může být prozvoněno",
+      "can_lock": "Může být uzamčeno",
+      "can_flash": "Může zasvítit"
+    }
+  },
+  "connections": {
+    "title": "Spojení",
+    "tabs": {
+      "connections": "Spojení",
+      "pending": "Čekající",
+      "sent": "Posláno"
     },
-    "delete_tier_button": {
-      "title": "Opravdu smazat úroveň {{name}}?",
-      "description": "Uroveň {{name}} bude navždy smazána. Opravdu chcete pokračovat?"
+    "card": {
+      "shared_devices": "Sdílená zařízení"
     },
-    "users_table": {
-      "title": "Uživatelé",
-      "empty_table_message": "Nebyli nalezení žádní uživatelé",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "username": {
-          "name": "Uživatelské jméno"
-        },
-        "created_at": {
-          "name": "Vytvořeno"
-        },
-        "updated_at": {
-          "name": "Upraveno"
-        },
-        "number_of_devices": {
-          "name": "Zařízení"
-        },
-        "number_of_locations": {
-          "name": "Umístění"
-        },
-        "actions": {
-          "name": "Akce"
-        },
-        "tier": {
-          "name": "Úroveň"
-        }
-      }
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Smazat všechna umístění",
-      "title": "Smazat všechna umístění",
-      "description": "Tato akce je nevratná. Všechna umístění přidružená uživateli {{username}} budou navždy smazána. Opravdu si přejete pokračovat?"
-    },
-    "connection_card": {
-      "status": {
-        "pending": "Čekající"
-      },
-      "shared_devices": {
-        "title": "Sdílená zařízení"
-      }
-    },
-    "add_connection_button": {
+    "add": {
       "title": "Přidat připojení",
       "select_label": "Uživatel",
-      "connection_added": "Žádost o spojení byla odeslána",
-      "connection_exists": "Spojení již existuje",
-      "send": "Poslat",
-      "cancel": "Zrušit"
+      "added": "Žádost o spojení byla odeslána",
+      "exists": "Spojení již existuje"
     },
-    "reject_connection_button": {
+    "accept": {
+      "accepted": "Žádost o spojení byla přijata",
+      "error": "Žádost o spojení nemohla být přijata"
+    },
+    "reject": {
       "rejected": "Žádost o spojení byla zamítnuta",
       "canceled": "Žádost o spojení byla zrušena",
       "removed": "Spojení bylo odstraněno",
@@ -239,119 +187,103 @@
         "removed": "Spojení nemohlo být odstraněno"
       }
     },
-    "accept_connection_button": {
-      "accepted": "Žádost o spojení byla přijata",
-      "error": "Žádost o spojení nemohla být přijata"
-    },
-    "add_shared_device_button": {
-      "title": "Přidat sdílené zařízení",
-      "cancel": "Zrušit",
-      "add": "Přidat",
-      "can_ring_label": "Může být prozvoněno",
-      "can_lock_label": "Může být uzamčeno",
-      "can_flash_label": "Může zasvítit"
-    },
-    "avatar_picker": {
-      "avatar": "Avatar",
-      "upload": "Nahrát",
-      "delete": "Smazat"
-    },
-    "webgl_warning": {
-      "label": "WebGL je deaktivováno nebo jej váš prohlížeč nepodporuje."
-    },
-    "flash_device_button": {
-      "flash_sent": "Zasvícení bylo posláno",
-      "flash_queued": "Zasvícení bylo zařazeno do fronty",
-      "flash_label": "Zasvítit",
-      "flash_tooltip": "Zasvítit {{deviceName}}"
-    },
-    "tier_accordion_list": {
-      "title": "Úrovně"
+    "share_device": {
+      "title": "Přidat sdílené zařízení"
     }
   },
-  "pages": {
-    "not_found": {
-      "title": "404 - Stránka nenalezena",
-      "go_back_button_label": "Jít zpět"
+  "profile": {
+    "account": "Účet",
+    "avatar": {
+      "title": "Avatar",
+      "upload": "Nahrát"
     },
-    "login": {
-      "login": "Přihlásit se",
-      "register": "Registrace",
-      "username": "Uživatelské jméno",
-      "password": "Heslo",
-      "description": "Přihlaste se, abyste mohli sledovat svá zařízení",
-      "username_required": "Je vyžadováno uživatelské jméno",
-      "password_required": "Je vyžadováno heslo"
+    "change_password": {
+      "title": "Změnit heslo",
+      "new_password": "Nové heslo",
+      "new_password_confirmation": "Nové heslo znovu",
+      "change": "Změnit"
     },
-    "register": {
-      "register": "Registrace",
-      "login": "Přihlásit se",
-      "username": "Uživatelské jméno",
-      "password": "Heslo",
-      "password_confirmation": "Potvrzení hesla",
-      "description": "Zaregistrujte se",
-      "setup_description": "Nastavte tento server registrací účtu administrátora",
-      "username_required": "Je vyžadováno uživatelské jméno",
-      "password_required": "Je vyžadováno heslo",
-      "password_confirmation_required": "Je vyžadováno potvrzení hesla",
-      "passwords_dont_match": "Hesla se neshodují"
-    },
-    "dashboard": {
-      "devices": "Zařízení",
-      "no_device_found": "Nebyla nalezena žádná zařízení",
-      "manage_devices": "Spravovat zařízení"
-    },
-    "devices": {
-      "title": "Zařízení",
-      "shared": "Sdílené"
-    },
-    "settings": {
-      "globe": "Glóbus",
+    "updated": "Uživatel byl opraven"
+  },
+  "settings": {
+    "map": {
+      "title": "Mapa",
       "projection": "Výchozí metoda zobrazení",
-      "map_animations": "Animace mapy",
-      "map": "Mapa",
-      "mercator": "Mercator"
+      "mercator": "Mercator",
+      "globe": "Glóbus",
+      "animations": "Animace mapy"
     },
-    "profile": {
-      "account": "Účet",
-      "username": "Uživatelské jméno",
-      "save": "Uložit"
+    "sessions": {
+      "title": "Sezení",
+      "empty": "Žádná aktivní sezení",
+      "current": "Aktuální sezení",
+      "last_used": "Poslední použité",
+      "delete": "Smazat sezení"
     },
-    "admin": {
-      "setting_list": {
-        "title": "Nastavení serveru"
+    "api_keys": {
+      "title": "API klíče",
+      "copy_clipboard": "Zkopírovat do schránky",
+      "copy_error": "Kopírování API klíče selhalo",
+      "copy_success": "Klíč byl úspěšně zkopírován",
+      "create": {
+        "title": "Vytvořit API klíč"
       },
-      "settings": {
-        "registration": {
-          "description": "Povolit registraci novým uživatelům"
-        },
-        "default_tier": {
-          "description": "Výchozí úroveň nastavená uživatelům"
-        },
-        "select_label": "Úroveň"
-      }
-    },
-    "connections": {
-      "title": "Spojení",
-      "tabs": {
-        "connections": {
-          "title": "Spojení"
-        },
-        "pending": {
-          "title": "Čekající"
-        },
-        "sent": {
-          "title": "Posláno"
-        }
+      "delete": {
+        "title": "Opravdu chcete smazat API klíč pro {{name}}?"
       }
     }
   },
-  "auth": {
-    "username_taken": "Uživatelské jméno je již zabrané",
-    "generic_error": "Nastala chyba",
-    "invalid_credentials": "Neplatné přihlašovací údaje",
-    "server_outdated": "Verze tohoto serveru je zastaralá. K dispozici je již novější verze Onloc.",
-    "user_patched": "Uživatel byl opraven"
+  "admin": {
+    "settings": {
+      "title": "Nastavení serveru",
+      "registration": {
+        "description": "Povolit registraci novým uživatelům"
+      },
+      "default_tier": {
+        "description": "Výchozí úroveň nastavená uživatelům",
+        "placeholder": "Úroveň"
+      }
+    },
+    "tiers": {
+      "title": "Úrovně",
+      "max_devices": "Maximální počet zařízení",
+      "unlimited": "Neomezený",
+      "create": {
+        "tooltip": "Vytvořit úroveň",
+        "title": "Vytvořit úroveň"
+      },
+      "delete": {
+        "title": "Opravdu smazat úroveň {{name}}?",
+        "description": "Uroveň {{name}} bude navždy smazána. Opravdu chcete pokračovat?"
+      }
+    },
+    "users": {
+      "title": "Uživatelé",
+      "empty": "Nebyli nalezení žádní uživatelé",
+      "columns": {
+        "id": "ID",
+        "created_at": "Vytvořeno",
+        "updated_at": "Upraveno",
+        "devices": "Zařízení",
+        "locations": "Umístění",
+        "actions": "Akce",
+        "tier": "Úroveň"
+      },
+      "delete": {
+        "title": "Smazat {{name}}",
+        "description": "Tato akce je nevratná. {{name}} a všechna jeho přidružená data budou navždy smazána. Opravdu si přejete pokračovat?",
+        "error": "Uživatel nemůže být smazán"
+      },
+      "delete_locations": {
+        "tooltip": "Smazat všechna umístění",
+        "title": "Smazat všechna umístění",
+        "description": "Tato akce je nevratná. Všechna umístění přidružená uživateli {{name}} budou navždy smazána. Opravdu si přejete pokračovat?"
+      }
+    }
+  },
+  "not_found": {
+    "title": "404 - Stránka nenalezena",
+    "go_back": "Jít zpět"
   },
   "enums": {
     "sort": {
@@ -359,8 +291,8 @@
       "latest_location": "Poslední umístění"
     },
     "device_type": {
-      "mobile_app": "Mobilní aplikace",
-      "tracker": "Sledovací zařízení"
+      "tracker": "Sledovací zařízení",
+      "mobile_app": "Mobilní aplikace"
     }
   }
 }

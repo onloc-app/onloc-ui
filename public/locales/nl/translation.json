@@ -1,22 +1,72 @@
 {
-  "components": {
-    "main_app_bar": {
-      "dashboard": "Dashboard",
-      "map": "Kaart",
-      "devices": "Apparaten",
-      "admin": "Beheerder",
-      "settings": "Instellingen",
-      "logout": "Uitloggen",
-      "connections": "Connecties"
+  "common": {
+    "actions": {
+      "cancel": "Annuleer",
+      "add": "Voeg toe",
+      "save": "Opslaan",
+      "reset": "Reset",
+      "create": "Creëer",
+      "send": "Verstuur"
     },
+    "fields": {
+      "name": "Naam",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord"
+    },
+    "validation": {
+      "name_required": "Naam is verplicht",
+      "username_required": "Gebruikersnaam is verplicht",
+      "password_required": "Wachtwoord is verplicht",
+      "password_confirmation_required": "Wachtwoordbevestiging is verplicht",
+      "passwords_dont_match": "Wachtwoorden komen niet overeen"
+    },
+    "errors": {
+      "generic": "Er is een fout opgetreden",
+      "webgl_unsupported": "WebGL is uitgeschakeld of wordt niet ondersteund in deze browser.",
+      "geolocation": "Kon huidige locatie niet opvragen"
+    },
+    "geolocation": {
+      "go_to_current_location": "Ga naar huidige locatie"
+    },
+    "warnings": {
+      "server_outdated": "Deze serverversie is verouderd. Er is een nieuwere versie van Onloc beschikbaar."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "map": "Kaart",
+    "devices": "Apparaten",
+    "connections": "Connecties",
+    "admin": "Beheerder",
+    "settings": "Instellingen",
+    "logout": "Uitloggen"
+  },
+  "auth": {
+    "username_taken": "Gebruikersnaam al in gebruik",
+    "invalid_credentials": "Ongeldige inloggegevens",
+    "login": {
+      "title": "Log in",
+      "description": "Log in om uw apparaten te volgen"
+    },
+    "register": {
+      "title": "Registreer",
+      "password_confirmation": "Wachtwoord Bevestiging",
+      "description": "Registreer een account",
+      "setup_description": "Stel deze server in door een beheerdersaccount te registreren"
+    }
+  },
+  "dashboard": {
+    "devices": "Apparaten",
+    "no_device_found": "Geen apparaat gevonden",
+    "manage_devices": "Beheer apparaten",
     "device_row": {
       "latest_location": "Laatste locatie",
       "locate_device": "Vind apparaat",
       "go_to_details": "Ga naar details"
-    },
-    "map_controls": {
-      "go_to_current_location": "Ga naar huidige locatie",
-      "geolocation_error": "Kon huidige locatie niet opvragen",
+    }
+  },
+  "map": {
+    "controls": {
       "change_map_projection": "Wijzig de projectie van de kaart",
       "zoom_in": "Inzoomen",
       "zoom_out": "Uitzoomen",
@@ -48,197 +98,85 @@
         "speed": "Snelheid",
         "battery": "Batterij"
       }
-    },
-    "sort_select": {
-      "inverse_list": "Omgekeerde lijst"
-    },
-    "device_accordion": {
+    }
+  },
+  "devices": {
+    "title": "Apparaten",
+    "shared": "Gedeeld",
+    "accordion": {
       "latest_location": "Laatste locatie",
       "see_on_map": "Bekijk op kaart"
     },
-    "ring_device_button": {
-      "ring_sent": "Bel verstuurd",
-      "ring_queued": "Bel in de wachtrij",
-      "ring_label": "Bel",
-      "ring_tooltip": "Bel {{deviceName}}"
+    "icon_label": "Icoon",
+    "add": {
+      "title": "Voeg Apparaat toe",
+      "type": "Type",
+      "added": "Aparaat toegevoegd"
     },
-    "lock_device_button": {
-      "lock_sent": "Versleuteling verstuurd",
-      "lock_queued": "Versleuteling in de wachtrij",
-      "lock_label": "Versleuteling",
-      "lock_tooltip": "Versleutel {{deviceName}}",
-      "cancel": "Annuleer",
+    "edit": {
+      "title": "{{name}} aanpassen"
+    },
+    "delete": {
+      "title": "Verwijder {{name}}",
+      "description": "Het apparaat en alle bijbehorende gegevens worden permanent verwijderd.",
+      "deleted": "Apparaat verwijderd"
+    },
+    "ring": {
+      "sent": "Bel verstuurd",
+      "queued": "Bel in de wachtrij",
+      "label": "Bel",
+      "tooltip": "Bel {{name}}"
+    },
+    "lock": {
+      "sent": "Versleuteling verstuurd",
+      "queued": "Versleuteling in de wachtrij",
+      "label": "Versleuteling",
+      "tooltip": "Versleutel {{name}}",
       "message_label": "Bericht"
     },
-    "flash_device_button": {
-      "flash_sent": "Flits verzonden",
-      "flash_queued": "Flits in de wachtrij",
-      "flash_label": "Flits",
-      "flash_tooltip": "Flits {{deviceName}}"
+    "flash": {
+      "sent": "Flits verzonden",
+      "queued": "Flits in de wachtrij",
+      "label": "Flits",
+      "tooltip": "Flits {{name}}"
     },
-    "delete_device_button": {
-      "title": "Verwijder {{deviceName}}",
-      "description": "Het apparaat en alle bijbehorende gegevens worden permanent verwijderd.",
-      "deleted_message": "Apparaat verwijderd"
-    },
-    "add_device_button": {
-      "add_a_device": "Voeg Apparaat toe",
-      "cancel": "Annuleer",
-      "add": "Voeg toe",
-      "device_added": "Aparaat toegevoegd",
-      "name_required": "Naam is verplicht",
-      "fields": {
-        "name": "Naam",
-        "color": "Kleur",
-        "type": "Type"
-      }
-    },
-    "edit_device_button": {
-      "title": "{{deviceName}} aanpassen",
-      "cancel": "Annuleer",
-      "save": "Opslaan",
-      "reset": "Reset",
-      "fields": {
-        "name": "Naam",
-        "color": "Kleur",
-        "can_ring": "Kan bellen",
-        "can_lock": "Kan versleutelen",
-        "can_flash": "Kan flitsen"
-      }
-    },
-    "device_icons_select": {
-      "label": "Icoon"
-    },
-    "session_list": {
-      "sessions": "Sessies",
-      "no_session": "Geen actieve sessies"
-    },
-    "session_row": {
-      "current": "Huidige sessie",
-      "last_used": "Laatst gebruikt",
-      "logout": "Uitloggen",
-      "delete_session": "Verwijder sessie"
-    },
-    "key_list": {
-      "api_keys": "API-sleutels"
-    },
-    "key_row": {
-      "copy_clipboard": "Kopiëren naar het klembord",
-      "copy_error": "API-sleutel kopiëren niet gelukt",
-      "copy_success": "Sleutel succesvol gekopieerd"
-    },
-    "delete_api_key_button": {
-      "title": "De API-sleutel voor {{name}} verwijderen?"
-    },
-    "create_api_key_button": {
-      "create": "Creëer",
-      "cancel": "Annuleer",
-      "name": "Naam",
-      "name_required": "Naam is verplicht",
-      "title": "Creëer een API-sleutel"
-    },
-    "change_password_button": {
-      "title": "Verander wachtwoord",
-      "new_password": "Nieuw wachtwoord",
-      "new_password_confirmation": "Bevestig nieuw wachtwoord",
-      "change": "Verander",
-      "cancel": "Annuleer",
-      "password_required": "Wachtwoord is verplicht",
-      "password_confirmation_required": "Bevestiging van wachtwoord is verplicht",
-      "passwords_dont_match": "Wachtwoorden komen niet overeen"
-    },
-    "delete_user_button": {
-      "error": "Kon gebruiker niet verwijderen",
-      "title": "Verwijder {{name}}",
-      "description": "Deze actie is onomkeerbaar. {{name}} en alle bijbehorende gegevens worden permanent verwijderd. Weet je zeker dat je wilt doorgaan?"
-    },
-    "devices_select": {
+    "select": {
       "devices": "Apparaten",
-      "categories": {
-        "personal": "Persoonlijk",
-        "shared": "Gedeeld"
-      }
+      "personal": "Persoonlijk"
     },
-    "tier_accordion_list": {
-      "title": "Niveaus"
+    "sort": {
+      "inverse_list": "Omgekeerde lijst"
     },
-    "tier_accordion": {
-      "actions": {
-        "save": "Opslaan",
-        "reset": "Opnieuw instellen"
-      }
+    "fields": {
+      "color": "Kleur"
     },
-    "max_devices_field": {
-      "label": "Maximum apparaten",
-      "unlimited": "Ongelimiteerd"
+    "permissions": {
+      "can_ring": "Kan bellen",
+      "can_lock": "Kan versleutelen",
+      "can_flash": "Kan flitsen"
+    }
+  },
+  "connections": {
+    "title": "Verbindingen",
+    "tabs": {
+      "connections": "Verbindingen",
+      "pending": "In behandeling",
+      "sent": "Verzonden"
     },
-    "create_tier_button": {
-      "tooltip": "Creëer een niveau",
-      "title": "Creëer een Niveau",
-      "name_field": {
-        "label": "Naam"
-      },
-      "actions": {
-        "cancel": "Annuleer",
-        "create": "Creëer"
-      }
+    "card": {
+      "shared_devices": "Gedeelde apparatuur"
     },
-    "delete_tier_button": {
-      "title": "Verwijder {{name}} niveau?",
-      "description": "Niveau {{name}} zal permanent worden verwijderd. Weet je zeker dat je verder wilt gaan?"
-    },
-    "users_table": {
-      "title": "Gebruikers",
-      "empty_table_message": "Geen gebruikers gevonden",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "username": {
-          "name": "Gebruikersnaam"
-        },
-        "created_at": {
-          "name": "Aangemaakt op"
-        },
-        "updated_at": {
-          "name": "Bijgewerkt op"
-        },
-        "number_of_devices": {
-          "name": "Apparaten"
-        },
-        "number_of_locations": {
-          "name": "Locaties"
-        },
-        "tier": {
-          "name": "Niveau"
-        },
-        "actions": {
-          "name": "Acties"
-        }
-      }
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Verwijder locaties",
-      "title": "Verwijder Locaties",
-      "description": "Deze actie is onomkeerbaar. Elke locatie die is gekoppeld aan gebruiker {{username}} wordt permanent verwijderd. Weet u zeker dat u wilt doorgaan?"
-    },
-    "connection_card": {
-      "status": {
-        "pending": "In behandeling"
-      },
-      "shared_devices": {
-        "title": "Gedeelde apparatuur"
-      }
-    },
-    "add_connection_button": {
+    "add": {
       "title": "Voeg connectie toe",
       "select_label": "Gebruiker",
-      "connection_added": "Verbindingsverzoek verzonden",
-      "connection_exists": "Verbinding bestaat al",
-      "send": "Verstuur",
-      "cancel": "Annuleer"
+      "added": "Verbindingsverzoek verzonden",
+      "exists": "Verbinding bestaat al"
     },
-    "reject_connection_button": {
+    "accept": {
+      "accepted": "Verbindingsverzoek geaccepteerd",
+      "error": "Verbindingsverzoek kon niet worden geaccepteerd"
+    },
+    "reject": {
       "rejected": "Verbindingsverzoek geweigerd",
       "canceled": "Verbindingsverzoek geannuleerd",
       "removed": "Verbinding verwijderd",
@@ -248,109 +186,103 @@
         "removed": "Verbinding kon niet worden verwijderd"
       }
     },
-    "accept_connection_button": {
-      "accepted": "Verbindingsverzoek geaccepteerd",
-      "error": "Verbindingsverzoek kon niet worden geaccepteerd"
-    },
-    "add_shared_device_button": {
-      "title": "Voeg een Gedeeld Apparaat toe",
-      "cancel": "Annuleer",
-      "add": "Voeg toe",
-      "can_ring_label": "Kan bellen",
-      "can_lock_label": "Kan op slot",
-      "can_flash_label": "Kan flitsen"
-    },
-    "avatar_picker": {
-      "avatar": "Avatar",
+    "share_device": {
+      "title": "Voeg een Gedeeld Apparaat toe"
+    }
+  },
+  "profile": {
+    "account": "Account",
+    "avatar": {
+      "title": "Avatar",
       "upload": "Upload"
     },
-    "webgl_warning": {
-      "label": "WebGL is uitgeschakeld of wordt niet ondersteund in deze browser."
-    }
+    "change_password": {
+      "title": "Verander wachtwoord",
+      "new_password": "Nieuw wachtwoord",
+      "new_password_confirmation": "Bevestig nieuw wachtwoord",
+      "change": "Verander"
+    },
+    "updated": "Gebruiker gepatcht"
   },
-  "pages": {
-    "not_found": {
-      "title": "404 - Pagina niet gevonden",
-      "go_back_button_label": "Ga terug"
-    },
-    "login": {
-      "login": "Log in",
-      "register": "Registreer",
-      "username": "Gebruikersnaam",
-      "password": "Wachtwoord",
-      "description": "Log in om uw apparaten te volgen",
-      "username_required": "Gebruikersnaam is verplicht",
-      "password_required": "Wachtwoord is verplicht"
-    },
-    "register": {
-      "register": "Registreer",
-      "login": "Log in",
-      "username": "Gebruikersnaam",
-      "password": "Wachtwoord",
-      "password_confirmation": "Wachtwoord Bevestiging",
-      "description": "Registreer een account",
-      "setup_description": "Stel deze server in door een beheerdersaccount te registreren",
-      "username_required": "Gebruikersnaam is verplicht",
-      "password_required": "Wachtwoord is verplicht",
-      "password_confirmation_required": "Wachtwoordbevestiging is verplicht",
-      "passwords_dont_match": "Wachtwoorden komen niet overeen"
-    },
-    "dashboard": {
-      "devices": "Apparaten",
-      "no_device_found": "Geen apparaat gevonden",
-      "manage_devices": "Beheer apparaten"
-    },
-    "devices": {
-      "title": "Apparaten",
-      "shared": "Gedeeld"
-    },
-    "settings": {
+  "settings": {
+    "map": {
+      "title": "Kaart",
+      "projection": "Standaard projectiemethode",
       "mercator": "Mercator",
       "globe": "Wereldbol",
-      "projection": "Standaard projectiemethode",
-      "map_animations": "Kaartanimaties",
-      "map": "Kaart"
+      "animations": "Kaartanimaties"
     },
-    "profile": {
-      "account": "Account",
-      "username": "Gebruikersnaam",
-      "save": "Opslaan"
+    "sessions": {
+      "title": "Sessies",
+      "empty": "Geen actieve sessies",
+      "current": "Huidige sessie",
+      "last_used": "Laatst gebruikt",
+      "delete": "Verwijder sessie"
     },
-    "admin": {
-      "setting_list": {
-        "title": "Serverinstellingen"
+    "api_keys": {
+      "title": "API-sleutels",
+      "copy_clipboard": "Kopiëren naar het klembord",
+      "copy_error": "API-sleutel kopiëren niet gelukt",
+      "copy_success": "Sleutel succesvol gekopieerd",
+      "create": {
+        "title": "Creëer een API-sleutel"
       },
-      "settings": {
-        "registration": {
-          "description": "Schakel registratie van nieuwe gebruikers in"
-        },
-        "default_tier": {
-          "description": "Standaardniveau toegewezen aan nieuwe gebruikers"
-        },
-        "select_label": "Niveau"
-      }
-    },
-    "connections": {
-      "title": "Verbindingen",
-      "tabs": {
-        "connections": {
-          "title": "Verbindingen"
-        },
-        "pending": {
-          "title": "In behandeling"
-        },
-        "sent": {
-          "title": "Verzonden"
-        }
+      "delete": {
+        "title": "De API-sleutel voor {{name}} verwijderen?"
       }
     }
   },
-  "auth": {
-    "user_patched": "Gebruiker gepatcht",
-    "username_taken": "Gebruikersnaam al in gebruik",
-    "generic_error": "Er is een fout opgetreden",
-    "invalid_credentials": "Ongeldige inloggegevens",
-    "server_outdated": "Deze serverversie is verouderd. Er is een nieuwere versie van Onloc beschikbaar."
+  "admin": {
+    "settings": {
+      "title": "Serverinstellingen",
+      "registration": {
+        "description": "Schakel registratie van nieuwe gebruikers in"
+      },
+      "default_tier": {
+        "description": "Standaardniveau toegewezen aan nieuwe gebruikers",
+        "placeholder": "Niveau"
+      }
+    },
+    "tiers": {
+      "title": "Niveaus",
+      "max_devices": "Maximum apparaten",
+      "unlimited": "Ongelimiteerd",
+      "create": {
+        "tooltip": "Creëer een niveau",
+        "title": "Creëer een Niveau"
+      },
+      "delete": {
+        "title": "Verwijder {{name}} niveau?",
+        "description": "Niveau {{name}} zal permanent worden verwijderd. Weet je zeker dat je verder wilt gaan?"
+      }
+    },
+    "users": {
+      "title": "Gebruikers",
+      "empty": "Geen gebruikers gevonden",
+      "columns": {
+        "id": "ID",
+        "created_at": "Aangemaakt op",
+        "updated_at": "Bijgewerkt op",
+        "devices": "Apparaten",
+        "locations": "Locaties",
+        "actions": "Acties",
+        "tier": "Niveau"
+      },
+      "delete": {
+        "title": "Verwijder {{name}}",
+        "description": "Deze actie is onomkeerbaar. {{name}} en alle bijbehorende gegevens worden permanent verwijderd. Weet je zeker dat je wilt doorgaan?",
+        "error": "Kon gebruiker niet verwijderen"
+      },
+      "delete_locations": {
+        "tooltip": "Verwijder locaties",
+        "title": "Verwijder Locaties",
+        "description": "Deze actie is onomkeerbaar. Elke locatie die is gekoppeld aan gebruiker {{name}} wordt permanent verwijderd. Weet u zeker dat u wilt doorgaan?"
+      }
+    }
+  },
+  "not_found": {
+    "title": "404 - Pagina niet gevonden",
+    "go_back": "Ga terug"
   },
   "enums": {
     "sort": {

@@ -89,7 +89,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
       if (apiVersion !== latestApiVersion || uiVersion !== latestUiVersion) {
         notifications.show({
-          message: t("auth.server_outdated"),
+          message: t("common.warnings.server_outdated"),
           position: "bottom-center",
           color: Severity.WARNING,
         })
@@ -127,7 +127,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           return
         }
       }
-      throwMessage("auth.generic_error", Severity.ERROR)
+      throwMessage("common.errors.generic", Severity.ERROR)
     },
   })
 
@@ -146,7 +146,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           return
         }
       }
-      throwMessage("auth.generic_error", Severity.ERROR)
+      throwMessage("common.errors.generic", Severity.ERROR)
     },
   })
 
@@ -157,7 +157,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const patchUserMutation = useMutation({
     mutationFn: (user: User) => patchUser(user),
     onSuccess: () => {
-      throwMessage("auth.user_patched", Severity.SUCCESS)
+      throwMessage("profile.updated", Severity.SUCCESS)
     },
     onError: (error) => {
       if (error instanceof ApiError) {
@@ -166,7 +166,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           return
         }
       }
-      throwMessage("auth.generic_error", Severity.ERROR)
+      throwMessage("common.errors.generic", Severity.ERROR)
     },
   })
 

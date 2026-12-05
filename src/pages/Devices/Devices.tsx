@@ -1,6 +1,6 @@
 import { getDevices, getSharedDevices } from "@/api"
-import { SortSelect } from "@/components"
-import { AddDeviceButton, DeviceAccordionList } from "./components"
+import { SortSelect } from "@/components/common"
+import { AddDeviceButton, DeviceAccordionList } from "@/components/devices"
 import { sortDevices } from "@/helpers/utils"
 import { useAuth } from "@/hooks/useAuth"
 import { Sort } from "@/types/enums"
@@ -45,7 +45,7 @@ export default function Devices() {
         <div className={classes["devices"]}>
           <div className={classes["devices__header"]}>
             <div className={classes["devices__header__left"]}>
-              <Title>{t("pages.devices.title")}</Title>
+              <Title>{t("devices.title")}</Title>
               <AddDeviceButton disabled={maxDevicesReached} />
               {user?.tier && user.tier.max_devices !== null && (
                 <Text color={maxDevicesBusted ? "error" : undefined}>
@@ -72,7 +72,7 @@ export default function Devices() {
         {sharedDevices && sharedDevices.length > 0 && (
           <div className={classes["devices"]}>
             <div className={classes["devices__header"]}>
-              <Title>{t("pages.devices.shared")}</Title>
+              <Title>{t("devices.shared")}</Title>
             </div>
             {isSharedDevicesLoading ? (
               <Skeleton height={64} />

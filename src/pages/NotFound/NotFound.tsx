@@ -10,10 +10,10 @@ const NotFound = () => {
   return (
     <div className={classes["container"]}>
       <Text className={classes["container__text"]}>
-        {t("pages.not_found.title")}
+        {t("not_found.title")}
       </Text>
       <Button onClick={() => navigate("/")}>
-        {t("pages.not_found.go_back_button_label")}
+        {t("not_found.go_back")}
       </Button>
     </div>
   )

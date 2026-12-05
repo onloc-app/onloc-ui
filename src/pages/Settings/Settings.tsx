@@ -1,6 +1,6 @@
 import { getPreferences, patchPreference, postPreference } from "@/api"
-import { SettingList } from "@/components"
-import { KeyList, SessionList } from "./components"
+import { SettingList } from "@/components/common"
+import { KeyList, SessionList } from "@/components/settings"
 import { useAuth } from "@/hooks/useAuth"
 import { MapProjection, PreferencesKey } from "@/types/enums"
 import type { Preference, Setting } from "@/types/types"
@@ -14,21 +14,21 @@ import ToggleSettingTemplate from "@/types/settings/ToggleSettingTemplate"
 const mapSettingTemplates: SettingTemplate[] = [
   new ToggleSettingTemplate(
     PreferencesKey.DEFAULT_PROJECTION,
-    "pages.settings.projection",
+    "settings.map.projection",
     MapProjection.MERCATOR,
     [
-      { value: MapProjection.MERCATOR, name: "pages.settings.mercator" },
-      { value: MapProjection.GLOBE, name: "pages.settings.globe" },
+      { value: MapProjection.MERCATOR, name: "settings.map.mercator" },
+      { value: MapProjection.GLOBE, name: "settings.map.globe" },
     ],
   ),
   new SwitchSettingTemplate(
     PreferencesKey.MAP_ANIMATIONS,
-    "pages.settings.map_animations",
+    "settings.map.animations",
     true,
   ),
   new SwitchSettingTemplate(
     PreferencesKey.CLUSTER_LOCATIONS,
-    "pages.settings.cluster_locations",
+    "settings.map.cluster_locations",
     false,
   ),
 ]
@@ -84,7 +84,7 @@ export default function Settings() {
     <div className={classes["container"]}>
       <div className={classes["container__inner"]}>
         <SettingList
-          name={t("pages.settings.map")}
+          name={t("settings.map.title")}
           settings={userPreferences}
           settingTemplates={mapSettingTemplates}
           isLoading={isUserPreferencesLoading}

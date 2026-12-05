@@ -1,27 +1,74 @@
 {
-  "components": {
-    "confirm_modal": {
+  "common": {
+    "actions": {
       "confirm": "Confirm",
+      "cancel": "Cancel",
       "delete": "Delete",
-      "cancel": "Cancel"
+      "add": "Add",
+      "save": "Save",
+      "reset": "Reset",
+      "create": "Create",
+      "send": "Send"
     },
-    "main_app_bar": {
-      "dashboard": "Dashboard",
-      "map": "Map",
-      "devices": "Devices",
-      "admin": "Admin",
-      "settings": "Settings",
-      "logout": "Logout",
-      "connections": "Connections"
+    "fields": {
+      "name": "Name",
+      "username": "Username",
+      "password": "Password"
     },
+    "validation": {
+      "name_required": "Name is required",
+      "username_required": "Username is required",
+      "password_required": "Password is required",
+      "password_confirmation_required": "Password confirmation is required",
+      "passwords_dont_match": "Passwords do not match"
+    },
+    "errors": {
+      "generic": "An error occurred",
+      "webgl_unsupported": "WebGL is disabled or not supported in this browser.",
+      "geolocation": "Could not get current location"
+    },
+    "geolocation": {
+      "go_to_current_location": "Go to current location"
+    },
+    "warnings": {
+      "server_outdated": "This server version is outdated. A newer version of Onloc is available."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "map": "Map",
+    "devices": "Devices",
+    "connections": "Connections",
+    "admin": "Admin",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "auth": {
+    "username_taken": "Username already taken",
+    "invalid_credentials": "Invalid credentials",
+    "login": {
+      "title": "Login",
+      "description": "Login to start tracking your devices"
+    },
+    "register": {
+      "title": "Register",
+      "password_confirmation": "Password Confirmation",
+      "description": "Register an account",
+      "setup_description": "Setup this server by registering an admin account"
+    }
+  },
+  "dashboard": {
+    "devices": "Devices",
+    "no_device_found": "No device found",
+    "manage_devices": "Manage devices",
     "device_row": {
       "latest_location": "Latest location",
       "locate_device": "Locate device",
       "go_to_details": "Go to details"
-    },
-    "map_controls": {
-      "go_to_current_location": "Go to current location",
-      "geolocation_error": "Could not get current location",
+    }
+  },
+  "map": {
+    "controls": {
       "change_map_projection": "Change the map's projection",
       "zoom_in": "Zoom in",
       "zoom_out": "Zoom out",
@@ -53,202 +100,85 @@
         "speed": "Speed",
         "battery": "Battery"
       }
-    },
-    "sort_select": {
-      "inverse_list": "Inverse list"
-    },
-    "device_accordion": {
+    }
+  },
+  "devices": {
+    "title": "Devices",
+    "shared": "Shared",
+    "accordion": {
       "latest_location": "Latest location",
       "see_on_map": "See on map"
     },
-    "ring_device_button": {
-      "ring_sent": "Ring sent",
-      "ring_queued": "Ring queued",
-      "ring_label": "Ring",
-      "ring_tooltip": "Ring {{deviceName}}"
+    "icon_label": "Icon",
+    "add": {
+      "title": "Add a Device",
+      "type": "Type",
+      "added": "Device added"
     },
-    "lock_device_button": {
-      "lock_sent": "Lock sent",
-      "lock_queued": "Lock queued",
-      "lock_label": "Lock",
-      "lock_tooltip": "Lock {{deviceName}}",
-      "cancel": "Cancel",
+    "edit": {
+      "title": "Edit {{name}}"
+    },
+    "delete": {
+      "title": "Delete {{name}}",
+      "description": "The device and all of its associated data will be permanently deleted.",
+      "deleted": "Device deleted"
+    },
+    "ring": {
+      "sent": "Ring sent",
+      "queued": "Ring queued",
+      "label": "Ring",
+      "tooltip": "Ring {{name}}"
+    },
+    "lock": {
+      "sent": "Lock sent",
+      "queued": "Lock queued",
+      "label": "Lock",
+      "tooltip": "Lock {{name}}",
       "message_label": "Message"
     },
-    "flash_device_button": {
-      "flash_sent": "Flash sent",
-      "flash_queued": "Flash queued",
-      "flash_label": "Flash",
-      "flash_tooltip": "Flash {{deviceName}}"
+    "flash": {
+      "sent": "Flash sent",
+      "queued": "Flash queued",
+      "label": "Flash",
+      "tooltip": "Flash {{name}}"
     },
-    "delete_device_button": {
-      "title": "Delete {{deviceName}}",
-      "description": "The device and all of its associated data will be permanently deleted.",
-      "deleted_message": "Device deleted"
-    },
-    "add_device_button": {
-      "add_a_device": "Add a Device",
-      "cancel": "Cancel",
-      "add": "Add",
-      "device_added": "Device added",
-      "name_required": "Name is required",
-      "fields": {
-        "name": "Name",
-        "color": "Color",
-        "type": "Type"
-      }
-    },
-    "edit_device_button": {
-      "title": "Edit {{deviceName}}",
-      "cancel": "Cancel",
-      "save": "Save",
-      "reset": "Reset",
-      "fields": {
-        "name": "Name",
-        "color": "Color",
-        "can_ring": "Can ring",
-        "can_lock": "Can lock",
-        "can_flash": "Can flash"
-      }
-    },
-    "device_icons_select": {
-      "label": "Icon"
-    },
-    "session_list": {
-      "sessions": "Sessions",
-      "no_session": "No active sessions"
-    },
-    "session_row": {
-      "current": "Current Session",
-      "last_used": "Last used",
-      "logout": "Logout",
-      "delete_session": "Delete session"
-    },
-    "key_list": {
-      "api_keys": "API Keys"
-    },
-    "key_row": {
-      "copy_clipboard": "Copy to clipboard",
-      "copy_error": "Failed to copy API key",
-      "copy_success": "Key copied successfully"
-    },
-    "delete_api_key_button": {
-      "title": "Delete the API key for {{name}}?"
-    },
-    "create_api_key_button": {
-      "create": "Create",
-      "cancel": "Cancel",
-      "name": "Name",
-      "name_required": "Name is required",
-      "title": "Create an API Key"
-    },
-    "change_password_button": {
-      "title": "Change Password",
-      "new_password": "New Password",
-      "new_password_confirmation": "New Password Confirmation",
-      "change": "Change",
-      "cancel": "Cancel",
-      "password_required": "Password is required",
-      "password_confirmation_required": "Password confirmation is required",
-      "passwords_dont_match": "Passwords do not match"
-    },
-    "delete_user_button": {
-      "error": "Could not delete user",
-      "title": "Delete {{name}}",
-      "description": "This action is irreversible. User {{name}} and all associated data will be permanently deleted. Are you sure you want to continue?"
-    },
-    "delete_account_button": {
-      "error": "Could not delete account",
-      "title": "Delete Account",
-      "description": "This action is irreversible. Your account and all associated data will be permanently deleted. Are you sure you want to continue?"
-    },
-    "devices_select": {
+    "select": {
       "devices": "Devices",
-      "categories": {
-        "personal": "Personal",
-        "shared": "Shared"
-      }
+      "personal": "Personal"
     },
-    "tier_accordion_list": {
-      "title": "Tiers"
+    "sort": {
+      "inverse_list": "Inverse list"
     },
-    "tier_accordion": {
-      "actions": {
-        "save": "Save",
-        "reset": "Reset"
-      }
+    "fields": {
+      "color": "Color"
     },
-    "max_devices_field": {
-      "label": "Maximum devices",
-      "unlimited": "Unlimited"
+    "permissions": {
+      "can_ring": "Can ring",
+      "can_lock": "Can lock",
+      "can_flash": "Can flash"
+    }
+  },
+  "connections": {
+    "title": "Connections",
+    "tabs": {
+      "connections": "Connections",
+      "pending": "Pending",
+      "sent": "Sent"
     },
-    "create_tier_button": {
-      "tooltip": "Create a tier",
-      "title": "Create a Tier",
-      "name_field": {
-        "label": "Name"
-      },
-      "actions": {
-        "cancel": "Cancel",
-        "create": "Create"
-      }
+    "card": {
+      "shared_devices": "Shared Devices"
     },
-    "delete_tier_button": {
-      "title": "Delete {{name}} Tier?",
-      "description": "Tier {{name}} will be permanently deleted. Are you sure you want to continue?"
-    },
-    "users_table": {
-      "title": "Users",
-      "empty_table_message": "No users found",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "username": {
-          "name": "Username"
-        },
-        "created_at": {
-          "name": "Created At"
-        },
-        "updated_at": {
-          "name": "Updated At"
-        },
-        "number_of_devices": {
-          "name": "Devices"
-        },
-        "number_of_locations": {
-          "name": "Locations"
-        },
-        "tier": {
-          "name": "Tier"
-        },
-        "actions": {
-          "name": "Actions"
-        }
-      }
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Delete locations",
-      "title": "Delete Locations",
-      "description": "This action is irreversible. Every location associated with user {{username}} will be permanently deleted. Are you sure you want to continue?"
-    },
-    "connection_card": {
-      "status": {
-        "pending": "Pending"
-      },
-      "shared_devices": {
-        "title": "Shared Devices"
-      }
-    },
-    "add_connection_button": {
+    "add": {
       "title": "Add a Connection",
       "select_label": "User",
-      "connection_added": "Connection request sent",
-      "connection_exists": "Connection already exists",
-      "send": "Send",
-      "cancel": "Cancel"
+      "added": "Connection request sent",
+      "exists": "Connection already exists"
     },
-    "reject_connection_button": {
+    "accept": {
+      "accepted": "Connection request accepted",
+      "error": "Connection request could not be accepted"
+    },
+    "reject": {
       "rejected": "Connection request rejected",
       "canceled": "Connection request canceled",
       "removed": "Connection removed",
@@ -258,111 +188,109 @@
         "removed": "Connection could not be removed"
       }
     },
-    "accept_connection_button": {
-      "accepted": "Connection request accepted",
-      "error": "Connection request could not be accepted"
-    },
-    "add_shared_device_button": {
-      "title": "Add a Shared Device",
-      "cancel": "Cancel",
-      "add": "Add",
-      "can_ring_label": "Can ring",
-      "can_lock_label": "Can lock",
-      "can_flash_label": "Can flash"
-    },
-    "avatar_picker": {
-      "avatar": "Avatar",
-      "upload": "Upload",
-      "delete": "Delete"
-    },
-    "webgl_warning": {
-      "label": "WebGL is disabled or not supported in this browser."
+    "share_device": {
+      "title": "Add a Shared Device"
     }
   },
-  "pages": {
-    "not_found": {
-      "title": "404 - Page Not Found",
-      "go_back_button_label": "Go back"
+  "profile": {
+    "account": "Account",
+    "avatar": {
+      "title": "Avatar",
+      "upload": "Upload"
     },
-    "login": {
-      "login": "Login",
-      "register": "Register",
-      "username": "Username",
-      "password": "Password",
-      "description": "Login to start tracking your devices",
-      "username_required": "Username is required",
-      "password_required": "Password is required"
+    "change_password": {
+      "title": "Change Password",
+      "new_password": "New Password",
+      "new_password_confirmation": "New Password Confirmation",
+      "change": "Change"
     },
-    "register": {
-      "register": "Register",
-      "login": "Login",
-      "username": "Username",
-      "password": "Password",
-      "password_confirmation": "Password Confirmation",
-      "description": "Register an account",
-      "setup_description": "Setup this server by registering an admin account",
-      "username_required": "Username is required",
-      "password_required": "Password is required",
-      "password_confirmation_required": "Password confirmation is required",
-      "passwords_dont_match": "Passwords do not match"
+    "delete_account": {
+      "title": "Delete Account",
+      "description": "This action is irreversible. Your account and all associated data will be permanently deleted. Are you sure you want to continue?",
+      "error": "Could not delete account"
     },
-    "dashboard": {
-      "devices": "Devices",
-      "no_device_found": "No device found",
-      "manage_devices": "Manage devices"
-    },
-    "devices": {
-      "title": "Devices",
-      "shared": "Shared"
-    },
-    "settings": {
+    "updated": "Profile updated"
+  },
+  "settings": {
+    "map": {
+      "title": "Map",
+      "projection": "Default projection method",
       "mercator": "Mercator",
       "globe": "Globe",
-      "projection": "Default projection method",
-      "map_animations": "Map animations",
       "cluster_locations": "Cluster locations",
-      "map": "Map"
+      "animations": "Map animations"
     },
-    "profile": {
-      "account": "Account",
-      "username": "Username",
-      "save": "Save"
+    "sessions": {
+      "title": "Sessions",
+      "empty": "No active sessions",
+      "current": "Current Session",
+      "last_used": "Last used",
+      "delete": "Delete session"
     },
-    "admin": {
-      "setting_list": {
-        "title": "Server Settings"
+    "api_keys": {
+      "title": "API Keys",
+      "copy_clipboard": "Copy to clipboard",
+      "copy_error": "Failed to copy API key",
+      "copy_success": "Key copied successfully",
+      "create": {
+        "title": "Create an API Key"
       },
-      "settings": {
-        "registration": {
-          "description": "Enable new user registration"
-        },
-        "default_tier": {
-          "description": "Default tier assigned to new users"
-        },
-        "select_label": "Tier"
-      }
-    },
-    "connections": {
-      "title": "Connections",
-      "tabs": {
-        "connections": {
-          "title": "Connections"
-        },
-        "pending": {
-          "title": "Pending"
-        },
-        "sent": {
-          "title": "Sent"
-        }
+      "delete": {
+        "title": "Delete the API key for {{name}}?"
       }
     }
   },
-  "auth": {
-    "user_patched": "User patched",
-    "username_taken": "Username already taken",
-    "generic_error": "An error occured",
-    "invalid_credentials": "Invalid credentials",
-    "server_outdated": "This server version is outdated. A newer version of Onloc is available."
+  "admin": {
+    "settings": {
+      "title": "Server Settings",
+      "registration": {
+        "description": "Enable new user registration"
+      },
+      "default_tier": {
+        "description": "Default tier assigned to new users",
+        "placeholder": "Tier"
+      }
+    },
+    "tiers": {
+      "title": "Tiers",
+      "max_devices": "Maximum devices",
+      "unlimited": "Unlimited",
+      "create": {
+        "tooltip": "Create a tier",
+        "title": "Create a Tier"
+      },
+      "delete": {
+        "title": "Delete {{name}} Tier?",
+        "description": "Tier {{name}} will be permanently deleted. Are you sure you want to continue?"
+      }
+    },
+    "users": {
+      "title": "Users",
+      "empty": "No users found",
+      "columns": {
+        "id": "ID",
+        "created_at": "Created At",
+        "updated_at": "Updated At",
+        "devices": "Devices",
+        "locations": "Locations",
+        "tier": "Tier",
+        "actions": "Actions"
+      },
+      "delete": {
+        "title": "Delete {{name}}",
+        "description": "This action is irreversible. User {{name}} and all associated data will be permanently deleted. Are you sure you want to continue?",
+        "error": "Could not delete user"
+      },
+      "delete_locations": {
+        "tooltip": "Delete locations",
+        "title": "Delete Locations",
+        "description": "This action is irreversible. Every location associated with user {{name}} will be permanently deleted. Are you sure you want to continue?"
+      }
+    }
+  },
+  "not_found": {
+    "title": "404 - Page Not Found",
+    "go_back": "Go back"
   },
   "enums": {
     "sort": {

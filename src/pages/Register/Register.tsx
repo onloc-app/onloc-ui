@@ -1,10 +1,6 @@
 import { getStatus } from "@/api"
-import {
-  CustomPasswordInput,
-  LanguageSelect,
-  OnlocIcon,
-  ThemeToggle,
-} from "@/components"
+import { CustomPasswordInput } from "@/components/common"
+import { LanguageSelect, OnlocIcon, ThemeToggle } from "@/components/layout"
 import { useAuth } from "@/hooks/useAuth"
 import {
   Box,
@@ -58,23 +54,23 @@ function Register() {
     let formIsValid = true
 
     if (!username.trim()) {
-      setUsernameError("pages.register.username_required")
+      setUsernameError("common.validation.username_required")
       formIsValid = false
     }
 
     if (!password.trim()) {
-      setPasswordError("pages.register.password_required")
+      setPasswordError("common.validation.password_required")
       formIsValid = false
     }
 
     if (password !== passwordConfirmation) {
-      setPasswordConfirmationError("pages.register.passwords_dont_match")
+      setPasswordConfirmationError("common.validation.passwords_dont_match")
       formIsValid = false
     }
 
     if (!passwordConfirmation.trim()) {
       setPasswordConfirmationError(
-        "pages.register.password_confirmation_required",
+        "common.validation.password_confirmation_required",
       )
       formIsValid = false
     }
@@ -110,9 +106,9 @@ function Register() {
         <Card className={classes["content__title__full"]}>
           <Title>Onloc</Title>
           {!serverInfo || serverInfo.is_setup ? (
-            <Text>{t("pages.register.description")}</Text>
+            <Text>{t("auth.register.description")}</Text>
           ) : (
-            <Text>{t("pages.register.setup_description")}</Text>
+            <Text>{t("auth.register.setup_description")}</Text>
           )}
           <OnlocIcon size={4} />
         </Card>
@@ -124,21 +120,21 @@ function Register() {
           <form className={classes["content__form"]} onSubmit={handleRegister}>
             <div className={classes["content__form__inputs"]}>
               <TextInput
-                label={t("pages.register.username")}
+                label={t("common.fields.username")}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 error={t(usernameError)}
                 withAsterisk
               />
               <CustomPasswordInput
-                label={t("pages.register.password")}
+                label={t("common.fields.password")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 error={t(passwordError)}
                 withAsterisk
               />
               <CustomPasswordInput
-                label={t("pages.register.password_confirmation")}
+                label={t("auth.register.password_confirmation")}
                 value={passwordConfirmation}
                 onChange={(e) => setPasswordConfirmation(e.target.value)}
                 error={t(passwordConfirmationError)}
@@ -146,10 +142,10 @@ function Register() {
               />
             </div>
             <div className={classes["content__form__actions"]}>
-              <Button type="submit">{t("pages.register.register")}</Button>
+              <Button type="submit">{t("auth.register.title")}</Button>
               {(!serverInfo || serverInfo.is_setup) && (
                 <Button variant="outline" onClick={() => navigate("/login")}>
-                  {t("pages.register.login")}
+                  {t("auth.login.title")}
                 </Button>
               )}
             </div>

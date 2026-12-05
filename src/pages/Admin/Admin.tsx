@@ -1,6 +1,6 @@
 import { getSettings, getTiers, patchSetting, postSetting } from "@/api"
-import { SettingList } from "@/components"
-import { TierAccordionList, UsersTable } from "./components"
+import { SettingList } from "@/components/common"
+import { TierAccordionList, UsersTable } from "@/components/admin"
 import type { Setting, Tier } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useMemo } from "react"
@@ -50,14 +50,15 @@ export default function Admin() {
     return [
       new SwitchSettingTemplate(
         SettingsKey.REGISTRATION,
-        "pages.admin.settings.registration.description",
+        "admin.settings.registration.description",
         false,
       ),
       new SelectSettingTemplate(
         SettingsKey.DEFAULT_TIER,
-        "pages.admin.settings.default_tier.description",
+        "admin.settings.default_tier.description",
         "",
         defaultTierOptions,
+        "admin.settings.default_tier.placeholder",
       ),
     ]
   }, [defaultTierOptions])
@@ -81,7 +82,7 @@ export default function Admin() {
     <div className={classes["container"]}>
       <div className={classes["container__inner"]}>
         <SettingList
-          name={t("pages.admin.setting_list.title")}
+          name={t("admin.settings.title")}
           settings={serverSettings}
           settingTemplates={serverSettingTemplates}
           isLoading={isServerSettingsLoading}

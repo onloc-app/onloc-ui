@@ -6,8 +6,8 @@ import {
   GeolocationMarker,
   MapControlBar,
   WebGLWarning,
-} from "@/components"
-import { DeviceList } from "./components"
+} from "@/components/map"
+import { DeviceList } from "@/components/devices"
 import { useColorMode } from "@/contexts/theme/ThemeContext"
 import { stringToHexColor } from "@/helpers/utils"
 import { isWebglSupported } from "@/helpers/webgl"
@@ -109,7 +109,7 @@ export default function Dashboard() {
   return (
     <div className={classes["container"]}>
       <Paper className={classes["devices-section"]}>
-        <Title>{t("pages.dashboard.devices")}</Title>
+        <Title>{t("dashboard.devices")}</Title>
         {devices.length > 0 ? (
           <DeviceList
             selectedDevice={selectedDevice}
@@ -128,9 +128,9 @@ export default function Dashboard() {
           <Skeleton height={64} />
         ) : (
           <div className={classes["devices-section__no-device-found"]}>
-            <Text>{t("pages.dashboard.no_device_found")}</Text>
+            <Text>{t("dashboard.no_device_found")}</Text>
             <Button onClick={() => navigate("/devices")}>
-              {t("pages.dashboard.manage_devices")}
+              {t("dashboard.manage_devices")}
             </Button>
           </div>
         )}

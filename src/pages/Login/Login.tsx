@@ -1,10 +1,6 @@
 import { getStatus } from "@/api"
-import {
-  CustomPasswordInput,
-  LanguageSelect,
-  OnlocIcon,
-  ThemeToggle,
-} from "@/components"
+import { CustomPasswordInput } from "@/components/common"
+import { LanguageSelect, OnlocIcon, ThemeToggle } from "@/components/layout"
 import { useAuth } from "@/hooks/useAuth"
 import { Button, Card, Loader, Text, TextInput, Title } from "@mantine/core"
 import { useQuery } from "@tanstack/react-query"
@@ -47,12 +43,12 @@ export default function Login() {
     let formIsValid = true
 
     if (username.trim() === "") {
-      setUsernameError("pages.login.username_required")
+      setUsernameError("common.validation.username_required")
       formIsValid = false
     }
 
     if (password.trim() === "") {
-      setPasswordError("pages.login.password_required")
+      setPasswordError("common.validation.password_required")
       formIsValid = false
     }
 
@@ -85,7 +81,7 @@ export default function Login() {
       <div className={classes["content"]}>
         <Card className={classes["content__title__full"]}>
           <Title>Onloc</Title>
-          <Text>{t("pages.login.description")}</Text>
+          <Text>{t("auth.login.description")}</Text>
           <OnlocIcon size={4} />
         </Card>
         <div>
@@ -96,7 +92,7 @@ export default function Login() {
           <form className={classes["content__form"]} onSubmit={handleLogin}>
             <div className={classes["content__form__inputs"]}>
               <TextInput
-                label={t("pages.login.username")}
+                label={t("common.fields.username")}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 error={t(usernameError)}
@@ -104,7 +100,7 @@ export default function Login() {
                 size="md"
               />
               <CustomPasswordInput
-                label={t("pages.login.password")}
+                label={t("common.fields.password")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 error={t(passwordError)}
@@ -113,10 +109,10 @@ export default function Login() {
               />
             </div>
             <div className={classes["content__form__actions"]}>
-              <Button type="submit">{t("pages.login.login")}</Button>
+              <Button type="submit">{t("auth.login.title")}</Button>
               {(!serverInfo || serverInfo.registration) && (
                 <Button variant="outline" onClick={() => navigate("/register")}>
-                  {t("pages.login.register")}
+                  {t("auth.register.title")}
                 </Button>
               )}
             </div>

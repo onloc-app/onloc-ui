@@ -1,21 +1,71 @@
 {
-  "components": {
-    "main_app_bar": {
-      "dashboard": "Skydelis",
-      "map": "Žemėlapis",
-      "devices": "Įrenginiai",
-      "settings": "Nustatymai",
-      "logout": "Atsijungti",
-      "connections": "Ryšiai"
+  "common": {
+    "actions": {
+      "cancel": "Atsisakyti",
+      "add": "Pridėti",
+      "save": "Įrašyti",
+      "reset": "Atstatyti",
+      "create": "Sukurti",
+      "send": "Siųsti"
     },
-    "map_controls": {
+    "fields": {
+      "name": "Pavadinimas",
+      "username": "Naudotojo vardas",
+      "password": "Slaptažodis"
+    },
+    "validation": {
+      "name_required": "Reikalingas pavadinimas",
+      "username_required": "Reikalingas naudotojo vardas",
+      "password_required": "Reikalingas slaptažodis",
+      "password_confirmation_required": "Reikia pakartoti slaptažodį",
+      "passwords_dont_match": "Slaptažodžiai nesutampa"
+    },
+    "errors": {
+      "generic": "Įvyko klaida",
+      "webgl_unsupported": "WebGL yra išjungta arba nepalaikoma šioje naršyklėje.",
+      "geolocation": "Nepavyko gauti dabartinės vietovės"
+    },
+    "geolocation": {
+      "go_to_current_location": "Eiti į dabartinę vietovę"
+    },
+    "warnings": {
+      "server_outdated": "Ši serverio versija pasenusi. Yra prieinama naujesnė Onloc versija."
+    }
+  },
+  "nav": {
+    "dashboard": "Skydelis",
+    "map": "Žemėlapis",
+    "devices": "Įrenginiai",
+    "connections": "Ryšiai",
+    "settings": "Nustatymai",
+    "logout": "Atsijungti"
+  },
+  "auth": {
+    "username_taken": "Naudotojo vardas jau užimtas",
+    "invalid_credentials": "Neteisingi prisijungimo duomenys",
+    "login": {
+      "title": ""
+    },
+    "register": {
+      "description": ""
+    }
+  },
+  "dashboard": {
+    "devices": "Įrenginiai",
+    "no_device_found": "Nerastas joks įrenginys",
+    "manage_devices": "Tvarkyti įrenginius",
+    "device_row": {
+      "latest_location": "Paskiausia vietovė",
+      "locate_device": "Nustatyti įrenginio vietovę"
+    }
+  },
+  "map": {
+    "controls": {
       "zoom_in": "Didinti",
       "zoom_out": "Mažinti",
       "date": "Data",
-      "export_to_gpx": "Eksportuoti į GPX",
-      "go_to_current_location": "Eiti į dabartinę vietovę",
-      "geolocation_error": "Nepavyko gauti dabartinės vietovės",
       "latest_location": "Paskiausia vietovė",
+      "export_to_gpx": "Eksportuoti į GPX",
       "go_to": {
         "first_location": "Eiti į pirmą vietovę",
         "last_location": "Eiti į paskiausią vietovę",
@@ -29,6 +79,7 @@
     },
     "location_details": {
       "details": "Išsamiau",
+      "latest_location": "(paskiausia vietovė)",
       "tooltip_labels": {
         "timestamp": "Laiko žyma",
         "coordinates": "Koordinatės",
@@ -36,250 +87,144 @@
         "altitude": "Aukštis",
         "speed": "Greitis",
         "battery": "Akumuliatorius"
-      },
-      "latest_location": "(paskiausia vietovė)"
-    },
-    "lock_device_button": {
-      "cancel": "Atsisakyti",
-      "lock_sent": "Užraktas išsiųstas",
-      "lock_label": "Užrakinti",
-      "lock_tooltip": "Užrakinti {{deviceName}}"
-    },
-    "delete_device_button": {
-      "deleted_message": "Įrenginys ištrintas",
-      "title": "Ištrinti {{deviceName}}"
-    },
-    "add_device_button": {
-      "add_a_device": "Pridėti įrenginį",
-      "cancel": "Atsisakyti",
-      "add": "Pridėti",
-      "device_added": "Įrenginys pridėtas",
-      "fields": {
-        "color": "Spalva",
-        "type": "Tipas",
-        "name": "Pavadinimas"
-      },
-      "name_required": "Reikalingas pavadinimas"
-    },
-    "edit_device_button": {
-      "title": "Taisyti {{deviceName}}",
-      "cancel": "Atsisakyti",
-      "save": "Įrašyti",
-      "reset": "Atstatyti",
-      "fields": {
-        "color": "Spalva",
-        "name": "Pavadinimas"
       }
-    },
-    "device_icons_select": {
-      "label": "Piktograma"
-    },
-    "session_list": {
-      "sessions": "Seansai",
-      "no_session": "Nėra aktyvių seansų"
-    },
-    "session_row": {
-      "current": "Dabartinis seansas",
-      "last_used": "Paskiausiai naudotas",
-      "logout": "Atsijungti",
-      "delete_session": "Ištrinti seansą"
-    },
-    "key_list": {
-      "api_keys": "API raktai"
-    },
-    "key_row": {
-      "copy_clipboard": "Kopijuoti į iškarpinę",
-      "copy_error": "Nepavyko nukopijuoti API rakto",
-      "copy_success": "Raktas sėkmingai nukopijuotas"
-    },
-    "create_api_key_button": {
-      "create": "Sukurti",
-      "cancel": "Atsisakyti",
-      "title": "Sukurti API raktą",
-      "name": "Pavadinimas",
-      "name_required": "Reikalingas pavadinimas"
-    },
-    "change_password_button": {
-      "title": "Keisti slaptažodį",
-      "new_password": "Naujas slaptažodis",
-      "change": "Keisti",
-      "cancel": "Atsisakyti",
-      "passwords_dont_match": "Slaptažodžiai nesutampa",
-      "password_required": "Reikalingas slaptažodis",
-      "new_password_confirmation": "Naujo slaptažodžio pakartojimas",
-      "password_confirmation_required": "Reikia pakartoti slaptažodį"
-    },
-    "delete_user_button": {
-      "error": "Nepavyko ištrinti naudotojo",
-      "title": "Ištrinti {{name}}"
-    },
-    "devices_select": {
-      "devices": "Įrenginiai"
-    },
-    "tier_accordion": {
-      "actions": {
-        "save": "Įrašyti",
-        "reset": "Atstatyti"
-      }
-    },
-    "create_tier_button": {
-      "actions": {
-        "cancel": "Atsisakyti",
-        "create": "Sukurti"
-      },
-      "name_field": {
-        "label": "Pavadinimas"
-      },
-      "tooltip": "Sukurti pakopą",
-      "title": "Sukurti pakopą"
-    },
-    "delete_tier_button": {
-      "title": "Ištrinti pakopą {{name}}?",
-      "description": "Pakopa {{name}} bus visam laikui ištrinta. Ar tikrai norite tęsti?"
-    },
-    "users_table": {
-      "title": "Naudotojai",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "username": {
-          "name": "Naudotojo vardas"
-        },
-        "number_of_devices": {
-          "name": "Įrenginiai"
-        },
-        "actions": {
-          "name": "Veiksmai"
-        },
-        "created_at": {
-          "name": "Sukurtas"
-        },
-        "updated_at": {
-          "name": "Atnaujintas"
-        },
-        "number_of_locations": {
-          "name": "Vietovės"
-        },
-        "tier": {
-          "name": "Pakopa"
-        }
-      },
-      "empty_table_message": "Nerasta jokių naudotojų"
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Ištrinti vietoves",
-      "title": "Ištrinti vietoves",
-      "description": "Šį veiksmą bus neįmanoma atšaukti. Kiekviena su naudotoju {{username}} susijusi vietovė bus ištrinta visam laikui. Ar tikrai norite tęsti?"
-    },
-    "add_connection_button": {
-      "select_label": "Naudotojas",
-      "send": "Siųsti",
-      "cancel": "Atsisakyti"
-    },
-    "add_shared_device_button": {
-      "cancel": "Atsisakyti",
-      "add": "Pridėti"
-    },
-    "avatar_picker": {
-      "upload": "Išsiųsti",
-      "avatar": "Avataras"
-    },
-    "device_row": {
-      "latest_location": "Paskiausia vietovė",
-      "locate_device": "Nustatyti įrenginio vietovę"
-    },
-    "device_accordion": {
+    }
+  },
+  "devices": {
+    "title": "Įrenginiai",
+    "accordion": {
       "latest_location": "Paskiausia vietovė",
       "see_on_map": "Rodyti žemėlapyje"
     },
-    "webgl_warning": {
-      "label": "WebGL yra išjungta arba nepalaikoma šioje naršyklėje."
+    "icon_label": "Piktograma",
+    "add": {
+      "title": "Pridėti įrenginį",
+      "type": "Tipas",
+      "added": "Įrenginys pridėtas"
     },
-    "sort_select": {
-      "inverse_list": "Atvirkštinis sąrašas"
+    "edit": {
+      "title": "Taisyti {{name}}"
     },
-    "tier_accordion_list": {
-      "title": "Pakopos"
+    "delete": {
+      "title": "Ištrinti {{name}}",
+      "deleted": "Įrenginys ištrintas"
     },
-    "max_devices_field": {
-      "label": "Daugiausiai įrenginių",
-      "unlimited": "Neribotai"
-    }
-  },
-  "pages": {
-    "login": {
-      "username": "Naudotojo vardas",
-      "password": "Slaptažodis",
-      "login": "",
-      "username_required": "Reikalingas naudotojo vardas",
-      "password_required": "Reikalingas slaptažodis"
+    "lock": {
+      "sent": "Užraktas išsiųstas",
+      "label": "Užrakinti",
+      "tooltip": "Užrakinti {{name}}"
     },
-    "register": {
-      "username": "Naudotojo vardas",
-      "password": "Slaptažodis",
-      "passwords_dont_match": "Slaptažodžiai nesutampa",
-      "username_required": "Reikalingas naudotojo vardas",
-      "password_required": "Reikalingas slaptažodis",
-      "description": "",
-      "password_confirmation_required": "Reikia pakartoti slaptažodį"
-    },
-    "dashboard": {
-      "devices": "Įrenginiai",
-      "manage_devices": "Tvarkyti įrenginius",
-      "no_device_found": "Nerastas joks įrenginys"
-    },
-    "devices": {
-      "title": "Įrenginiai"
-    },
-    "settings": {
-      "map": "Žemėlapis",
-      "map_animations": "Žemėlapio animacijos"
-    },
-    "profile": {
-      "account": "Paskyra",
-      "username": "Naudotojo vardas",
-      "save": "Įrašyti"
-    },
-    "admin": {
-      "setting_list": {
-        "title": "Serverio nustatymai"
-      },
-      "settings": {
-        "registration": {
-          "description": "Įjungti naujų naudotojų registraciją"
-        },
-        "default_tier": {
-          "description": "Numatytoji naujiems naudotojams priskiriama pakopa"
-        },
-        "select_label": "Pakopa"
-      }
-    },
-    "not_found": {
-      "title": "404 - Puslapis nerastas",
-      "go_back_button_label": "Grįžti"
-    },
-    "connections": {
-      "title": "Ryšiai",
-      "tabs": {
-        "connections": {
-          "title": "Ryšiai"
-        }
-      }
-    }
-  },
-  "auth": {
-    "username_taken": "Naudotojo vardas jau užimtas",
-    "generic_error": "Įvyko klaida",
-    "server_outdated": "Ši serverio versija pasenusi. Yra prieinama naujesnė Onloc versija.",
-    "invalid_credentials": "Neteisingi prisijungimo duomenys"
-  },
-  "enums": {
-    "device_type": {
-      "mobile_app": "Mobilioji programėlė"
+    "select": {
+      "devices": "Įrenginiai"
     },
     "sort": {
+      "inverse_list": "Atvirkštinis sąrašas"
+    },
+    "fields": {
+      "color": "Spalva"
+    }
+  },
+  "connections": {
+    "title": "Ryšiai",
+    "tabs": {
+      "connections": "Ryšiai"
+    },
+    "add": {
+      "select_label": "Naudotojas"
+    }
+  },
+  "profile": {
+    "account": "Paskyra",
+    "avatar": {
+      "title": "Avataras",
+      "upload": "Išsiųsti"
+    },
+    "change_password": {
+      "title": "Keisti slaptažodį",
+      "new_password": "Naujas slaptažodis",
+      "new_password_confirmation": "Naujo slaptažodžio pakartojimas",
+      "change": "Keisti"
+    }
+  },
+  "settings": {
+    "map": {
+      "title": "Žemėlapis",
+      "animations": "Žemėlapio animacijos"
+    },
+    "sessions": {
+      "title": "Seansai",
+      "empty": "Nėra aktyvių seansų",
+      "current": "Dabartinis seansas",
+      "last_used": "Paskiausiai naudotas",
+      "delete": "Ištrinti seansą"
+    },
+    "api_keys": {
+      "title": "API raktai",
+      "copy_clipboard": "Kopijuoti į iškarpinę",
+      "copy_error": "Nepavyko nukopijuoti API rakto",
+      "copy_success": "Raktas sėkmingai nukopijuotas",
+      "create": {
+        "title": "Sukurti API raktą"
+      }
+    }
+  },
+  "admin": {
+    "settings": {
+      "title": "Serverio nustatymai",
+      "registration": {
+        "description": "Įjungti naujų naudotojų registraciją"
+      },
+      "default_tier": {
+        "description": "Numatytoji naujiems naudotojams priskiriama pakopa",
+        "placeholder": "Pakopa"
+      }
+    },
+    "tiers": {
+      "title": "Pakopos",
+      "max_devices": "Daugiausiai įrenginių",
+      "unlimited": "Neribotai",
+      "create": {
+        "tooltip": "Sukurti pakopą",
+        "title": "Sukurti pakopą"
+      },
+      "delete": {
+        "title": "Ištrinti pakopą {{name}}?",
+        "description": "Pakopa {{name}} bus visam laikui ištrinta. Ar tikrai norite tęsti?"
+      }
+    },
+    "users": {
+      "title": "Naudotojai",
+      "empty": "Nerasta jokių naudotojų",
+      "columns": {
+        "id": "ID",
+        "created_at": "Sukurtas",
+        "updated_at": "Atnaujintas",
+        "devices": "Įrenginiai",
+        "locations": "Vietovės",
+        "actions": "Veiksmai",
+        "tier": "Pakopa"
+      },
+      "delete": {
+        "title": "Ištrinti {{name}}",
+        "error": "Nepavyko ištrinti naudotojo"
+      },
+      "delete_locations": {
+        "tooltip": "Ištrinti vietoves",
+        "title": "Ištrinti vietoves",
+        "description": "Šį veiksmą bus neįmanoma atšaukti. Kiekviena su naudotoju {{name}} susijusi vietovė bus ištrinta visam laikui. Ar tikrai norite tęsti?"
+      }
+    }
+  },
+  "not_found": {
+    "title": "404 - Puslapis nerastas",
+    "go_back": "Grįžti"
+  },
+  "enums": {
+    "sort": {
       "latest_location": "Paskiausia vietovė"
+    },
+    "device_type": {
+      "mobile_app": "Mobilioji programėlė"
     }
   }
 }

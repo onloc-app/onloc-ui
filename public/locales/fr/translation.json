@@ -1,22 +1,72 @@
 {
-  "components": {
-    "main_app_bar": {
-      "dashboard": "Tableau de bord",
-      "map": "Carte",
-      "devices": "Appareils",
-      "admin": "Admin",
-      "settings": "Paramètres",
-      "logout": "Déconnexion",
-      "connections": "Connexions"
+  "common": {
+    "actions": {
+      "cancel": "Annuler",
+      "add": "Ajouter",
+      "save": "Enregistrer",
+      "reset": "Réinitialiser",
+      "create": "Créer",
+      "send": "Envoyer"
     },
+    "fields": {
+      "name": "Nom",
+      "username": "Nom d'utilisateur",
+      "password": "Mot de passe"
+    },
+    "validation": {
+      "name_required": "Le nom est requis",
+      "username_required": "Le nom d'utilisateur est requis",
+      "password_required": "Le mot de passe est requis",
+      "password_confirmation_required": "La confirmation du mot de passe est requise",
+      "passwords_dont_match": "Les mots de passe ne correspondent pas"
+    },
+    "errors": {
+      "generic": "Une erreur s'est produite",
+      "webgl_unsupported": "WebGL est désactivé ou non pris en charge dans ce navigateur.",
+      "geolocation": "Impossible d'obtenir la localisation actuelle"
+    },
+    "geolocation": {
+      "go_to_current_location": "Aller à la localisation actuelle"
+    },
+    "warnings": {
+      "server_outdated": "Cette version du serveur est dépassée. Une nouvelle version d'Onloc est disponible."
+    }
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "map": "Carte",
+    "devices": "Appareils",
+    "connections": "Connexions",
+    "admin": "Admin",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
+  },
+  "auth": {
+    "username_taken": "Nom d'utilisateur déjà pris",
+    "invalid_credentials": "Identifiants invalides",
+    "login": {
+      "title": "Se connecter",
+      "description": "Connectez-vous pour commencer à suivre vos appareils"
+    },
+    "register": {
+      "title": "S'inscrire",
+      "password_confirmation": "Confirmation du mot de passe",
+      "description": "Enregistrer un compte",
+      "setup_description": "Configurez ce serveur en créant un compte administrateur"
+    }
+  },
+  "dashboard": {
+    "devices": "Appareils",
+    "no_device_found": "Aucun appareil trouvé",
+    "manage_devices": "Gérer les appareils",
     "device_row": {
       "latest_location": "Dernière localisation",
       "locate_device": "Localiser l'appareil",
       "go_to_details": "Aller aux détails"
-    },
-    "map_controls": {
-      "go_to_current_location": "Aller à la localisation actuelle",
-      "geolocation_error": "Impossible d'obtenir la localisation actuelle",
+    }
+  },
+  "map": {
+    "controls": {
       "change_map_projection": "Changer la projection de la carte",
       "zoom_in": "Zoomer",
       "zoom_out": "Dézoomer",
@@ -48,191 +98,85 @@
         "speed": "Vitesse",
         "battery": "Batterie"
       }
-    },
-    "sort_select": {
-      "inverse_list": "Inverser la liste"
-    },
-    "device_accordion": {
+    }
+  },
+  "devices": {
+    "title": "Appareils",
+    "shared": "Partagés",
+    "accordion": {
       "latest_location": "Dernière localisation",
       "see_on_map": "Voir sur la carte"
     },
-    "ring_device_button": {
-      "ring_sent": "Sonnerie envoyée",
-      "ring_queued": "Sonnerie en file d'attente",
-      "ring_label": "Faire sonner",
-      "ring_tooltip": "Faire sonner {{deviceName}}"
+    "icon_label": "Icône",
+    "add": {
+      "title": "Ajouter un appareil",
+      "type": "Type",
+      "added": "Appareil ajouté"
     },
-    "lock_device_button": {
-      "lock_sent": "Verrouillage envoyé",
-      "lock_queued": "Verrouillage en file d'attente",
-      "lock_label": "Verrouiller",
-      "cancel": "Annuler",
-      "message_label": "Message",
-      "lock_tooltip": "Verrouiller {{deviceName}}"
+    "edit": {
+      "title": "Modifier {{name}}"
     },
-    "delete_device_button": {
-      "description": "L'appareil et toutes ses données associées seront supprimés de manière permanente.",
-      "deleted_message": "Appareil supprimé",
-      "title": "Supprimer {{deviceName}}"
-    },
-    "add_device_button": {
-      "add_a_device": "Ajouter un appareil",
-      "cancel": "Annuler",
-      "add": "Ajouter",
-      "device_added": "Appareil ajouté",
-      "name_required": "Le nom est requis",
-      "fields": {
-        "name": "Nom",
-        "color": "Couleur",
-        "type": "Type"
-      }
-    },
-    "edit_device_button": {
-      "title": "Modifier {{deviceName}}",
-      "cancel": "Annuler",
-      "save": "Enregistrer",
-      "reset": "Réinitialiser",
-      "fields": {
-        "name": "Nom",
-        "color": "Couleur",
-        "can_ring": "Peut sonner",
-        "can_lock": "Peut verrouiller",
-        "can_flash": "Peut flash"
-      }
-    },
-    "device_icons_select": {
-      "label": "Icône"
-    },
-    "session_list": {
-      "sessions": "Sessions",
-      "no_session": "Aucune session active"
-    },
-    "session_row": {
-      "current": "Session actuelle",
-      "last_used": "Dernière utilisation",
-      "logout": "Se déconnecter",
-      "delete_session": "Supprimer la session"
-    },
-    "key_list": {
-      "api_keys": "Clés API"
-    },
-    "key_row": {
-      "copy_clipboard": "Copier dans le presse-papiers",
-      "copy_error": "Impossible de copier la clé API",
-      "copy_success": "Clé copié avec succès"
-    },
-    "delete_api_key_button": {
-      "title": "Supprimer la clé API pour {{name}} ?"
-    },
-    "create_api_key_button": {
-      "create": "Créer",
-      "cancel": "Annuler",
-      "name": "Nom",
-      "name_required": "Le nom est requis",
-      "title": "Créer une clé API"
-    },
-    "change_password_button": {
-      "title": "Modifier le mot de passe",
-      "new_password": "Nouveau mot de passe",
-      "new_password_confirmation": "Confirmation du nouveau mot de passe",
-      "change": "Modifier",
-      "cancel": "Annuler",
-      "password_required": "Le mot de passe est requis",
-      "password_confirmation_required": "La confirmation du mot de passe est requise",
-      "passwords_dont_match": "Les mots de passe ne correspondent pas"
-    },
-    "delete_user_button": {
-      "error": "L'utilisateur n'a pas pu être supprimé",
+    "delete": {
       "title": "Supprimer {{name}}",
-      "description": "Cette action est irréversible. {{name}} et toutes les données associées seront définitivement supprimées. Voulez-vous vraiment continuer ?"
+      "description": "L'appareil et toutes ses données associées seront supprimés de manière permanente.",
+      "deleted": "Appareil supprimé"
     },
-    "devices_select": {
+    "ring": {
+      "sent": "Sonnerie envoyée",
+      "queued": "Sonnerie en file d'attente",
+      "label": "Faire sonner",
+      "tooltip": "Faire sonner {{name}}"
+    },
+    "lock": {
+      "sent": "Verrouillage envoyé",
+      "queued": "Verrouillage en file d'attente",
+      "label": "Verrouiller",
+      "tooltip": "Verrouiller {{name}}",
+      "message_label": "Message"
+    },
+    "flash": {
+      "sent": "Flash envoyé",
+      "queued": "Flash en attente",
+      "label": "Flash",
+      "tooltip": "Flash {{name}}"
+    },
+    "select": {
       "devices": "Appareils",
-      "categories": {
-        "personal": "Personnels",
-        "shared": "Partagés"
-      }
+      "personal": "Personnels"
     },
-    "tier_accordion_list": {
-      "title": "Niveaux"
+    "sort": {
+      "inverse_list": "Inverser la liste"
     },
-    "tier_accordion": {
-      "actions": {
-        "save": "Enregistrer",
-        "reset": "Réinitialiser"
-      }
+    "fields": {
+      "color": "Couleur"
     },
-    "max_devices_field": {
-      "label": "Nombre maximum d'appareils",
-      "unlimited": "Illimité"
+    "permissions": {
+      "can_ring": "Peut sonner",
+      "can_lock": "Peut verrouiller",
+      "can_flash": "Peut flash"
+    }
+  },
+  "connections": {
+    "title": "Connexions",
+    "tabs": {
+      "connections": "Connexions",
+      "pending": "En attente",
+      "sent": "Envoyées"
     },
-    "create_tier_button": {
-      "tooltip": "Créer un niveau",
-      "title": "Créer un niveau",
-      "name_field": {
-        "label": "Nom"
-      },
-      "actions": {
-        "cancel": "Annuler",
-        "create": "Créer"
-      }
+    "card": {
+      "shared_devices": "Appareils partagés"
     },
-    "delete_tier_button": {
-      "title": "Supprimer le niveau {{name}} ?",
-      "description": "Le niveau {{name}} sera définitivement supprimé. Voulez-vous vraiment continuer ?"
-    },
-    "users_table": {
-      "title": "Utilisateurs",
-      "empty_table_message": "Aucun utilisateur trouvé",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "username": {
-          "name": "Nom d'utilisateur"
-        },
-        "created_at": {
-          "name": "Date de création"
-        },
-        "updated_at": {
-          "name": "Date de mise à jour"
-        },
-        "number_of_devices": {
-          "name": "Appareils"
-        },
-        "number_of_locations": {
-          "name": "Localisations"
-        },
-        "tier": {
-          "name": "Niveau"
-        },
-        "actions": {
-          "name": "Actions"
-        }
-      }
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Supprimer les localisations",
-      "title": "Supprimer les localisations",
-      "description": "Cette action est irréversible. Chaque localisation associé à l'utilisateur {{username}} sera définitivement supprimé. Voulez-vous vraiment continuer ?"
-    },
-    "connection_card": {
-      "status": {
-        "pending": "En attente"
-      },
-      "shared_devices": {
-        "title": "Appareils partagés"
-      }
-    },
-    "add_connection_button": {
+    "add": {
       "title": "Ajouter une connexion",
       "select_label": "Utilisateur",
-      "connection_added": "Requête de connexion envoyée",
-      "connection_exists": "La requête de connexion existe déjà",
-      "send": "Envoyer",
-      "cancel": "Annuler"
+      "added": "Requête de connexion envoyée",
+      "exists": "La requête de connexion existe déjà"
     },
-    "reject_connection_button": {
+    "accept": {
+      "accepted": "Requête de connexion acceptée",
+      "error": "La requête de connexion n'a pas pu être acceptée"
+    },
+    "reject": {
       "rejected": "Requête de connexion rejetée",
       "canceled": "Requête de connexion annulée",
       "removed": "Connexion supprimée",
@@ -242,115 +186,103 @@
         "removed": "La connexion n'a pas pu être supprimée"
       }
     },
-    "accept_connection_button": {
-      "accepted": "Requête de connexion acceptée",
-      "error": "La requête de connexion n'a pas pu être acceptée"
-    },
-    "add_shared_device_button": {
-      "title": "Ajouter un appareil partagé",
-      "cancel": "Annuler",
-      "add": "Ajouter",
-      "can_ring_label": "Peut sonner",
-      "can_lock_label": "Peut verrouiller",
-      "can_flash_label": "Peut flash"
-    },
-    "avatar_picker": {
-      "avatar": "Avatar",
+    "share_device": {
+      "title": "Ajouter un appareil partagé"
+    }
+  },
+  "profile": {
+    "account": "Compte",
+    "avatar": {
+      "title": "Avatar",
       "upload": "Téléverser"
     },
-    "flash_device_button": {
-      "flash_sent": "Flash envoyé",
-      "flash_queued": "Flash en attente",
-      "flash_label": "Flash",
-      "flash_tooltip": "Flash {{deviceName}}"
+    "change_password": {
+      "title": "Modifier le mot de passe",
+      "new_password": "Nouveau mot de passe",
+      "new_password_confirmation": "Confirmation du nouveau mot de passe",
+      "change": "Modifier"
     },
-    "webgl_warning": {
-      "label": "WebGL est désactivé ou non pris en charge dans ce navigateur."
-    }
+    "updated": "Utilisateur modifié"
   },
-  "pages": {
-    "login": {
-      "login": "Se connecter",
-      "register": "S'inscrire",
-      "username": "Nom d'utilisateur",
-      "password": "Mot de passe",
-      "description": "Connectez-vous pour commencer à suivre vos appareils",
-      "username_required": "Le nom d'utilisateur est requis",
-      "password_required": "Le mot de passe est requis"
-    },
-    "register": {
-      "register": "S'inscrire",
-      "login": "Se connecter",
-      "username": "Nom d'utilisateur",
-      "password": "Mot de passe",
-      "password_confirmation": "Confirmation du mot de passe",
-      "description": "Enregistrer un compte",
-      "setup_description": "Configurez ce serveur en créant un compte administrateur",
-      "username_required": "Le nom d'utilisateur est requis",
-      "password_required": "Le mot de passe est requis",
-      "password_confirmation_required": "La confirmation du mot de passe est requise",
-      "passwords_dont_match": "Les mots de passe ne correspondent pas"
-    },
-    "dashboard": {
-      "devices": "Appareils",
-      "no_device_found": "Aucun appareil trouvé",
-      "manage_devices": "Gérer les appareils"
-    },
-    "devices": {
-      "title": "Appareils",
-      "shared": "Partagés"
-    },
-    "settings": {
+  "settings": {
+    "map": {
+      "title": "Carte",
+      "projection": "Méthode de projection par défaut",
       "mercator": "Mercator",
       "globe": "Globe",
-      "projection": "Méthode de projection par défaut",
-      "map_animations": "Animations de la carte",
-      "map": "Carte"
+      "animations": "Animations de la carte"
     },
-    "profile": {
-      "account": "Compte",
-      "username": "Nom d'utilisateur",
-      "save": "Enregistrer"
+    "sessions": {
+      "title": "Sessions",
+      "empty": "Aucune session active",
+      "current": "Session actuelle",
+      "last_used": "Dernière utilisation",
+      "delete": "Supprimer la session"
     },
-    "admin": {
-      "setting_list": {
-        "title": "Paramètres du serveur"
+    "api_keys": {
+      "title": "Clés API",
+      "copy_clipboard": "Copier dans le presse-papiers",
+      "copy_error": "Impossible de copier la clé API",
+      "copy_success": "Clé copié avec succès",
+      "create": {
+        "title": "Créer une clé API"
       },
-      "settings": {
-        "registration": {
-          "description": "Activer l'inscription de nouveaux utilisateurs"
-        },
-        "default_tier": {
-          "description": "Niveau attribué aux nouveaux utilisateurs"
-        },
-        "select_label": "Niveau"
+      "delete": {
+        "title": "Supprimer la clé API pour {{name}} ?"
       }
-    },
-    "connections": {
-      "title": "Connexions",
-      "tabs": {
-        "connections": {
-          "title": "Connexions"
-        },
-        "pending": {
-          "title": "En attente"
-        },
-        "sent": {
-          "title": "Envoyées"
-        }
-      }
-    },
-    "not_found": {
-      "title": "404 - Page non trouvée",
-      "go_back_button_label": "Retour"
     }
   },
-  "auth": {
-    "user_patched": "Utilisateur modifié",
-    "username_taken": "Nom d'utilisateur déjà pris",
-    "generic_error": "Une erreur s'est produite",
-    "invalid_credentials": "Identifiants invalides",
-    "server_outdated": "Cette version du serveur est dépassée. Une nouvelle version d'Onloc est disponible."
+  "admin": {
+    "settings": {
+      "title": "Paramètres du serveur",
+      "registration": {
+        "description": "Activer l'inscription de nouveaux utilisateurs"
+      },
+      "default_tier": {
+        "description": "Niveau attribué aux nouveaux utilisateurs",
+        "placeholder": "Niveau"
+      }
+    },
+    "tiers": {
+      "title": "Niveaux",
+      "max_devices": "Nombre maximum d'appareils",
+      "unlimited": "Illimité",
+      "create": {
+        "tooltip": "Créer un niveau",
+        "title": "Créer un niveau"
+      },
+      "delete": {
+        "title": "Supprimer le niveau {{name}} ?",
+        "description": "Le niveau {{name}} sera définitivement supprimé. Voulez-vous vraiment continuer ?"
+      }
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "empty": "Aucun utilisateur trouvé",
+      "columns": {
+        "id": "ID",
+        "created_at": "Date de création",
+        "updated_at": "Date de mise à jour",
+        "devices": "Appareils",
+        "locations": "Localisations",
+        "actions": "Actions",
+        "tier": "Niveau"
+      },
+      "delete": {
+        "title": "Supprimer {{name}}",
+        "description": "Cette action est irréversible. {{name}} et toutes les données associées seront définitivement supprimées. Voulez-vous vraiment continuer ?",
+        "error": "L'utilisateur n'a pas pu être supprimé"
+      },
+      "delete_locations": {
+        "tooltip": "Supprimer les localisations",
+        "title": "Supprimer les localisations",
+        "description": "Cette action est irréversible. Chaque localisation associé à l'utilisateur {{name}} sera définitivement supprimé. Voulez-vous vraiment continuer ?"
+      }
+    }
+  },
+  "not_found": {
+    "title": "404 - Page non trouvée",
+    "go_back": "Retour"
   },
   "enums": {
     "sort": {

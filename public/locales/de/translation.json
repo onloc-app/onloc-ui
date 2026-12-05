@@ -1,23 +1,77 @@
 {
-  "components": {
-    "main_app_bar": {
-      "dashboard": "Dashboard",
-      "map": "Karte",
-      "devices": "Geräte",
-      "admin": "Administrator",
-      "settings": "Einstellungen",
-      "logout": "Abmelden",
-      "connections": "Verbindungen"
+  "common": {
+    "actions": {
+      "cancel": "Abbrechen",
+      "add": "Hinzufügen",
+      "save": "Speichern",
+      "reset": "Zurücksetzen",
+      "create": "Erstellen",
+      "send": "Senden",
+      "delete": "Löschen"
     },
+    "fields": {
+      "name": "Name",
+      "username": "Benutzername",
+      "password": "Passwort"
+    },
+    "validation": {
+      "name_required": "Name wird benötigt",
+      "username_required": "Benutzername wird benötigt",
+      "password_required": "Passwort wird benötigt",
+      "password_confirmation_required": "Passwortbestätigung wird benötigt",
+      "passwords_dont_match": "Passwörter stimmen nicht überein"
+    },
+    "errors": {
+      "generic": "Ein Fehler ist aufgetreten",
+      "webgl_unsupported": "WebGL ist deaktiviert oder wird in diesem Browser nicht unterstützt.",
+      "geolocation": "Standort konnte nicht ermittelt werden"
+    },
+    "geolocation": {
+      "go_to_current_location": "Zu aktueller Position springen"
+    },
+    "warnings": {
+      "server_outdated": "Ihre Serverversion ist veraltet. Eine neuere Version von Onloc ist verfügbar."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "map": "Karte",
+    "devices": "Geräte",
+    "connections": "Verbindungen",
+    "admin": "Administrator",
+    "settings": "Einstellungen",
+    "logout": "Abmelden"
+  },
+  "auth": {
+    "username_taken": "Benutzername bereits vergeben",
+    "invalid_credentials": "Ungültige Zugangsdaten",
+    "login": {
+      "title": "Anmelden",
+      "description": "Melden Sie sich an, um ihre Geräte zu verfolgen"
+    },
+    "register": {
+      "title": "Registrieren",
+      "password_confirmation": "Passwort bestätigen",
+      "description": "Neues Konto registrieren",
+      "setup_description": "Admin Konto erstellen um diesen Server einzurichten"
+    }
+  },
+  "dashboard": {
+    "devices": "Geräte",
+    "no_device_found": "Kein Gerät gefunden",
+    "manage_devices": "Geräte verwalten",
     "device_row": {
       "latest_location": "Letzter Standort",
       "locate_device": "Gerät finden",
       "go_to_details": "Details ansehen"
-    },
-    "map_controls": {
-      "go_to_current_location": "Zu aktueller Position springen",
-      "geolocation_error": "Standort konnte nicht ermittelt werden",
+    }
+  },
+  "map": {
+    "controls": {
       "change_map_projection": "Kartenansicht umschalten",
+      "zoom_in": "Vergrößern",
+      "zoom_out": "Verkleinern",
+      "fit_bounds": "Auf die Position zoomen",
       "reset_heading_pitch": "Ausrichtung zurücksetzen",
       "tune_location_settings": "Standorteinstellungen anpassen",
       "date": "Datum",
@@ -32,10 +86,7 @@
       "show_avatars": "Avatare anzeigen",
       "hide_avatars": "Avatare verbergen",
       "enable_auto_focus": "Dem letzen Standort folgen",
-      "disable_auto_focus": "Aufhören dem letzten Standort zu folgen",
-      "zoom_in": "Vergrößern",
-      "zoom_out": "Verkleinern",
-      "fit_bounds": "Auf die Position zoomen"
+      "disable_auto_focus": "Aufhören dem letzten Standort zu folgen"
     },
     "location_details": {
       "details": "Details",
@@ -48,184 +99,85 @@
         "speed": "Geschwindigkeit",
         "battery": "Akku"
       }
+    }
+  },
+  "devices": {
+    "title": "Geräte",
+    "shared": "Geteilt",
+    "accordion": {
+      "latest_location": "Letzer Standort",
+      "see_on_map": "Auf der Karte anzeigen"
     },
-    "ring_device_button": {
-      "ring_sent": "Klingeln gesendet",
-      "ring_queued": "Klingeln in der Warteschlange",
-      "ring_label": "Klingelton",
-      "ring_tooltip": "Lass {{deviceName}} klingeln"
+    "icon_label": "Icon",
+    "add": {
+      "title": "Gerät hinzufügen",
+      "type": "Typ",
+      "added": "Gerät hinzugefügt"
     },
-    "lock_device_button": {
-      "lock_sent": "Sperrung angefragt",
-      "lock_queued": "Sperrung in der Warteschlange",
-      "lock_label": "Sperren",
-      "cancel": "Abbrechen",
-      "message_label": "Nachricht",
-      "lock_tooltip": "Sperre {{deviceName}}"
+    "edit": {
+      "title": "Bearbeiten {{name}}"
     },
-    "delete_device_button": {
-      "description": "Das Gerät und alle seine Daten werden permanent gelöscht.",
-      "deleted_message": "Gerät entfernt",
-      "title": "{{deviceName}} löschen"
-    },
-    "add_device_button": {
-      "add_a_device": "Gerät hinzufügen",
-      "cancel": "Abbrechen",
-      "add": "Hinzufügen",
-      "device_added": "Gerät hinzugefügt",
-      "name_required": "Name wird benötigt",
-      "fields": {
-        "name": "Name",
-        "color": "Farbe",
-        "type": "Typ"
-      }
-    },
-    "edit_device_button": {
-      "title": "Bearbeiten {{deviceName}}",
-      "cancel": "Abbrechen",
-      "save": "Speichern",
-      "reset": "Zurücksetzen",
-      "fields": {
-        "name": "Name",
-        "color": "Farbe",
-        "can_ring": "Kann klingeln",
-        "can_lock": "Kann sperren",
-        "can_flash": "Kann blinken"
-      }
-    },
-    "device_icons_select": {
-      "label": "Icon"
-    },
-    "session_list": {
-      "sessions": "Sitzungen",
-      "no_session": "Keine aktiven Sitzungen"
-    },
-    "session_row": {
-      "current": "Derzeitige Sitzungen",
-      "last_used": "Zuletzt genutzt",
-      "logout": "Abmelden",
-      "delete_session": "Sitzung löschen"
-    },
-    "key_list": {
-      "api_keys": "API-Schlüssel"
-    },
-    "key_row": {
-      "copy_clipboard": "Kopieren",
-      "copy_error": "Kopieren des API-Schlüssels fehlgeschlagen",
-      "copy_success": "Schlüssel erfolgreich kopiert"
-    },
-    "delete_api_key_button": {
-      "title": "API-Schlüssel für {{name}} löschen?"
-    },
-    "create_api_key_button": {
-      "create": "Erstellen",
-      "cancel": "Abbrechen",
-      "name": "Name",
-      "name_required": "Name wird benötigt",
-      "title": "API-Schlüssel erstellen"
-    },
-    "change_password_button": {
-      "title": "Passwort ändern",
-      "new_password": "Neues Passwort",
-      "new_password_confirmation": "Neues Passwort bestätigen",
-      "change": "Ändern",
-      "cancel": "Abbrechen",
-      "password_required": "Passwort wird benötigt",
-      "password_confirmation_required": "Passwortbestätigung wird benötigt",
-      "passwords_dont_match": "Passwörter stimmen nicht überein"
-    },
-    "delete_user_button": {
-      "error": "Benutzer konnte nicht entfernt werden",
+    "delete": {
       "title": "{{name}} löschen",
-      "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. {{name}} und alle zugehörigen Daten werden endgültig gelöscht. Möchten Sie wirklich fortfahren?"
+      "description": "Das Gerät und alle seine Daten werden permanent gelöscht.",
+      "deleted": "Gerät entfernt"
     },
-    "devices_select": {
+    "ring": {
+      "sent": "Klingeln gesendet",
+      "queued": "Klingeln in der Warteschlange",
+      "label": "Klingelton",
+      "tooltip": "Lass {{name}} klingeln"
+    },
+    "lock": {
+      "sent": "Sperrung angefragt",
+      "queued": "Sperrung in der Warteschlange",
+      "label": "Sperren",
+      "tooltip": "Sperre {{name}}",
+      "message_label": "Nachricht"
+    },
+    "flash": {
+      "sent": "Blinksignal gesendet",
+      "queued": "Blinksignal in Warteschlange",
+      "label": "Blinksignal",
+      "tooltip": "Sende Blinksignal an {{name}}"
+    },
+    "select": {
       "devices": "Geräte",
-      "categories": {
-        "personal": "Persönlich",
-        "shared": "Geteilt"
-      }
+      "personal": "Persönlich"
     },
-    "tier_accordion_list": {
-      "title": "Ränge"
+    "sort": {
+      "inverse_list": "Reihenfolge umkehren"
     },
-    "tier_accordion": {
-      "actions": {
-        "save": "Speichern",
-        "reset": "Zurücksetzen"
-      }
+    "fields": {
+      "color": "Farbe"
     },
-    "max_devices_field": {
-      "label": "Maximale Geräteanzahl",
-      "unlimited": "Unbegrenzt"
+    "permissions": {
+      "can_ring": "Kann klingeln",
+      "can_lock": "Kann sperren",
+      "can_flash": "Kann blinken"
+    }
+  },
+  "connections": {
+    "title": "Verbindungen",
+    "tabs": {
+      "connections": "Verbindungen",
+      "pending": "Ausstehend",
+      "sent": "Gesendet"
     },
-    "create_tier_button": {
-      "tooltip": "Rang erstellen",
-      "title": "Rang erstellen",
-      "name_field": {
-        "label": "Name"
-      },
-      "actions": {
-        "cancel": "Abbrechen",
-        "create": "Erstellen"
-      }
+    "card": {
+      "shared_devices": "Geteilte Geräte"
     },
-    "delete_tier_button": {
-      "title": "Rang {{name}} löschen?",
-      "description": "Der Rang {{name}} wird endgültig gelöscht. Möchten Sie wirklich fortfahren?"
-    },
-    "users_table": {
-      "title": "Benutzer",
-      "empty_table_message": "Keine Benutzer gefunden",
-      "columns": {
-        "id": {
-          "name": "ID"
-        },
-        "username": {
-          "name": "Benutzername"
-        },
-        "created_at": {
-          "name": "Erstellt Am"
-        },
-        "updated_at": {
-          "name": "Aktualisiert am"
-        },
-        "number_of_devices": {
-          "name": "Geräte"
-        },
-        "number_of_locations": {
-          "name": "Standorte"
-        },
-        "tier": {
-          "name": "Rang"
-        },
-        "actions": {
-          "name": "Aktionen"
-        }
-      }
-    },
-    "delete_user_locations_button": {
-      "tooltip": "Standorte löschen",
-      "title": "Standorte löschen",
-      "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. Alle mit dem Benutzer {{username}} verknüpften Standorte werden endgültig gelöscht. Möchten Sie wirklich fortfahren?"
-    },
-    "connection_card": {
-      "status": {
-        "pending": "Ausstehend"
-      },
-      "shared_devices": {
-        "title": "Geteilte Geräte"
-      }
-    },
-    "add_connection_button": {
+    "add": {
       "title": "Verbindung hinzufügen",
       "select_label": "Benutzer",
-      "connection_added": "Verbindungsanfrage gesendet",
-      "connection_exists": "Verbindung existiert bereits",
-      "send": "Senden",
-      "cancel": "Abbrechen"
+      "added": "Verbindungsanfrage gesendet",
+      "exists": "Verbindung existiert bereits"
     },
-    "reject_connection_button": {
+    "accept": {
+      "accepted": "Verbindungsanfrage angenommen",
+      "error": "Verbindungsanfrage konnte nicht angenommen werden"
+    },
+    "reject": {
       "rejected": "Verbindungsanfrage abgelehnt",
       "canceled": "Verbindungsanfrage abgebrochen",
       "removed": "Verbindung entfernt",
@@ -235,123 +187,103 @@
         "removed": "Verbindung konnte nicht entfernt werden"
       }
     },
-    "accept_connection_button": {
-      "accepted": "Verbindungsanfrage angenommen",
-      "error": "Verbindungsanfrage konnte nicht angenommen werden"
-    },
-    "add_shared_device_button": {
-      "title": "Geteiltes Gerät hinzufügen",
-      "cancel": "Abbrechen",
-      "add": "Hinzufügen",
-      "can_ring_label": "Kann klingeln",
-      "can_lock_label": "Kann sperren",
-      "can_flash_label": "Kann blinken"
-    },
-    "avatar_picker": {
-      "avatar": "Avatar",
-      "upload": "Hochladen",
-      "delete": "Löschen"
-    },
-    "sort_select": {
-      "inverse_list": "Reihenfolge umkehren"
-    },
-    "device_accordion": {
-      "latest_location": "Letzer Standort",
-      "see_on_map": "Auf der Karte anzeigen"
-    },
-    "webgl_warning": {
-      "label": "WebGL ist deaktiviert oder wird in diesem Browser nicht unterstützt."
-    },
-    "flash_device_button": {
-      "flash_sent": "Blinksignal gesendet",
-      "flash_queued": "Blinksignal in Warteschlange",
-      "flash_label": "Blinksignal",
-      "flash_tooltip": "Sende Blinksignal an {{deviceName}}"
+    "share_device": {
+      "title": "Geteiltes Gerät hinzufügen"
     }
   },
-  "pages": {
-    "login": {
-      "login": "Anmelden",
-      "register": "Registrieren",
-      "username": "Benutzername",
-      "password": "Passwort",
-      "description": "Melden Sie sich an, um ihre Geräte zu verfolgen",
-      "username_required": "Benutzername wird benötigt",
-      "password_required": "Passwort wird benötigt"
+  "profile": {
+    "account": "Konto",
+    "avatar": {
+      "title": "Avatar",
+      "upload": "Hochladen"
     },
-    "register": {
-      "register": "Registrieren",
-      "login": "Anmelden",
-      "username": "Benutzername",
-      "password": "Passwort",
-      "password_confirmation": "Passwort bestätigen",
-      "description": "Neues Konto registrieren",
-      "setup_description": "Admin Konto erstellen um diesen Server einzurichten",
-      "username_required": "Benutzername wird benötigt",
-      "password_required": "Passwort wird benötigt",
-      "password_confirmation_required": "Passwortbestätigung wird benötigt",
-      "passwords_dont_match": "Passwörter stimmen nicht überein"
+    "change_password": {
+      "title": "Passwort ändern",
+      "new_password": "Neues Passwort",
+      "new_password_confirmation": "Neues Passwort bestätigen",
+      "change": "Ändern"
     },
-    "dashboard": {
-      "devices": "Geräte",
-      "no_device_found": "Kein Gerät gefunden",
-      "manage_devices": "Geräte verwalten"
-    },
-    "devices": {
-      "title": "Geräte",
-      "shared": "Geteilt"
-    },
-    "settings": {
+    "updated": "Nutzerdaten wurden aktualisiert"
+  },
+  "settings": {
+    "map": {
+      "title": "Karte",
       "projection": "Standard Anzeigeoption",
-      "map_animations": "Kartenanimationen",
-      "map": "Karte",
       "mercator": "Mercator",
-      "globe": "Globus"
+      "globe": "Globus",
+      "animations": "Kartenanimationen"
     },
-    "profile": {
-      "account": "Konto",
-      "username": "Benutzername",
-      "save": "Speichern"
+    "sessions": {
+      "title": "Sitzungen",
+      "empty": "Keine aktiven Sitzungen",
+      "current": "Derzeitige Sitzungen",
+      "last_used": "Zuletzt genutzt",
+      "delete": "Sitzung löschen"
     },
-    "admin": {
-      "setting_list": {
-        "title": "Servereinstellungen"
+    "api_keys": {
+      "title": "API-Schlüssel",
+      "copy_clipboard": "Kopieren",
+      "copy_error": "Kopieren des API-Schlüssels fehlgeschlagen",
+      "copy_success": "Schlüssel erfolgreich kopiert",
+      "create": {
+        "title": "API-Schlüssel erstellen"
       },
-      "settings": {
-        "registration": {
-          "description": "Registrierung neuer Benutzer aktivieren"
-        },
-        "default_tier": {
-          "description": "Standard Rang für neue Nutzer"
-        },
-        "select_label": "Rang"
+      "delete": {
+        "title": "API-Schlüssel für {{name}} löschen?"
       }
-    },
-    "connections": {
-      "title": "Verbindungen",
-      "tabs": {
-        "connections": {
-          "title": "Verbindungen"
-        },
-        "pending": {
-          "title": "Ausstehend"
-        },
-        "sent": {
-          "title": "Gesendet"
-        }
-      }
-    },
-    "not_found": {
-      "title": "404 - Seite nicht gefunden",
-      "go_back_button_label": "Zurück"
     }
   },
-  "auth": {
-    "username_taken": "Benutzername bereits vergeben",
-    "generic_error": "Ein Fehler ist aufgetreten",
-    "invalid_credentials": "Ungültige Zugangsdaten",
-    "user_patched": "Nutzerdaten wurden aktualisiert",
-    "server_outdated": "Ihre Serverversion ist veraltet. Eine neuere Version von Onloc ist verfügbar."
+  "admin": {
+    "settings": {
+      "title": "Servereinstellungen",
+      "registration": {
+        "description": "Registrierung neuer Benutzer aktivieren"
+      },
+      "default_tier": {
+        "description": "Standard Rang für neue Nutzer",
+        "placeholder": "Rang"
+      }
+    },
+    "tiers": {
+      "title": "Ränge",
+      "max_devices": "Maximale Geräteanzahl",
+      "unlimited": "Unbegrenzt",
+      "create": {
+        "tooltip": "Rang erstellen",
+        "title": "Rang erstellen"
+      },
+      "delete": {
+        "title": "Rang {{name}} löschen?",
+        "description": "Der Rang {{name}} wird endgültig gelöscht. Möchten Sie wirklich fortfahren?"
+      }
+    },
+    "users": {
+      "title": "Benutzer",
+      "empty": "Keine Benutzer gefunden",
+      "columns": {
+        "id": "ID",
+        "created_at": "Erstellt Am",
+        "updated_at": "Aktualisiert am",
+        "devices": "Geräte",
+        "locations": "Standorte",
+        "actions": "Aktionen",
+        "tier": "Rang"
+      },
+      "delete": {
+        "title": "{{name}} löschen",
+        "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. {{name}} und alle zugehörigen Daten werden endgültig gelöscht. Möchten Sie wirklich fortfahren?",
+        "error": "Benutzer konnte nicht entfernt werden"
+      },
+      "delete_locations": {
+        "tooltip": "Standorte löschen",
+        "title": "Standorte löschen",
+        "description": "Dieser Vorgang kann nicht rückgängig gemacht werden. Alle mit dem Benutzer {{name}} verknüpften Standorte werden endgültig gelöscht. Möchten Sie wirklich fortfahren?"
+      }
+    }
+  },
+  "not_found": {
+    "title": "404 - Seite nicht gefunden",
+    "go_back": "Zurück"
   },
   "enums": {
     "sort": {
@@ -359,8 +291,8 @@
       "latest_location": "Letzter Standort"
     },
     "device_type": {
-      "mobile_app": "App",
-      "tracker": "Tracker"
+      "tracker": "Tracker",
+      "mobile_app": "App"
     }
   }
 }

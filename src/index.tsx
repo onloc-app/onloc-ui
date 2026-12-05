@@ -24,7 +24,7 @@ import ReactDOM from "react-dom/client"
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { SettingsProvider } from "./contexts/settings"
 import { SocketProvider } from "./contexts/socket"
-import { MainAppShell } from "./components"
+import { MainAppShell } from "@/components/layout"
 import UnauthenticatedRoutes from "./UnauthenticatedRoutes"
 
 const container = document.getElementById("root")

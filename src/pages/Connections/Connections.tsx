@@ -3,7 +3,7 @@ import {
   AddConnectionButton,
   ConnectionCard,
   NotificationBadge,
-} from "./components"
+} from "@/components/connections"
 import { useAuth } from "@/hooks/useAuth"
 import { ConnectionStatus } from "@/types/enums"
 import type { Connection } from "@/types/types"
@@ -61,7 +61,7 @@ export default function Connections() {
       <div className={classes["container__inner"]}>
         <div className={classes["connections"]}>
           <div className={classes["connections__header"]}>
-            <Title>{t("pages.connections.title")}</Title>
+            <Title>{t("connections.title")}</Title>
             <AddConnectionButton />
           </div>
           <Tabs variant="outline" value={activeTab} onChange={setActiveTab}>
@@ -85,7 +85,7 @@ export default function Connections() {
                   />
                 }
               >
-                {t("pages.connections.tabs.connections.title")}
+                {t("connections.tabs.connections")}
               </TabsTab>
               <TabsTab
                 value={TabOptions.PENDING}
@@ -99,7 +99,7 @@ export default function Connections() {
                   <NotificationBadge connections={pendingConnections} />
                 }
               >
-                {t("pages.connections.tabs.pending.title")}
+                {t("connections.tabs.pending")}
               </TabsTab>
               <TabsTab
                 value={TabOptions.SENT}
@@ -118,7 +118,7 @@ export default function Connections() {
                   />
                 }
               >
-                {t("pages.connections.tabs.sent.title")}
+                {t("connections.tabs.sent")}
               </TabsTab>
             </TabsList>
 

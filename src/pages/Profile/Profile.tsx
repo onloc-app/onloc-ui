@@ -3,7 +3,7 @@ import {
   ChangePasswordButton,
   ChangeUsernameInput,
   DeleteAccountButton,
-} from "./components"
+} from "@/components/profile"
 import { Title } from "@mantine/core"
 import { useTranslation } from "react-i18next"
 import classes from "./Profile.module.css"
@@ -15,7 +15,7 @@ function Profile() {
     <div className={classes["container"]}>
       <div className={classes["container__inner"]}>
         <div className={classes["content"]}>
-          <Title>{t("pages.profile.account")}</Title>
+          <Title>{t("profile.account")}</Title>
           <AvatarPicker />
           <ChangeUsernameInput />
           <ChangePasswordButton />
