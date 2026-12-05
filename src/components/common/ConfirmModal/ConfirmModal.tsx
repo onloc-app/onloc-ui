@@ -40,7 +40,7 @@ export default function ConfirmModal({
 
     const interval = setInterval(() => {
       const elapsed = Math.floor(
-        new Date().getTime() - openedAt.getTime() / 1000,
+        (new Date().getTime() - openedAt.getTime()) / 1000,
       )
       const remaining = Math.max(confirmTimeout - elapsed, 0)
 
