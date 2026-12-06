@@ -29,19 +29,22 @@ export default function ConfirmModal({
 }: ConfirmModalProps) {
   const { t } = useTranslation()
 
-  const [openedAt, setOpenedAt] = useState<Date>(new Date())
   const [secondsLeft, setSecondsLeft] = useState(confirmTimeout)
 
   useEffect(() => {
-    if (opened) {
-      setOpenedAt(new Date())
+    if (!opened) {
       setSecondsLeft(confirmTimeout)
+      return
     }
 
+    if (confirmTimeout <= 0) {
+      setSecondsLeft(0)
+      return
+    }
+
+    const start = Date.now()
     const interval = setInterval(() => {
-      const elapsed = Math.floor(
-        (new Date().getTime() - openedAt.getTime()) / 1000,
-      )
+      const elapsed = Math.floor((Date.now() - start) / 1000)
       const remaining = Math.max(confirmTimeout - elapsed, 0)
 
       setSecondsLeft(remaining)
@@ -52,7 +55,7 @@ export default function ConfirmModal({
     }, 200)
 
     return () => clearInterval(interval)
-  }, [opened])
+  }, [opened, confirmTimeout])
 
   const enableConfirm = secondsLeft <= 0
   const finalConfirmLabel = destructive
@@ -67,7 +70,11 @@ export default function ConfirmModal({
           <Button variant="subtle" onClick={onClose}>
             {cancelLabel ?? t("common.actions.cancel")}
           </Button>
-          <Button onClick={onConfirm} disabled={!enableConfirm} color="error.5">
+          <Button
+            onClick={onConfirm}
+            disabled={!enableConfirm}
+            color={destructive ? "error.5" : undefined}
+          >
             {enableConfirm ? (confirmLabel ?? finalConfirmLabel) : secondsLeft}
           </Button>
         </div>
