@@ -1,6 +1,7 @@
 import { deleteUser } from "@/api"
 import { ConfirmModal } from "@/components/common"
 import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import { Button } from "@mantine/core"
 import { useMutation } from "@tanstack/react-query"
@@ -9,6 +10,7 @@ import { useTranslation } from "react-i18next"
 
 export default function DeleteAccountButton() {
   const auth = useAuth()
+  const notifications = useNotifications()
   if (!auth || !auth.user) return null
   const user = auth.user
   const { t } = useTranslation()
@@ -19,7 +21,7 @@ export default function DeleteAccountButton() {
     mutationFn: () => deleteUser(user.id),
     onSuccess: () => auth.logoutAction(),
     onError: () =>
-      auth.throwMessage(
+      notifications.showMessage(
         "profile.delete_account.error",
         Severity.ERROR,
       ),

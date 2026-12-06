@@ -1,5 +1,5 @@
 import { acceptConnectionRequest } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Connection } from "@/types/types"
 import { ActionIcon } from "@mantine/core"
@@ -14,20 +14,20 @@ interface AcceptConnectionButtonProps {
 export default function AcceptConnectionButton({
   connection,
 }: AcceptConnectionButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
 
   const acceptConnectionRequestMutation = useMutation({
     mutationFn: () => acceptConnectionRequest(connection.id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["connections"] })
-      auth.throwMessage(
+      notifications.showMessage(
         "connections.accept.accepted",
         Severity.SUCCESS,
       )
     },
     onError: () => {
-      auth.throwMessage(
+      notifications.showMessage(
         "connections.accept.error",
         Severity.ERROR,
       )

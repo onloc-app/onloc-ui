@@ -1,4 +1,4 @@
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import { mdiCrosshairs, mdiCrosshairsGps, mdiCrosshairsOff } from "@mdi/js"
 import { Icon } from "@mdi/react"
@@ -20,7 +20,7 @@ export default function CurrentLocationButton({
   onClick,
   tooltipPosition = "left",
 }: CurrentLocationButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const map = useMap()
   const queryClient = useQueryClient()
   const { mapAnimations } = useSettings()
@@ -34,7 +34,7 @@ export default function CurrentLocationButton({
 
   return (
     <Tooltip
-      label={t("common.geolocation.go_to_current_location")}
+      label={t("map.controls.go_to_current_location")}
       position={tooltipPosition}
     >
       <ActionIcon
@@ -55,8 +55,8 @@ export default function CurrentLocationButton({
               queryKey: ["geolocation"],
             })
             if (isError) {
-              auth?.throwMessage(
-                "common.errors.geolocation",
+              notifications.showMessage(
+                "map.controls.geolocation_error",
                 Severity.ERROR,
               )
             }

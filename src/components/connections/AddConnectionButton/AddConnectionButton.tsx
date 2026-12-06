@@ -7,6 +7,7 @@ import {
 import { SERVER_URL } from "@/api/config"
 import { sortUsers } from "@/helpers/utils"
 import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { ConnectionStatus, Severity } from "@/types/enums"
 import { type Connection, type User } from "@/types/types"
 import {
@@ -27,6 +28,7 @@ import classes from "./AddConnectionButton.module.css"
 
 export default function AddConnectionButton() {
   const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -48,7 +50,7 @@ export default function AddConnectionButton() {
   const sendConnectionRequestMutation = useMutation({
     mutationFn: (id: bigint) => sendConnectionRequest(id),
     onSuccess: () => {
-      auth.throwMessage(
+      notifications.showMessage(
         "connections.add.added",
         Severity.SUCCESS,
       )
@@ -58,12 +60,12 @@ export default function AddConnectionButton() {
     },
     onError: (error: ApiError) => {
       if (error.status === 400) {
-        auth.throwMessage(
+        notifications.showMessage(
           "connections.add.exists",
           Severity.ERROR,
         )
       } else {
-        auth.throwMessage(error.message, Severity.ERROR)
+        notifications.showMessage(error.message, Severity.ERROR)
       }
     },
   })

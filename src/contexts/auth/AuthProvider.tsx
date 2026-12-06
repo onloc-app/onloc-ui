@@ -15,13 +15,11 @@ import { Severity } from "@/types/enums"
 import type { LoginCredentials, RegisterCredentials, User } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState, type ReactElement } from "react"
-import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 import BlackLogo from "@/assets/images/foreground-black.svg"
 import WhiteLogo from "@/assets/images/foreground.svg"
 import AuthContext from "./AuthContext"
 import { Loader, Title } from "@mantine/core"
-import { notifications } from "@mantine/notifications"
 import { version } from "../../../package.json"
 import axios from "axios"
 import {
@@ -32,6 +30,7 @@ import {
   setRefreshToken,
 } from "@/helpers/localStorage"
 import classes from "./AuthProvider.module.css"
+import { useNotifications } from "@/hooks/useNotifications"
 
 const ONE_DAY = 24 * 60 * 60 * 1000
 
@@ -41,8 +40,8 @@ interface AuthProviderProps {
 
 export default function AuthProvider({ children }: AuthProviderProps) {
   const navigate = useNavigate()
+  const notifications = useNotifications()
   const { resolvedMode } = useColorMode()
-  const { t } = useTranslation()
   const queryClient = useQueryClient()
 
   const [user, setUser] = useState<User | null>(null)
@@ -88,23 +87,14 @@ export default function AuthProvider({ children }: AuthProviderProps) {
       const latestUiVersion = latestUiRelease.tag_name
 
       if (apiVersion !== latestApiVersion || uiVersion !== latestUiVersion) {
-        notifications.show({
-          message: t("common.warnings.server_outdated"),
-          position: "bottom-center",
-          color: Severity.WARNING,
-        })
+        notifications.showMessage(
+          "common.warnings.server_outdated",
+          Severity.WARNING,
+        )
         setOutdatedNotificationDismissedDate(new Date())
       }
     }
   })
-
-  function throwMessage(stringKey: string, severity: Severity) {
-    notifications.show({
-      message: t(stringKey),
-      position: "top-center",
-      color: severity,
-    })
-  }
 
   const { data: currentUserInfo, isLoading } = useQuery<User>({
     queryKey: ["current_user_info", getRefreshToken()],
@@ -123,11 +113,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     onError: (error) => {
       if (error instanceof ApiError) {
         if (error.status === 401) {
-          throwMessage("auth.invalid_credentials", Severity.ERROR)
+          notifications.showMessage("auth.invalid_credentials", Severity.ERROR)
           return
         }
       }
-      throwMessage("common.errors.generic", Severity.ERROR)
+      notifications.showMessage("common.errors.generic", Severity.ERROR)
     },
   })
 
@@ -142,11 +132,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     onError: (error) => {
       if (error instanceof ApiError) {
         if (error.status === 400) {
-          throwMessage("auth.username_taken", Severity.ERROR)
+          notifications.showMessage("auth.username_taken", Severity.ERROR)
           return
         }
       }
-      throwMessage("common.errors.generic", Severity.ERROR)
+      notifications.showMessage("common.errors.generic", Severity.ERROR)
     },
   })
 
@@ -157,16 +147,16 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const patchUserMutation = useMutation({
     mutationFn: (user: User) => patchUser(user),
     onSuccess: () => {
-      throwMessage("profile.updated", Severity.SUCCESS)
+      notifications.showMessage("profile.updated", Severity.SUCCESS)
     },
     onError: (error) => {
       if (error instanceof ApiError) {
         if (error.status === 400) {
-          throwMessage("auth.username_taken", Severity.ERROR)
+          notifications.showMessage("auth.username_taken", Severity.ERROR)
           return
         }
       }
-      throwMessage("common.errors.generic", Severity.ERROR)
+      notifications.showMessage("common.errors.generic", Severity.ERROR)
     },
   })
 
@@ -204,10 +194,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
       await logoutMutation.mutateAsync()
       queryClient.clear()
       setUser(null)
-      clearTokens()
-      navigate("/login")
     } catch (error) {
       console.error(error)
+    } finally {
+      clearTokens()
+      navigate("/login")
     }
   }
 
@@ -253,7 +244,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     <AuthContext.Provider
       value={{
         user,
-        throwMessage,
         Severity,
         loginAction,
         registerAction,

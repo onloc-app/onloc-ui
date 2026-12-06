@@ -1,5 +1,5 @@
 import { lockDevice } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Device } from "@/types/types"
 import { Button, Modal, TextInput, Tooltip } from "@mantine/core"
@@ -15,7 +15,7 @@ interface LockDeviceButtonProps {
 }
 
 export default function LockDeviceButton({ device }: LockDeviceButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const { t } = useTranslation()
 
   const [opened, setOpened] = useState(false)
@@ -33,18 +33,18 @@ export default function LockDeviceButton({ device }: LockDeviceButtonProps) {
       lockDevice(device.id, message),
     onSuccess: (status) => {
       if (status === 200) {
-        auth.throwMessage(
+        notifications.showMessage(
           "devices.lock.sent",
           Severity.SUCCESS,
         )
       } else {
-        auth.throwMessage(
+        notifications.showMessage(
           "devices.lock.queued",
           Severity.INFO,
         )
       }
     },
-    onError: (error) => auth.throwMessage(error.message, Severity.ERROR),
+    onError: (error) => notifications.showMessage(error.message, Severity.ERROR),
   })
 
   const handleLock: SubmitEventHandler = async (e?) => {

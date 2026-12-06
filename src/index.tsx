@@ -26,6 +26,7 @@ import { SettingsProvider } from "./contexts/settings"
 import { SocketProvider } from "./contexts/socket"
 import { MainAppShell } from "@/components/layout"
 import UnauthenticatedRoutes from "./UnauthenticatedRoutes"
+import { NotificationsProvider } from "./contexts/notifications"
 
 const container = document.getElementById("root")
 
@@ -44,37 +45,39 @@ root.render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <CustomThemeProvider>
-          <AuthProvider>
-            <SocketProvider>
-              <SettingsProvider>
-                <Routes>
-                  <Route path="/health" element={<p>OK</p>} />
-                  <Route element={<PrivateRoutes />}>
-                    <Route element={<MainAppShell />}>
-                      <Route
-                        path="/"
-                        element={<Navigate to={"/dashboard"} />}
-                      />
-                      <Route path="/dashboard" element={<Dashboard />} />
-                      <Route path="/map" element={<Map />} />
-                      <Route path="/devices" element={<Devices />} />
-                      <Route path="/profile" element={<Profile />} />
-                      <Route path="/settings" element={<Settings />} />
-                      <Route path="/connections" element={<Connections />} />
-                      <Route element={<AdminRoutes />}>
-                        <Route path="/admin" element={<Admin />} />
+          <NotificationsProvider>
+            <AuthProvider>
+              <SocketProvider>
+                <SettingsProvider>
+                  <Routes>
+                    <Route path="/health" element={<p>OK</p>} />
+                    <Route element={<PrivateRoutes />}>
+                      <Route element={<MainAppShell />}>
+                        <Route
+                          path="/"
+                          element={<Navigate to={"/dashboard"} />}
+                        />
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/map" element={<Map />} />
+                        <Route path="/devices" element={<Devices />} />
+                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/settings" element={<Settings />} />
+                        <Route path="/connections" element={<Connections />} />
+                        <Route element={<AdminRoutes />}>
+                          <Route path="/admin" element={<Admin />} />
+                        </Route>
                       </Route>
                     </Route>
-                  </Route>
-                  <Route element={<UnauthenticatedRoutes />}>
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-                  </Route>
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </SettingsProvider>
-            </SocketProvider>
-          </AuthProvider>
+                    <Route element={<UnauthenticatedRoutes />}>
+                      <Route path="/login" element={<Login />} />
+                      <Route path="/register" element={<Register />} />
+                    </Route>
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </SettingsProvider>
+              </SocketProvider>
+            </AuthProvider>
+          </NotificationsProvider>
         </CustomThemeProvider>
       </BrowserRouter>
     </QueryClientProvider>

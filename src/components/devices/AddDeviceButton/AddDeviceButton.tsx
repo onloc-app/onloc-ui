@@ -2,6 +2,7 @@ import { ApiError, postDevice } from "@/api"
 import ColorPicker from "../ColorPicker"
 import DeviceIconsSelect from "../DeviceIconsSelect"
 import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { DeviceType, Severity } from "@/types/enums"
 import { type Device } from "@/types/types"
 import {
@@ -28,6 +29,7 @@ export default function AddDeviceButton({
   disabled = false,
 }: AddDeviceButtonProps) {
   const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -36,7 +38,7 @@ export default function AddDeviceButton({
       return postDevice(device)
     },
     onSuccess: () => {
-      auth.throwMessage(
+      notifications.showMessage(
         "devices.add.added",
         Severity.SUCCESS,
       )
@@ -45,7 +47,7 @@ export default function AddDeviceButton({
       queryClient.invalidateQueries({ queryKey: ["devices"] })
     },
     onError: (error: ApiError) => {
-      auth.throwMessage(error.message, Severity.ERROR)
+      notifications.showMessage(error.message, Severity.ERROR)
     },
   })
 

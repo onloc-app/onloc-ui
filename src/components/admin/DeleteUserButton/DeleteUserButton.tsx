@@ -1,5 +1,5 @@
 import { deleteUser } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { User } from "@/types/types"
 import { ActionIcon, Tooltip } from "@mantine/core"
@@ -15,7 +15,7 @@ interface DeleteUserButtonProps {
 }
 
 export default function DeleteUserButton({ user }: DeleteUserButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -30,7 +30,7 @@ export default function DeleteUserButton({ user }: DeleteUserButtonProps) {
       handleClose()
     },
     onError: () => {
-      auth.throwMessage("admin.users.delete.error", Severity.ERROR)
+      notifications.showMessage("admin.users.delete.error", Severity.ERROR)
     },
   })
 

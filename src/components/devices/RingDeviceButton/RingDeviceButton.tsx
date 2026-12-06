@@ -1,5 +1,5 @@
 import { ringDevice } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Device } from "@/types/types"
 import { Button, Tooltip } from "@mantine/core"
@@ -14,25 +14,25 @@ interface RingDeviceButtonProps {
 }
 
 export default function RingDeviceButton({ device }: RingDeviceButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const { t } = useTranslation()
 
   const ringDeviceMutation = useMutation({
     mutationFn: () => ringDevice(device.id),
     onSuccess: (status) => {
       if (status === 200) {
-        auth.throwMessage(
+        notifications.showMessage(
           "devices.ring.sent",
           Severity.SUCCESS,
         )
       } else {
-        auth.throwMessage(
+        notifications.showMessage(
           "devices.ring.queued",
           Severity.INFO,
         )
       }
     },
-    onError: (error) => auth.throwMessage(error.message, Severity.ERROR),
+    onError: (error) => notifications.showMessage(error.message, Severity.ERROR),
   })
 
   return (

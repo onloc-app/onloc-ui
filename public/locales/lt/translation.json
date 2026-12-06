@@ -22,11 +22,7 @@
     },
     "errors": {
       "generic": "Įvyko klaida",
-      "webgl_unsupported": "WebGL yra išjungta arba nepalaikoma šioje naršyklėje.",
-      "geolocation": "Nepavyko gauti dabartinės vietovės"
-    },
-    "geolocation": {
-      "go_to_current_location": "Eiti į dabartinę vietovę"
+      "webgl_unsupported": "WebGL yra išjungta arba nepalaikoma šioje naršyklėje."
     },
     "warnings": {
       "server_outdated": "Ši serverio versija pasenusi. Yra prieinama naujesnė Onloc versija."
@@ -61,6 +57,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "Eiti į dabartinę vietovę",
+      "geolocation_error": "Nepavyko gauti dabartinės vietovės",
       "zoom_in": "Didinti",
       "zoom_out": "Mažinti",
       "date": "Data",

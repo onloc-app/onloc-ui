@@ -23,11 +23,7 @@
     },
     "errors": {
       "generic": "Nastala chyba",
-      "webgl_unsupported": "WebGL je deaktivováno nebo jej váš prohlížeč nepodporuje.",
-      "geolocation": "Nebylo možné získat aktuální polohu"
-    },
-    "geolocation": {
-      "go_to_current_location": "Jít na aktuální polohu"
+      "webgl_unsupported": "WebGL je deaktivováno nebo jej váš prohlížeč nepodporuje."
     },
     "warnings": {
       "server_outdated": "Verze tohoto serveru je zastaralá. K dispozici je již novější verze Onloc."
@@ -68,6 +64,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "Jít na aktuální polohu",
+      "geolocation_error": "Nebylo možné získat aktuální polohu",
       "change_map_projection": "Změnit zobrazení mapy",
       "zoom_in": "Přiblížit",
       "zoom_out": "Oddálit",

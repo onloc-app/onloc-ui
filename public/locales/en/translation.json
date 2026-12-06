@@ -24,11 +24,7 @@
     },
     "errors": {
       "generic": "An error occurred",
-      "webgl_unsupported": "WebGL is disabled or not supported in this browser.",
-      "geolocation": "Could not get current location"
-    },
-    "geolocation": {
-      "go_to_current_location": "Go to current location"
+      "webgl_unsupported": "WebGL is disabled or not supported in this browser."
     },
     "warnings": {
       "server_outdated": "This server version is outdated. A newer version of Onloc is available."
@@ -69,6 +65,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "Go to current location",
+      "geolocation_error": "Could not get current location",
       "change_map_projection": "Change the map's projection",
       "zoom_in": "Zoom in",
       "zoom_out": "Zoom out",

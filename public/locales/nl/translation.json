@@ -22,11 +22,7 @@
     },
     "errors": {
       "generic": "Er is een fout opgetreden",
-      "webgl_unsupported": "WebGL is uitgeschakeld of wordt niet ondersteund in deze browser.",
-      "geolocation": "Kon huidige locatie niet opvragen"
-    },
-    "geolocation": {
-      "go_to_current_location": "Ga naar huidige locatie"
+      "webgl_unsupported": "WebGL is uitgeschakeld of wordt niet ondersteund in deze browser."
     },
     "warnings": {
       "server_outdated": "Deze serverversie is verouderd. Er is een nieuwere versie van Onloc beschikbaar."
@@ -67,6 +63,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "Ga naar huidige locatie",
+      "geolocation_error": "Kon huidige locatie niet opvragen",
       "change_map_projection": "Wijzig de projectie van de kaart",
       "zoom_in": "Inzoomen",
       "zoom_out": "Uitzoomen",

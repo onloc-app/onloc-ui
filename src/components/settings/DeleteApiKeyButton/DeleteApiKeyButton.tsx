@@ -1,5 +1,5 @@
 import { ApiError, deleteApiKey } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { ApiKey } from "@/types/types"
 import { ActionIcon, Tooltip } from "@mantine/core"
@@ -17,7 +17,7 @@ interface DeleteApiKeyButtonProps {
 export default function DeleteApiKeyButton({
   apiKey,
 }: DeleteApiKeyButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -30,7 +30,7 @@ export default function DeleteApiKeyButton({
       handleClose()
     },
     onError: (error: ApiError) => {
-      auth?.throwMessage(error.message, Severity.ERROR)
+      notifications.showMessage(error.message, Severity.ERROR)
     },
   })
 

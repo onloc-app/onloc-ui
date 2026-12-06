@@ -3,7 +3,7 @@ import DeleteUserButton from "../DeleteUserButton"
 import DeleteUserLocationsButton from "../DeleteUserLocationsButton"
 import TierSelect from "../TierSelect"
 import { formatISODate } from "@/helpers/utils"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import { type Tier, type User, type UserTier } from "@/types/types"
 import {
@@ -30,7 +30,7 @@ const PAGE_SIZE = 12
 
 function UsersTable() {
   const queryClient = useQueryClient()
-  const auth = useAuth()
+  const notifications = useNotifications()
   const theme = useMantineTheme()
   const { t } = useTranslation()
 
@@ -62,7 +62,7 @@ function UsersTable() {
       })
     },
     onError: (error: ApiError) =>
-      auth.throwMessage(error.message, Severity.ERROR),
+      notifications.showMessage(error.message, Severity.ERROR),
   })
 
   const [page, setPage] = useState(1)

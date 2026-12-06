@@ -23,11 +23,7 @@
     },
     "errors": {
       "generic": "Ein Fehler ist aufgetreten",
-      "webgl_unsupported": "WebGL ist deaktiviert oder wird in diesem Browser nicht unterstützt.",
-      "geolocation": "Standort konnte nicht ermittelt werden"
-    },
-    "geolocation": {
-      "go_to_current_location": "Zu aktueller Position springen"
+      "webgl_unsupported": "WebGL ist deaktiviert oder wird in diesem Browser nicht unterstützt."
     },
     "warnings": {
       "server_outdated": "Ihre Serverversion ist veraltet. Eine neuere Version von Onloc ist verfügbar."
@@ -68,6 +64,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "Zu aktueller Position springen",
+      "geolocation_error": "Standort konnte nicht ermittelt werden",
       "change_map_projection": "Kartenansicht umschalten",
       "zoom_in": "Vergrößern",
       "zoom_out": "Verkleinern",

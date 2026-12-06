@@ -2,7 +2,7 @@ import { type ApiError, patchTier } from "@/api"
 import DeleteTierButton from "../DeleteTierButton"
 import MaxDevicesField from "../MaxDevicesField"
 import TierIndicator from "../TierIndicator"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Tier } from "@/types/types"
 import { useSortable } from "@dnd-kit/sortable"
@@ -27,7 +27,7 @@ interface TierAccordionProps {
 
 export default function TierAccordion({ tier }: TierAccordionProps) {
   const queryClient = useQueryClient()
-  const auth = useAuth()
+  const notifications = useNotifications()
   const { t } = useTranslation()
 
   const {
@@ -52,7 +52,7 @@ export default function TierAccordion({ tier }: TierAccordionProps) {
       queryClient.invalidateQueries({ queryKey: ["admin_users"] })
     },
     onError: (error: ApiError) =>
-      auth.throwMessage(error.message, Severity.ERROR),
+      notifications.showMessage(error.message, Severity.ERROR),
   })
 
   const [maxDevices, setMaxDevices] = useState<number | null>(tier.max_devices)

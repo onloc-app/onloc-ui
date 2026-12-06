@@ -1,5 +1,5 @@
 import { getTiers, reorderTiers, type ApiError } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Tier } from "@/types/types"
 import {
@@ -30,7 +30,7 @@ import CreateTierButton from "../CreateTierButton"
 import TierAccordion from "../TierAccordion/TierAccordion"
 
 function TierAccordionList() {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -43,7 +43,7 @@ function TierAccordionList() {
     mutationFn: (tiers: Tier[]) => reorderTiers(tiers),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tiers"] }),
     onError: (error: ApiError) =>
-      auth.throwMessage(error.message, Severity.ERROR),
+      notifications.showMessage(error.message, Severity.ERROR),
   })
 
   const [sortableTiers, setSortableTiers] = useState<Tier[]>([])

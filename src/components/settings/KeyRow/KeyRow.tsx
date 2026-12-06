@@ -1,5 +1,5 @@
 import { formatISODate } from "@/helpers/utils"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { ApiKey } from "@/types/types"
 import { ActionIcon, Divider, Paper, Text, Tooltip } from "@mantine/core"
@@ -16,7 +16,7 @@ interface KeyRowProps {
 }
 
 export default function KeyRow({ apiKey }: KeyRowProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const { t } = useTranslation()
 
   const [visible, toggle] = useToggle()
@@ -53,15 +53,15 @@ export default function KeyRow({ apiKey }: KeyRowProps) {
                 onClick={() => {
                   try {
                     navigator.clipboard.writeText(apiKey.key)
-                    auth.throwMessage(
+                    notifications.showMessage(
                       "settings.api_keys.copy_success",
                       Severity.SUCCESS,
                     )
                   } catch (error) {
                     if (error instanceof DOMException) {
-                      auth.throwMessage(error.message, Severity.ERROR)
+                      notifications.showMessage(error.message, Severity.ERROR)
                     } else {
-                      auth.throwMessage(
+                      notifications.showMessage(
                         "settings.api_keys.copy_error",
                         Severity.ERROR,
                       )

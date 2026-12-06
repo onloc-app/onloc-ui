@@ -1,5 +1,5 @@
 import { rejectConnectionRequest } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Connection } from "@/types/types"
 import { ActionIcon } from "@mantine/core"
@@ -16,7 +16,7 @@ export default function RejectConnectionButton({
   connection,
   mode = "reject",
 }: RejectConnectionButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
 
   const rejectConnectionRequestMutation = useMutation({
@@ -28,7 +28,7 @@ export default function RejectConnectionButton({
         message = "connections.reject.removed"
       if (mode === "cancel")
         message = "connections.reject.canceled"
-      auth.throwMessage(message, Severity.SUCCESS)
+      notifications.showMessage(message, Severity.SUCCESS)
     },
     onError: () => {
       let message = "connections.reject.errors.rejected"
@@ -36,7 +36,7 @@ export default function RejectConnectionButton({
         message = "connections.reject.errors.removed"
       if (mode === "cancel")
         message = "connections.reject.errors.canceled"
-      auth.throwMessage(message, Severity.ERROR)
+      notifications.showMessage(message, Severity.ERROR)
     },
   })
 

@@ -1,5 +1,5 @@
 import { ApiError, deleteDevice } from "@/api"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Device } from "@/types/types"
 import { ActionIcon, Tooltip } from "@mantine/core"
@@ -17,25 +17,24 @@ interface DeleteDeviceButtonProps {
 export default function DeleteDeviceButton({
   device,
 }: DeleteDeviceButtonProps) {
-  const auth = useAuth()
+  const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
   const deleteDeviceMutation = useMutation({
     mutationFn: () => {
-      if (!auth) throw new Error()
       return deleteDevice(device.id)
     },
     onSuccess: () => {
       handleClose()
-      auth?.throwMessage(
+      notifications.showMessage(
         "devices.delete.deleted",
-        auth.Severity.SUCCESS,
+        Severity.SUCCESS,
       )
       queryClient.invalidateQueries({ queryKey: ["devices"] })
     },
     onError: (error: ApiError) => {
-      auth?.throwMessage(error.message, Severity.ERROR)
+      notifications.showMessage(error.message, Severity.ERROR)
     },
   })
 

@@ -23,11 +23,7 @@
     },
     "errors": {
       "generic": "发生错误",
-      "webgl_unsupported": "此浏览器已禁用或不支持 WebGL。",
-      "geolocation": "无法获取当前位置"
-    },
-    "geolocation": {
-      "go_to_current_location": "定位到当前位置"
+      "webgl_unsupported": "此浏览器已禁用或不支持 WebGL。"
     },
     "warnings": {
       "server_outdated": "当前服务器版本过旧，已有新版 Onloc 可用。"
@@ -68,6 +64,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "定位到当前位置",
+      "geolocation_error": "无法获取当前位置",
       "change_map_projection": "更改地图投影",
       "zoom_in": "放大",
       "zoom_out": "缩小",

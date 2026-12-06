@@ -1,7 +1,7 @@
 import type { ApiError } from "@/api"
 import { deleteTier } from "@/api/src/tierApi"
 import { ConfirmModal } from "@/components/common"
-import { useAuth } from "@/hooks/useAuth"
+import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import type { Tier } from "@/types/types"
 import { ActionIcon } from "@mantine/core"
@@ -17,7 +17,7 @@ interface DeleteTierButtonProps {
 
 export default function DeleteTierButton({ tier }: DeleteTierButtonProps) {
   const queryClient = useQueryClient()
-  const auth = useAuth()
+  const notifications = useNotifications()
   const { t } = useTranslation()
 
   const deleteTierMutation = useMutation({
@@ -29,7 +29,7 @@ export default function DeleteTierButton({ tier }: DeleteTierButtonProps) {
       queryClient.invalidateQueries({ queryKey: ["server_settings"] })
     },
     onError: (error: ApiError) =>
-      auth.throwMessage(error.message, Severity.ERROR),
+      notifications.showMessage(error.message, Severity.ERROR),
   })
 
   const [opened, setOpened] = useState<boolean>(false)

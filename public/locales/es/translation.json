@@ -21,11 +21,7 @@
       "passwords_dont_match": "Las contraseñas no coinciden"
     },
     "errors": {
-      "generic": "Se produjo un error",
-      "geolocation": "No podía conseguir la ubicación actual"
-    },
-    "geolocation": {
-      "go_to_current_location": "Vaya a la ubicación actual"
+      "generic": "Se produjo un error"
     }
   },
   "nav": {
@@ -63,6 +59,8 @@
   },
   "map": {
     "controls": {
+      "go_to_current_location": "Vaya a la ubicación actual",
+      "geolocation_error": "No podía conseguir la ubicación actual",
       "change_map_projection": "Cambiar la proyección del mapa",
       "zoom_in": "Zoom en",
       "zoom_out": "Reducir zoom",
