@@ -1,5 +1,5 @@
 import { API_SERVER_URL } from "@/api/config"
-import { useAuth } from "@/hooks/useAuth"
+import { useAuth, useAuthenticatedUser } from "@/hooks/useAuth"
 import { NavOptions } from "@/types/enums"
 import {
   ActionIcon,
@@ -37,11 +37,9 @@ interface CustomMenuItemProps {
 
 export default function AccountButton({ selectedNav }: AccountButtonProps) {
   const auth = useAuth()
-  const { user } = auth
+  const user = useAuthenticatedUser()
   const { t } = useTranslation()
   const navigate = useNavigate()
-
-  if (!user || !user.username) return
 
   const avatarUrl = auth.user?.avatar?.url
 
@@ -58,7 +56,7 @@ export default function AccountButton({ selectedNav }: AccountButtonProps) {
       </MenuTarget>
       <MenuDropdown>
         <CustomMenuItem
-          label={user.username}
+          label={user.username!}
           selected={selectedNav === NavOptions.PROFILE}
           icon={mdiAccountCircleOutline}
           selectedIcon={mdiAccountCircle}

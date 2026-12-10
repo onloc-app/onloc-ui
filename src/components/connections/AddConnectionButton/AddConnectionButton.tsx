@@ -6,7 +6,7 @@ import {
 } from "@/api"
 import { SERVER_URL } from "@/api/config"
 import { sortUsers } from "@/helpers/utils"
-import { useAuth } from "@/hooks/useAuth"
+import { useAuthenticatedUser } from "@/hooks/useAuth"
 import { useNotifications } from "@/hooks/useNotifications"
 import { ConnectionStatus, Severity } from "@/types/enums"
 import { type Connection, type User } from "@/types/types"
@@ -27,7 +27,7 @@ import { useTranslation } from "react-i18next"
 import classes from "./AddConnectionButton.module.css"
 
 export default function AddConnectionButton() {
-  const auth = useAuth()
+  const user = useAuthenticatedUser()
   const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
@@ -39,8 +39,8 @@ export default function AddConnectionButton() {
 
   const formattedUsers = useMemo(() => {
     if (!users) return []
-    return sortUsers(users.filter((user) => user.id !== auth.user?.id))
-  }, [users, auth])
+    return sortUsers(users.filter((user) => user.id !== user.id))
+  }, [users, user])
 
   const { data: connections } = useQuery<Connection[]>({
     queryKey: ["connections"],
@@ -50,20 +50,14 @@ export default function AddConnectionButton() {
   const sendConnectionRequestMutation = useMutation({
     mutationFn: (id: bigint) => sendConnectionRequest(id),
     onSuccess: () => {
-      notifications.showMessage(
-        "connections.add.added",
-        Severity.SUCCESS,
-      )
+      notifications.showMessage("connections.add.added", Severity.SUCCESS)
       handleClose()
       resetForm()
       queryClient.invalidateQueries({ queryKey: ["connections"] })
     },
     onError: (error: ApiError) => {
       if (error.status === 400) {
-        notifications.showMessage(
-          "connections.add.exists",
-          Severity.ERROR,
-        )
+        notifications.showMessage("connections.add.exists", Severity.ERROR)
       } else {
         notifications.showMessage(error.message, Severity.ERROR)
       }

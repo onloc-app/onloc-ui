@@ -45,7 +45,8 @@ export default function AddSharedDeviceButton({
   }, [devices, deviceShares, connection])
 
   const postDeviceShareMutation = useMutation({
-    mutationFn: (deviceShare: DeviceShare) => postDeviceShare(deviceShare),
+    mutationFn: (deviceShare: Partial<DeviceShare>) =>
+      postDeviceShare(deviceShare),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["device_shares"],
@@ -80,7 +81,6 @@ export default function AddSharedDeviceButton({
     if (!selectedDevice) return
 
     const newDeviceShare = {
-      id: -1n,
       connection_id: connection.id,
       device_id: selectedDevice.id,
       can_ring: canRing,

@@ -62,7 +62,10 @@ function getBoundsByLocations(
   ]
 }
 
-export function getDistance(locationA: Location, locationB: Location) {
+export function getDistance(
+  locationA: Pick<Location, "latitude" | "longitude">,
+  locationB: Pick<Location, "latitude" | "longitude">,
+) {
   const EARTH_RADIUS = 6371000
 
   const deltaLatitudes =
@@ -157,16 +160,11 @@ export function exportToGPX(locations: Location[], name: string) {
 }
 
 export function listLatestLocations(devices: Device[]) {
-  const devicesWithLocation = devices.filter((device) => device.latest_location)
+  const locations = devices
+    .map((device) => device.latest_location)
+    .filter((location): location is Location => location != null)
 
-  if (devicesWithLocation.length === 0) return null
-
-  const locations: Location[] = devicesWithLocation.map<Location>((device) => ({
-    id: device.latest_location?.id ?? -1n,
-    device_id: device.latest_location?.device_id ?? device.id,
-    latitude: device.latest_location?.latitude ?? 0,
-    longitude: device.latest_location?.longitude ?? 0,
-  }))
+  if (locations.length === 0) return null
 
   return locations
 }

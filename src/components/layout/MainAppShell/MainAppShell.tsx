@@ -2,7 +2,6 @@ import LanguageSelect from "../LanguageSelect"
 import OnlocLogo from "../OnlocLogo"
 import ThemeToggle from "../ThemeToggle"
 import { AccountButton, NavButtons } from "./components"
-import { useAuth } from "@/hooks/useAuth"
 import { NavOptions } from "@/types/enums"
 import {
   AppShell,
@@ -18,7 +17,6 @@ import classes from "./MainAppShell.module.css"
 const HEADER_HEIGHT = 64
 
 export default function MainAppShell() {
-  const auth = useAuth()
   const location = useLocation()
 
   const selectedNav = useMemo(() => {
@@ -32,8 +30,6 @@ export default function MainAppShell() {
   useEffect(() => {
     setNavbarOpened(false)
   }, [selectedNav])
-
-  if (!auth.user || !auth.user.username) return
 
   return (
     <AppShell

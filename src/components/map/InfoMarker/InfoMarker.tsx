@@ -20,7 +20,8 @@ const MIN_ZOOM_LEVEL = 11
 
 interface InfoMarkerProps {
   devices: Device[]
-  location: Location
+  location: Pick<Location, "latitude" | "longitude"> &
+    Partial<Pick<Location, "created_at" | "speed">>
   animate?: boolean
   onClick?: () => void
 }

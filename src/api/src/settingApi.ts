@@ -8,7 +8,7 @@ export async function getSettings(): Promise<Setting[]> {
   return data.settings
 }
 
-export async function postSetting(setting: Setting): Promise<Setting> {
+export async function postSetting(setting: Partial<Setting>): Promise<Setting> {
   const { data } = await api.post(ENDPOINT, {
     key: setting.key,
     value: setting.value,
@@ -16,9 +16,11 @@ export async function postSetting(setting: Setting): Promise<Setting> {
   return data.setting
 }
 
-export async function patchSetting(setting: Setting): Promise<Setting> {
+export async function patchSetting(
+  setting: Partial<Setting>,
+): Promise<Setting> {
   const { data } = await api.patch(ENDPOINT, {
-    id: setting.id.toString(),
+    id: setting.id?.toString(),
     key: setting.key,
     value: setting.value,
   })

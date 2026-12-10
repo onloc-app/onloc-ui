@@ -180,11 +180,24 @@ export default function Map() {
 
       // Include the user's current position
       if (userGeolocation) {
+        const timestamp = new Date(userGeolocation.timestamp).toISOString()
         latestLocations.push({
           id: -1n,
           device_id: -1n,
+          accuracy: userGeolocation.coords.accuracy ?? null,
+          altitude: userGeolocation.coords.altitude ?? null,
+          altitude_accuracy: userGeolocation.coords.altitudeAccuracy ?? null,
           longitude: userGeolocation.coords.longitude,
           latitude: userGeolocation.coords.latitude,
+          bearing: userGeolocation.coords.heading ?? null,
+          bearing_accuracy_degrees: null,
+          speed: userGeolocation.coords.speed ?? null,
+          speed_accuracy: null,
+          provider: null,
+          battery: null,
+          charging: null,
+          created_at: timestamp,
+          updated_at: timestamp,
         })
       }
 

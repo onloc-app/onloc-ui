@@ -1,7 +1,6 @@
 import { ApiError, postDevice } from "@/api"
 import ColorPicker from "../ColorPicker"
 import DeviceIconsSelect from "../DeviceIconsSelect"
-import { useAuth } from "@/hooks/useAuth"
 import { useNotifications } from "@/hooks/useNotifications"
 import { DeviceType, Severity } from "@/types/enums"
 import { type Device } from "@/types/types"
@@ -28,20 +27,16 @@ interface AddDeviceButtonProps {
 export default function AddDeviceButton({
   disabled = false,
 }: AddDeviceButtonProps) {
-  const auth = useAuth()
   const notifications = useNotifications()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
   const postDeviceMutation = useMutation({
-    mutationFn: (device: Device) => {
+    mutationFn: (device: Partial<Device>) => {
       return postDevice(device)
     },
     onSuccess: () => {
-      notifications.showMessage(
-        "devices.add.added",
-        Severity.SUCCESS,
-      )
+      notifications.showMessage("devices.add.added", Severity.SUCCESS)
       handleClose()
       resetForm()
       queryClient.invalidateQueries({ queryKey: ["devices"] })
@@ -75,8 +70,6 @@ export default function AddDeviceButton({
 
     if (name.trim() !== "") {
       postDeviceMutation.mutate({
-        id: -1n,
-        user_id: auth.user?.id ?? -1n,
         name: name,
         color: color,
         icon: icon,
@@ -91,11 +84,7 @@ export default function AddDeviceButton({
 
   return (
     <>
-      <Tooltip
-        label={t("devices.add.title")}
-        openDelay={500}
-        position="right"
-      >
+      <Tooltip label={t("devices.add.title")} openDelay={500} position="right">
         <ActionIcon disabled={disabled} onClick={handleOpen}>
           <Icon path={mdiPlus} size={1} />
         </ActionIcon>

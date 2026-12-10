@@ -11,7 +11,7 @@ import classes from "./SettingCard.module.css"
 interface SettingCardProps {
   setting: Setting | undefined
   settingTemplate: SettingTemplate
-  onChange: (setting: Setting) => void
+  onChange: (setting: Pick<Setting, "id" | "key" | "value">) => void
 }
 
 export default function SettingCard({

@@ -24,7 +24,7 @@ export async function getUsersAdmin(): Promise<User[]> {
   return data.users
 }
 
-export async function patchUser(user: User): Promise<User> {
+export async function patchUser(user: Partial<User>): Promise<User> {
   const { data } = await api.patch(USERS_ENDPOINT, user)
   return data.user
 }

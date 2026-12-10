@@ -84,8 +84,6 @@ export default function DeviceMarkers({
               <InfoMarker
                 devices={clusterDevices}
                 location={{
-                  id: -1n,
-                  device_id: -1n,
                   latitude: latitude,
                   longitude: longitude,
                 }}

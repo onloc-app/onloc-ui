@@ -56,7 +56,9 @@ function TierAccordionList() {
   }
 
   useEffect(() => {
-    const sortedTiers = [...tiers].sort((a, b) => a.order_rank - b.order_rank)
+    const sortedTiers = [...tiers].sort(
+      (a, b) => (a.order_rank ?? 0) - (b.order_rank ?? 0),
+    )
     setSortableTiers(sortedTiers)
   }, [tiers])
 

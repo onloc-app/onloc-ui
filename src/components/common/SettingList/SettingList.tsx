@@ -9,7 +9,7 @@ interface SettingListProps {
   settings: Setting[] | Preference[]
   settingTemplates: SettingTemplate[]
   isLoading?: boolean
-  onChange: (setting: Setting) => void
+  onChange: (setting: Pick<Setting, "id" | "key" | "value">) => void
 }
 
 export default function SettingList({
@@ -33,7 +33,7 @@ export default function SettingList({
                 key={settingTemplate.key}
                 setting={setting}
                 settingTemplate={settingTemplate}
-                onChange={(updatedSetting: Setting) => {
+                onChange={(updatedSetting) => {
                   onChange(updatedSetting)
                 }}
               />

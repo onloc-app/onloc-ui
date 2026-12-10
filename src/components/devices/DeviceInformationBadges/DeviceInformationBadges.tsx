@@ -30,8 +30,6 @@ export default function DeviceInformationBadges({
         <InformationBadge
           label={getDistance(
             {
-              id: -1n,
-              device_id: -1n,
               latitude: userGeolocation.coords.latitude,
               longitude: userGeolocation.coords.longitude,
             },

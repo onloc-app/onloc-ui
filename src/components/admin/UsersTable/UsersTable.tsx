@@ -40,7 +40,9 @@ function UsersTable() {
   })
 
   const tiers = useMemo(() => {
-    return [...rawTiers].sort((a, b) => a.order_rank - b.order_rank)
+    return [...rawTiers].sort(
+      (a, b) => (a.order_rank ?? 0) - (b.order_rank ?? 0),
+    )
   }, [rawTiers])
 
   const { data: users, isLoading: usersIsLoading } = useQuery<User[]>({
@@ -49,7 +51,7 @@ function UsersTable() {
   })
 
   const postUserTierMutation = useMutation({
-    mutationFn: (userTier: UserTier) => postUserTier(userTier),
+    mutationFn: (userTier: Partial<UserTier>) => postUserTier(userTier),
     onSuccess: (userTier: UserTier) => {
       queryClient.setQueryData<User[]>(["admin_users"], (users = []) => {
         return users.map((user) => {
@@ -155,7 +157,6 @@ function UsersTable() {
                 tiers={tiers}
                 onTierChange={(tier) => {
                   postUserTierMutation.mutate({
-                    id: -1n,
                     user_id: user.id,
                     tier_id: tier.id,
                   })
@@ -166,7 +167,6 @@ function UsersTable() {
                 <ActionIcon
                   onClick={() => {
                     postUserTierMutation.mutate({
-                      id: -1n,
                       user_id: user.id,
                       tier_id: tiers[0].id,
                     })

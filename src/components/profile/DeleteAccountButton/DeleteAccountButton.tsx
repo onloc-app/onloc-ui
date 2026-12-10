@@ -1,6 +1,6 @@
 import { deleteUser } from "@/api"
 import { ConfirmModal } from "@/components/common"
-import { useAuth } from "@/hooks/useAuth"
+import { useAuth, useAuthenticatedUser } from "@/hooks/useAuth"
 import { useNotifications } from "@/hooks/useNotifications"
 import { Severity } from "@/types/enums"
 import { Button } from "@mantine/core"
@@ -10,9 +10,8 @@ import { useTranslation } from "react-i18next"
 
 export default function DeleteAccountButton() {
   const auth = useAuth()
+  const user = useAuthenticatedUser()
   const notifications = useNotifications()
-  if (!auth || !auth.user) return null
-  const user = auth.user
   const { t } = useTranslation()
 
   const [opened, setOpened] = useState(false)
@@ -21,10 +20,7 @@ export default function DeleteAccountButton() {
     mutationFn: () => deleteUser(user.id),
     onSuccess: () => auth.logoutAction(),
     onError: () =>
-      notifications.showMessage(
-        "profile.delete_account.error",
-        Severity.ERROR,
-      ),
+      notifications.showMessage("profile.delete_account.error", Severity.ERROR),
   })
 
   const handleDeleteAccount = () => deleteUserMutation.mutate()

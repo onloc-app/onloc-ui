@@ -13,7 +13,7 @@ export async function getTier(id: bigint): Promise<Tier> {
   return data.tier
 }
 
-export async function postTier(tier: Tier): Promise<Tier> {
+export async function postTier(tier: Partial<Tier>): Promise<Tier> {
   const { data } = await api.post(ENDPOINT, {
     name: tier.name,
     max_devices: tier.max_devices,
@@ -21,9 +21,9 @@ export async function postTier(tier: Tier): Promise<Tier> {
   return data.tier
 }
 
-export async function patchTier(tier: Tier): Promise<Tier> {
+export async function patchTier(tier: Partial<Tier>): Promise<Tier> {
   const { data } = await api.patch(ENDPOINT, {
-    id: tier.id.toString(),
+    id: tier.id?.toString(),
     name: tier.name,
     max_devices: tier.max_devices,
   })

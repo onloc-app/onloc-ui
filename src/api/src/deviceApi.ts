@@ -8,7 +8,7 @@ export async function getDevices(): Promise<Device[]> {
   return data.devices
 }
 
-export async function postDevice(device: Device): Promise<Device> {
+export async function postDevice(device: Partial<Device>): Promise<Device> {
   const { data } = await api.post(ENDPOINT, {
     name: device.name,
     color: device.color,
@@ -20,10 +20,10 @@ export async function postDevice(device: Device): Promise<Device> {
   return data.device
 }
 
-export async function patchDevice(device: Device): Promise<Device> {
+export async function patchDevice(device: Partial<Device>): Promise<Device> {
   const { data } = await api.patch(ENDPOINT, {
-    id: device.id.toString(),
-    user_id: device.user_id.toString(),
+    id: device.id?.toString(),
+    user_id: device.user_id?.toString(),
     name: device.name,
     color: device.color,
     icon: device.icon,

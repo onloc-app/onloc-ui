@@ -90,7 +90,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   })
 
   const patchUserMutation = useMutation({
-    mutationFn: (updatedUser: User) => patchUser(updatedUser),
+    mutationFn: (updatedUser: Partial<User>) => patchUser(updatedUser),
     onSuccess: () => {
       notifications.showMessage("profile.updated", Severity.SUCCESS)
     },

@@ -27,19 +27,22 @@ export default function Admin() {
   })
 
   const postSettingMutation = useMutation({
-    mutationFn: (newSetting: Setting) => postSetting(newSetting),
+    mutationFn: (newSetting: Partial<Setting>) => postSetting(newSetting),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["server_settings"] }),
   })
 
   const patchSettingMutation = useMutation({
-    mutationFn: (updatedSetting: Setting) => patchSetting(updatedSetting),
+    mutationFn: (updatedSetting: Partial<Setting>) =>
+      patchSetting(updatedSetting),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["server_settings"] }),
   })
 
   const defaultTierOptions = useMemo(() => {
-    const sortedTiers = tiers.sort((a, b) => a.order_rank - b.order_rank)
+    const sortedTiers = [...tiers].sort(
+      (a, b) => (a.order_rank ?? 0) - (b.order_rank ?? 0),
+    )
     return sortedTiers.map((tier) => ({
       name: tier.name,
       value: tier.id.toString(),
@@ -64,12 +67,11 @@ export default function Admin() {
   }, [defaultTierOptions])
 
   const handleSettingChange = useCallback(
-    (setting: Setting) => {
+    (setting: Pick<Setting, "id" | "key" | "value">) => {
       if (setting.id !== -1n) {
         patchSettingMutation.mutate(setting)
       } else {
         postSettingMutation.mutate({
-          id: -1n,
           key: setting.key,
           value: setting.value,
         })

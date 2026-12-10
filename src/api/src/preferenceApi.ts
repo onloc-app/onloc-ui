@@ -14,10 +14,10 @@ export async function getPreferenceByKey(key: string): Promise<Preference> {
 }
 
 export async function postPreference(
-  preference: Preference,
+  preference: Partial<Preference>,
 ): Promise<Preference> {
   const { data } = await api.post(ENDPOINT, {
-    user_id: preference.user_id.toString(),
+    user_id: preference.user_id?.toString(),
     key: preference.key,
     value: preference.value,
   })
@@ -25,11 +25,11 @@ export async function postPreference(
 }
 
 export async function patchPreference(
-  preference: Preference,
+  preference: Partial<Preference>,
 ): Promise<Preference> {
   const { data } = await api.patch(ENDPOINT, {
-    id: preference.id.toString(),
-    user_id: preference.user_id.toString(),
+    id: preference.id?.toString(),
+    user_id: preference.user_id?.toString(),
     key: preference.key,
     value: preference.value,
   })

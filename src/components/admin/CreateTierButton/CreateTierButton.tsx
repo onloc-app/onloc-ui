@@ -18,7 +18,7 @@ export default function CreateTierButton() {
   const { t } = useTranslation()
 
   const postTierMutation = useMutation({
-    mutationFn: (tier: Tier) => {
+    mutationFn: (tier: Partial<Tier>) => {
       return postTier(tier)
     },
     onSuccess: () => {
@@ -53,10 +53,8 @@ export default function CreateTierButton() {
 
     if (name.trim() !== "") {
       postTierMutation.mutate({
-        id: -1n,
         name: name,
         max_devices: maxDevices,
-        order_rank: -1,
       })
     } else {
       setNameError("Name is required")

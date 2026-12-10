@@ -45,19 +45,20 @@ export default function Settings() {
     })
 
   const patchPreferenceMutation = useMutation({
-    mutationFn: (updatedPreference: Preference) =>
+    mutationFn: (updatedPreference: Partial<Preference>) =>
       patchPreference(updatedPreference),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["user_preferences"] }),
   })
 
   const postPreferenceMutation = useMutation({
-    mutationFn: (newPreference: Preference) => postPreference(newPreference),
+    mutationFn: (newPreference: Partial<Preference>) =>
+      postPreference(newPreference),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["user_preferences"] }),
   })
 
-  function handlePreferenceChange(setting: Setting) {
+  function handlePreferenceChange(setting: Pick<Setting, "id" | "key" | "value">) {
     if (setting.id !== -1n) {
       patchPreferenceMutation.mutate({
         id: setting.id,
@@ -67,7 +68,6 @@ export default function Settings() {
       })
     } else {
       postPreferenceMutation.mutate({
-        id: -1n,
         user_id: user.id,
         key: setting.key,
         value: setting.value,
@@ -83,7 +83,7 @@ export default function Settings() {
           settings={userPreferences}
           settingTemplates={mapSettingTemplates}
           isLoading={isUserPreferencesLoading}
-          onChange={(setting: Setting) => {
+          onChange={(setting) => {
             handlePreferenceChange(setting)
           }}
         />
