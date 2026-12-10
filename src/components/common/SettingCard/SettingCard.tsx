@@ -2,47 +2,42 @@ import SelectSettingTemplate from "@/types/settings/SelectSettingTemplate"
 import type SettingTemplate from "@/types/settings/SettingTemplate"
 import SwitchSettingTemplate from "@/types/settings/SwitchSettingTemplate"
 import ToggleSettingTemplate from "@/types/settings/ToggleSettingTemplate"
-import type { Setting } from "@/types/types"
 import { Card, SegmentedControl, Select, Switch, Text } from "@mantine/core"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import classes from "./SettingCard.module.css"
 
 interface SettingCardProps {
-  setting: Setting | undefined
+  value: string | undefined
   settingTemplate: SettingTemplate
-  onChange: (setting: Pick<Setting, "id" | "key" | "value">) => void
+  onChange: (value: string) => void
 }
 
 export default function SettingCard({
-  setting,
+  value,
   settingTemplate,
   onChange,
 }: SettingCardProps) {
   const { t } = useTranslation()
-  const { key, desc, defaultValue } = settingTemplate
+  const { desc, defaultValue } = settingTemplate
 
   const [localValue, setLocalValue] = useState<string>(
-    setting?.value ?? String(defaultValue),
+    value ?? String(defaultValue),
   )
 
   const isSelect = settingTemplate instanceof SelectSettingTemplate
 
   useEffect(() => {
-    if (setting?.value !== undefined) {
-      setLocalValue(setting.value)
+    if (value !== undefined) {
+      setLocalValue(value)
     } else if (isSelect) {
       setLocalValue(String(defaultValue))
     }
-  }, [setting?.value, isSelect, defaultValue])
+  }, [value, isSelect, defaultValue])
 
-  const emitChange = (value: string) => {
-    setLocalValue(value)
-    onChange({
-      id: setting?.id || -1n,
-      key: setting?.key || key,
-      value,
-    })
+  const emitChange = (newValue: string) => {
+    setLocalValue(newValue)
+    onChange(newValue)
   }
 
   if (settingTemplate instanceof SwitchSettingTemplate) {

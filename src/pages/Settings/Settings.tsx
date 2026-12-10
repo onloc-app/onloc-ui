@@ -3,7 +3,7 @@ import { SettingList } from "@/components/common"
 import { KeyList, SessionList } from "@/components/settings"
 import { useAuthenticatedUser } from "@/hooks/useAuth"
 import { MapProjection, PreferencesKey } from "@/types/enums"
-import type { Preference, Setting } from "@/types/types"
+import type { Preference } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import classes from "./Settings.module.css"
@@ -58,19 +58,15 @@ export default function Settings() {
       queryClient.invalidateQueries({ queryKey: ["user_preferences"] }),
   })
 
-  function handlePreferenceChange(setting: Pick<Setting, "id" | "key" | "value">) {
-    if (setting.id !== -1n) {
-      patchPreferenceMutation.mutate({
-        id: setting.id,
-        user_id: user.id,
-        key: setting.key,
-        value: setting.value,
-      })
+  function handlePreferenceChange(key: string, value: string) {
+    const existing = userPreferences.find((p) => p.key === key)
+    if (existing) {
+      patchPreferenceMutation.mutate({ ...existing, value })
     } else {
       postPreferenceMutation.mutate({
         user_id: user.id,
-        key: setting.key,
-        value: setting.value,
+        key,
+        value,
       })
     }
   }
@@ -83,9 +79,7 @@ export default function Settings() {
           settings={userPreferences}
           settingTemplates={mapSettingTemplates}
           isLoading={isUserPreferencesLoading}
-          onChange={(setting) => {
-            handlePreferenceChange(setting)
-          }}
+          onChange={handlePreferenceChange}
         />
         <SessionList />
         <KeyList />

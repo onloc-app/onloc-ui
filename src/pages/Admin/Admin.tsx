@@ -67,17 +67,15 @@ export default function Admin() {
   }, [defaultTierOptions])
 
   const handleSettingChange = useCallback(
-    (setting: Pick<Setting, "id" | "key" | "value">) => {
-      if (setting.id !== -1n) {
-        patchSettingMutation.mutate(setting)
+    (key: string, value: string) => {
+      const existing = serverSettings.find((s) => s.key === key)
+      if (existing) {
+        patchSettingMutation.mutate({ ...existing, value })
       } else {
-        postSettingMutation.mutate({
-          key: setting.key,
-          value: setting.value,
-        })
+        postSettingMutation.mutate({ key, value })
       }
     },
-    [patchSettingMutation, postSettingMutation],
+    [serverSettings, patchSettingMutation, postSettingMutation],
   )
 
   return (
