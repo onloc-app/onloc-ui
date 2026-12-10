@@ -1,6 +1,5 @@
 import {
   ApiError,
-  getStatus,
   getUserInfo,
   login,
   logout,
@@ -10,29 +9,24 @@ import {
   type RegisterResponse,
 } from "@/api"
 import { clearTokens } from "@/api/apiClient"
-import { useColorMode } from "@/contexts/theme/ThemeContext"
-import { Severity } from "@/types/enums"
-import type { LoginCredentials, RegisterCredentials, User } from "@/types/types"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { useEffect, useState, type ReactElement } from "react"
-import { useNavigate } from "react-router-dom"
 import BlackLogo from "@/assets/images/foreground-black.svg"
 import WhiteLogo from "@/assets/images/foreground.svg"
-import AuthContext from "./AuthContext"
-import { Loader, Title } from "@mantine/core"
-import { version } from "../../../package.json"
-import axios from "axios"
+import { useColorMode } from "@/contexts/theme/ThemeContext"
 import {
-  getOutdatedNotificationDismissedDate,
   getRefreshToken,
   setAccessToken,
-  setOutdatedNotificationDismissedDate,
   setRefreshToken,
 } from "@/helpers/localStorage"
-import classes from "./AuthProvider.module.css"
 import { useNotifications } from "@/hooks/useNotifications"
-
-const ONE_DAY = 24 * 60 * 60 * 1000
+import { useVersionCheck } from "@/hooks/useVersionCheck"
+import { Severity } from "@/types/enums"
+import type { LoginCredentials, RegisterCredentials, User } from "@/types/types"
+import { Loader, Title } from "@mantine/core"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { type ReactElement } from "react"
+import { useNavigate } from "react-router-dom"
+import AuthContext from "./AuthContext"
+import classes from "./AuthProvider.module.css"
 
 interface AuthProviderProps {
   children: ReactElement
@@ -44,78 +38,35 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const { resolvedMode } = useColorMode()
   const queryClient = useQueryClient()
 
-  const [user, setUser] = useState<User | null>(null)
-  const [authReady, setAuthReady] = useState(false)
-
-  const { data: status } = useQuery({
-    queryKey: ["status"],
-    queryFn: getStatus,
-  })
-
-  // Fetch releases info from GitHub to check versions
-  const { data: latestApiRelease } = useQuery({
-    queryKey: ["github_api_release"],
-    queryFn: async () => {
-      const res = await axios.get(
-        "https://api.github.com/repos/onloc-app/onloc-api/releases/latest",
-      )
-      return res.data
-    },
-  })
-  const { data: latestUiRelease } = useQuery({
-    queryKey: ["github_ui_release"],
-    queryFn: async () => {
-      const res = await axios.get(
-        "https://api.github.com/repos/onloc-app/onloc-ui/releases/latest",
-      )
-      return res.data
-    },
-  })
-
-  useEffect(() => {
-    if (status && user?.admin) {
-      const apiVersion = status.version
-      const uiVersion = version
-
-      if (!latestApiRelease || !latestUiRelease) return
-
-      const dismissedDate = getOutdatedNotificationDismissedDate()
-      if (dismissedDate && Date.now() - dismissedDate.getTime() < ONE_DAY)
-        return
-
-      const latestApiVersion = latestApiRelease.tag_name
-      const latestUiVersion = latestUiRelease.tag_name
-
-      if (apiVersion !== latestApiVersion || uiVersion !== latestUiVersion) {
-        notifications.showMessage(
-          "common.warnings.server_outdated",
-          Severity.WARNING,
-        )
-        setOutdatedNotificationDismissedDate(new Date())
-      }
-    }
-  })
-
-  const { data: currentUserInfo, isLoading } = useQuery<User>({
-    queryKey: ["current_user_info", getRefreshToken()],
+  const { data: user = null, isLoading } = useQuery<User | null>({
+    queryKey: ["current_user_info"],
     queryFn: getUserInfo,
     enabled: !!getRefreshToken(),
   })
 
+  useVersionCheck(!!user?.admin)
+
+  async function completeAuth(tokens: {
+    access_token: string
+    refresh_token: string
+  }) {
+    setAccessToken(tokens.access_token)
+    setRefreshToken(tokens.refresh_token)
+    await queryClient.query({
+      queryKey: ["current_user_info"],
+      queryFn: getUserInfo,
+    })
+    navigate("/")
+  }
+
   const loginMutation = useMutation({
     mutationFn: (credentials: LoginCredentials) =>
       login(credentials.username, credentials.password),
-    onSuccess: (data) => {
-      setAccessToken(data.access_token)
-      setRefreshToken(data.refresh_token)
-      navigate("/")
-    },
+    onSuccess: completeAuth,
     onError: (error) => {
-      if (error instanceof ApiError) {
-        if (error.status === 401) {
-          notifications.showMessage("auth.invalid_credentials", Severity.ERROR)
-          return
-        }
+      if (error instanceof ApiError && error.status === 401) {
+        notifications.showMessage("auth.invalid_credentials", Severity.ERROR)
+        return
       }
       notifications.showMessage("common.errors.generic", Severity.ERROR)
     },
@@ -124,17 +75,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const registerMutation = useMutation({
     mutationFn: (credentials: RegisterCredentials) =>
       register(credentials.username, credentials.password),
-    onSuccess: (data) => {
-      setAccessToken(data.access_token)
-      setRefreshToken(data.refresh_token)
-      navigate("/")
-    },
+    onSuccess: completeAuth,
     onError: (error) => {
-      if (error instanceof ApiError) {
-        if (error.status === 400) {
-          notifications.showMessage("auth.username_taken", Severity.ERROR)
-          return
-        }
+      if (error instanceof ApiError && error.status === 400) {
+        notifications.showMessage("auth.username_taken", Severity.ERROR)
+        return
       }
       notifications.showMessage("common.errors.generic", Severity.ERROR)
     },
@@ -145,27 +90,18 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   })
 
   const patchUserMutation = useMutation({
-    mutationFn: (user: User) => patchUser(user),
+    mutationFn: (updatedUser: User) => patchUser(updatedUser),
     onSuccess: () => {
       notifications.showMessage("profile.updated", Severity.SUCCESS)
     },
     onError: (error) => {
-      if (error instanceof ApiError) {
-        if (error.status === 400) {
-          notifications.showMessage("auth.username_taken", Severity.ERROR)
-          return
-        }
+      if (error instanceof ApiError && error.status === 400) {
+        notifications.showMessage("auth.username_taken", Severity.ERROR)
+        return
       }
       notifications.showMessage("common.errors.generic", Severity.ERROR)
     },
   })
-
-  useEffect(() => {
-    if (!isLoading) {
-      setUser(currentUserInfo ?? null)
-      setAuthReady(true)
-    }
-  }, [isLoading, currentUserInfo])
 
   async function loginAction(
     credentials: LoginCredentials,
@@ -192,12 +128,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   async function logoutAction() {
     try {
       await logoutMutation.mutateAsync()
-      queryClient.clear()
-      setUser(null)
     } catch (error) {
       console.error(error)
     } finally {
       clearTokens()
+      queryClient.clear()
       navigate("/login")
     }
   }
@@ -224,7 +159,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     }
   }
 
-  if (!authReady) {
+  if (isLoading) {
     return (
       <div className={classes["container"]}>
         <div className={classes["app-name"]}>
@@ -244,7 +179,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     <AuthContext.Provider
       value={{
         user,
-        Severity,
         loginAction,
         registerAction,
         logoutAction,

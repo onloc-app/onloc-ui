@@ -1,7 +1,7 @@
 import { getPreferences, patchPreference, postPreference } from "@/api"
 import { SettingList } from "@/components/common"
 import { KeyList, SessionList } from "@/components/settings"
-import { useAuth } from "@/hooks/useAuth"
+import { useAuthenticatedUser } from "@/hooks/useAuth"
 import { MapProjection, PreferencesKey } from "@/types/enums"
 import type { Preference, Setting } from "@/types/types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -34,7 +34,7 @@ const mapSettingTemplates: SettingTemplate[] = [
 ]
 
 export default function Settings() {
-  const auth = useAuth()
+  const user = useAuthenticatedUser()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 
@@ -58,27 +58,22 @@ export default function Settings() {
   })
 
   function handlePreferenceChange(setting: Setting) {
-    if (!auth?.user) return
-
     if (setting.id !== -1n) {
       patchPreferenceMutation.mutate({
         id: setting.id,
-        user_id: auth.user.id,
+        user_id: user.id,
         key: setting.key,
         value: setting.value,
       })
     } else {
       postPreferenceMutation.mutate({
         id: -1n,
-        user_id: auth.user.id,
+        user_id: user.id,
         key: setting.key,
         value: setting.value,
       })
     }
   }
-
-  if (!auth) return
-  if (!auth.user) return
 
   return (
     <div className={classes["container"]}>
