@@ -16,7 +16,7 @@ export default function fitBounds(
         zoom: 14,
         bearing: 0,
         pitch: 0,
-        animate: animate,
+        animate,
       })
       break
     default:
@@ -24,7 +24,7 @@ export default function fitBounds(
         padding: 150,
         bearing: 0,
         pitch: 0,
-        animate: animate,
+        animate,
       })
       break
   }

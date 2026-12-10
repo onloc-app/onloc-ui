@@ -70,9 +70,9 @@ export default function AddDeviceButton({
 
     if (name.trim() !== "") {
       postDeviceMutation.mutate({
-        name: name,
-        color: color,
-        icon: icon,
+        name,
+        color,
+        icon,
         can_ring: type === DeviceType.MOBILE_APP,
         can_lock: type === DeviceType.MOBILE_APP,
         can_flash: type === DeviceType.MOBILE_APP,

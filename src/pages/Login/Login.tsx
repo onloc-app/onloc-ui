@@ -57,8 +57,8 @@ export default function Login() {
     }
 
     const crendentials = {
-      username: username,
-      password: password,
+      username,
+      password,
     }
 
     auth.loginAction(crendentials)

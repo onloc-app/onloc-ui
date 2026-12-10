@@ -30,9 +30,9 @@ export default function EditDeviceButton({ device }: EditDeviceButtonProps) {
       patchDevice({
         id: device.id,
         user_id: device.user_id,
-        name: name,
-        color: color,
-        icon: icon,
+        name,
+        color,
+        icon,
         can_ring: canRing,
         can_lock: canLock,
         can_flash: canFlash,

@@ -49,7 +49,7 @@ export async function lockDevice(
 ): Promise<number> {
   const { status } = await api.post(
     `${ENDPOINT}/${id}/lock`,
-    message ? { message: message } : null,
+    message ? { message } : null,
   )
   return status
 }

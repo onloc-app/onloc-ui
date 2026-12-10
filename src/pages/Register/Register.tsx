@@ -80,8 +80,8 @@ function Register() {
     }
 
     const crendentials = {
-      username: username,
-      password: password,
+      username,
+      password,
       password_confirmation: passwordConfirmation,
     }
 

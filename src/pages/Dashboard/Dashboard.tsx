@@ -76,7 +76,7 @@ export default function Dashboard() {
       center: [longitude, latitude],
       zoom: 18,
       bearing: 0,
-      animate: animate,
+      animate,
     })
   }
 

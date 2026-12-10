@@ -53,7 +53,7 @@ export default function CreateTierButton() {
 
     if (name.trim() !== "") {
       postTierMutation.mutate({
-        name: name,
+        name,
         max_devices: maxDevices,
       })
     } else {

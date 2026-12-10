@@ -20,7 +20,7 @@ export default function useClusters(
   }, [locations])
 
   const index = useMemo(() => {
-    const supercluster = new Supercluster({ radius: 40, maxZoom: maxZoom })
+    const supercluster = new Supercluster({ radius: 40, maxZoom })
     supercluster.load(points)
     return supercluster
   }, [points, maxZoom])

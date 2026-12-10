@@ -10,7 +10,7 @@ export async function getApiKeys(): Promise<ApiKey[]> {
 
 export async function postApiKey(name: string): Promise<ApiKey> {
   const { data } = await api.post(ENDPOINT, {
-    name: name,
+    name,
   })
   return data.api_key
 }

@@ -152,7 +152,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     try {
       await patchUserMutation.mutateAsync({
         id: user.id,
-        password: password,
+        password,
       })
     } catch (error) {
       console.error(error)

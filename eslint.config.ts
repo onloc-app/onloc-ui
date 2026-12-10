@@ -19,6 +19,7 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      "object-shorthand": ["error", "properties"],
       "max-len": [
         "warn",
         {

@@ -33,8 +33,8 @@ export async function login(
   password: string,
 ): Promise<LoginResponse> {
   const { data } = await api.post(`${AUTH_ENDPOINT}/login`, {
-    username: username,
-    password: password,
+    username,
+    password,
   })
   return data
 }
@@ -44,8 +44,8 @@ export async function register(
   password: string,
 ): Promise<RegisterResponse> {
   const { data } = await api.post(`${AUTH_ENDPOINT}/register`, {
-    username: username,
-    password: password,
+    username,
+    password,
   })
   return data
 }
