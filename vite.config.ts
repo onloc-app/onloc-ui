@@ -27,7 +27,7 @@ export default defineConfig(({ mode }): UserConfig => {
       port: 3000,
       strictPort: true,
       open: false,
-      allowedHosts: allowedHosts,
+      allowedHosts,
     },
     optimizeDeps: {
       exclude: ["maplibre-gl"],
