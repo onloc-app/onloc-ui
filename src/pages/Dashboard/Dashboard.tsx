@@ -80,6 +80,8 @@ export default function Dashboard() {
     })
   }
 
+  const webglSupported = useMemo(() => isWebglSupported(), [])
+
   useEffect(() => {
     if (selectedDevice) {
       for (const device of devices) {
@@ -137,7 +139,7 @@ export default function Dashboard() {
       </Paper>
 
       <Paper className={classes["map-section"]}>
-        {isWebglSupported() ? (
+        {webglSupported ? (
           <Skeleton
             className={classes["map-section__skeleton"]}
             visible={!isMapLoaded && !isDevicesLoading}

@@ -269,6 +269,8 @@ export default function Map() {
     [],
   )
 
+  const webglSupported = useMemo(() => isWebglSupported(), [])
+
   /**
    * Executes only on the first load.
    * Executes only if devices are present.
@@ -369,7 +371,7 @@ export default function Map() {
 
   return (
     <div className={classes["container"]}>
-      {isWebglSupported() ? (
+      {webglSupported ? (
         <Skeleton visible={!isMapLoaded && !isDevicesLoading}>
           <MapGL
             ref={mapRef}
