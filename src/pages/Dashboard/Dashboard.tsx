@@ -11,10 +11,10 @@ import { DeviceList } from "@/components/devices"
 import { useColorMode } from "@/contexts/theme/ThemeContext"
 import { stringToHexColor } from "@/helpers/utils"
 import { isWebglSupported } from "@/helpers/webgl"
-import { useAuth } from "@/hooks/useAuth"
+import { useAuth, useAuthenticatedUser } from "@/hooks/useAuth"
 import { useSettings } from "@/hooks/useSettings"
 import type { Device } from "@/types/types"
-import { Button, Paper, Skeleton, Text, Title } from "@mantine/core"
+import { Button, Card, Skeleton, Text, Title } from "@mantine/core"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -22,9 +22,13 @@ import MapGL, { type MapRef } from "react-map-gl/maplibre"
 import { useNavigate } from "react-router-dom"
 import classes from "./Dashboard.module.css"
 import { getGeolocation } from "@/helpers/location"
+import { mdiUpdate } from "@mdi/js"
+import { Icon } from "@mdi/react"
+import { isServerOutdated } from "@/helpers/version"
 
 export default function Dashboard() {
   const auth = useAuth()
+  const user = useAuthenticatedUser()
   const { resolvedMode } = useColorMode()
   const { mapAnimations } = useSettings()
   const { t } = useTranslation()
@@ -37,6 +41,12 @@ export default function Dashboard() {
   const [isAttributionOpened, setIsAttributionOpened] = useState<boolean>(false)
   const firstLoad = useRef<boolean>(true)
   const firstLocate = useRef<boolean>(true)
+
+  const { data: serverOutdated = false } = useQuery({
+    queryKey: ["server-outdated"],
+    queryFn: isServerOutdated,
+    enabled: user.admin,
+  })
 
   const { data: userGeolocation = null } = useQuery({
     queryKey: ["geolocation"],
@@ -110,35 +120,43 @@ export default function Dashboard() {
 
   return (
     <div className={classes["container"]}>
-      <Paper className={classes["devices-section"]}>
-        <Title>{t("dashboard.devices")}</Title>
-        {devices.length > 0 ? (
-          <DeviceList
-            selectedDevice={selectedDevice}
-            onLocate={(device) => {
-              if (device?.latest_location) {
-                flyTo(
-                  device.latest_location.longitude,
-                  device.latest_location.latitude,
-                  mapAnimations,
-                )
-                setSelectedDevice(device)
-              }
-            }}
-          />
-        ) : isDevicesLoading ? (
-          <Skeleton height={64} />
-        ) : (
-          <div className={classes["devices-section__no-device-found"]}>
-            <Text>{t("dashboard.no_device_found")}</Text>
-            <Button onClick={() => navigate("/devices")}>
-              {t("dashboard.manage_devices")}
-            </Button>
-          </div>
+      <div className={classes["info-section"]}>
+        {serverOutdated && (
+          <Card className={classes["info-section__update"]}>
+            <Icon className={classes["info-section__update__icon"]} path={mdiUpdate} size={1} />
+            <Text>{t("common.warnings.server_outdated")}</Text>
+          </Card>
         )}
-      </Paper>
+        <div className={classes["info-section__devices"]}>
+          <Title>{t("dashboard.devices")}</Title>
+          {devices.length > 0 ? (
+            <DeviceList
+              selectedDevice={selectedDevice}
+              onLocate={(device) => {
+                if (device?.latest_location) {
+                  flyTo(
+                    device.latest_location.longitude,
+                    device.latest_location.latitude,
+                    mapAnimations,
+                  )
+                  setSelectedDevice(device)
+                }
+              }}
+            />
+          ) : isDevicesLoading ? (
+            <Skeleton height={64} />
+          ) : (
+            <div className={classes["info-section__devices__not-found"]}>
+              <Text>{t("dashboard.no_device_found")}</Text>
+              <Button onClick={() => navigate("/devices")}>
+                {t("dashboard.manage_devices")}
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
 
-      <Paper className={classes["map-section"]}>
+      <div className={classes["map-section"]}>
         {webglSupported ? (
           <Skeleton
             className={classes["map-section__skeleton"]}
@@ -228,7 +246,7 @@ export default function Dashboard() {
         ) : (
           <WebGLWarning />
         )}
-      </Paper>
+      </div>
     </div>
   )
 }

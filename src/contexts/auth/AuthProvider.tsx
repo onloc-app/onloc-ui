@@ -18,7 +18,6 @@ import {
   setRefreshToken,
 } from "@/helpers/localStorage"
 import { useNotifications } from "@/hooks/useNotifications"
-import { useVersionCheck } from "@/hooks/useVersionCheck"
 import { Severity } from "@/types/enums"
 import type { LoginCredentials, RegisterCredentials, User } from "@/types/types"
 import { Loader, Title } from "@mantine/core"
@@ -43,8 +42,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     queryFn: getUserInfo,
     enabled: !!getRefreshToken(),
   })
-
-  useVersionCheck(!!user?.admin)
 
   async function completeAuth(tokens: {
     access_token: string
