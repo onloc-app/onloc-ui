@@ -8,7 +8,8 @@
       "save": "Save",
       "reset": "Reset",
       "create": "Create",
-      "send": "Send"
+      "send": "Send",
+      "close": "Close"
     },
     "fields": {
       "name": "Name",
@@ -227,11 +228,18 @@
     },
     "api_keys": {
       "title": "API Keys",
-      "copy_clipboard": "Copy to clipboard",
-      "copy_error": "Failed to copy API key",
-      "copy_success": "Key copied successfully",
+      "expires_in": "Expires in {{time}}",
+      "never_expires": "Never expires",
       "create": {
-        "title": "Create an API Key"
+        "title": "Create an API Key",
+        "expires_on": "Expires on",
+        "copy_clipboard": "Copy to clipboard",
+        "copy_error": "Failed to copy API key",
+        "copy_success": "Key copied successfully",
+        "success": {
+          "title": "{{name}} API key was successfully created",
+          "description": "Make sure you copy the token now. You won't be able to see it again."
+        }
       },
       "delete": {
         "title": "Delete the API key for {{name}}?"

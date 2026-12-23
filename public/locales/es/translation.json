@@ -211,8 +211,6 @@
     },
     "api_keys": {
       "title": "Claves de API",
-      "copy_clipboard": "Copiado para el portapapeles",
-      "copy_error": "No se pudo copiar la clave de API",
       "create": {
         "title": "Crear una clave de API"
       },

@@ -220,9 +220,6 @@
     },
     "api_keys": {
       "title": "API klíče",
-      "copy_clipboard": "Zkopírovat do schránky",
-      "copy_error": "Kopírování API klíče selhalo",
-      "copy_success": "Klíč byl úspěšně zkopírován",
       "create": {
         "title": "Vytvořit API klíč"
       },

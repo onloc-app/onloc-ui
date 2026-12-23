@@ -220,9 +220,6 @@
     },
     "api_keys": {
       "title": "API-Schlüssel",
-      "copy_clipboard": "Kopieren",
-      "copy_error": "Kopieren des API-Schlüssels fehlgeschlagen",
-      "copy_success": "Schlüssel erfolgreich kopiert",
       "create": {
         "title": "API-Schlüssel erstellen"
       },

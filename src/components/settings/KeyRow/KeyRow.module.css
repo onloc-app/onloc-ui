@@ -40,25 +40,3 @@
     align-items: center;
   }
 }
-
-.divider {
-  width: 100%;
-}
-
-.content {
-  display: flex;
-  gap: var(--mantine-spacing-xs);
-  align-items: center;
-  width: 100%;
-  padding: 0 var(--mantine-spacing-xs);
-
-  &__key {
-    width: 100%;
-    padding: var(--mantine-spacing-sm);
-    overflow: auto;
-  }
-
-  &__key--hidden {
-    user-select: none;
-  }
-}

@@ -6,6 +6,7 @@ export const baseTheme = createTheme({
   headings: {
     fontFamily: "Nunito",
   },
+  fontFamilyMonospace: "CommitMono",
   primaryColor: "brand",
   cursorType: "pointer",
 

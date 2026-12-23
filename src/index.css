@@ -8,6 +8,11 @@
   src: url("./assets/fonts/Outfit/Outfit-VariableFont_wght.ttf");
 }
 
+@font-face {
+  font-family: CommitMono;
+  src: url("./assets/fonts/CommitMonoV143/CommitMono-400-Regular.otf");
+}
+
 body {
   margin: 0;
   font-family:

@@ -219,9 +219,6 @@
     },
     "api_keys": {
       "title": "API-sleutels",
-      "copy_clipboard": "Kopiëren naar het klembord",
-      "copy_error": "API-sleutel kopiëren niet gelukt",
-      "copy_success": "Sleutel succesvol gekopieerd",
       "create": {
         "title": "Creëer een API-sleutel"
       },

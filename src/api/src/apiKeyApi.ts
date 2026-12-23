@@ -8,11 +8,15 @@ export async function getApiKeys(): Promise<ApiKey[]> {
   return data.api_keys
 }
 
-export async function postApiKey(name: string): Promise<ApiKey> {
+export async function postApiKey(
+  name: string,
+  expireAt: string | null = null,
+): Promise<{ api_key: ApiKey; secret: string }> {
   const { data } = await api.post(ENDPOINT, {
     name,
+    expire_at: expireAt || undefined,
   })
-  return data.api_key
+  return data
 }
 
 export async function deleteApiKey(id: bigint): Promise<void> {

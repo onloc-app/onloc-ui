@@ -89,7 +89,7 @@ export interface ApiKey {
   id: bigint
   user_id: bigint
   name: string
-  key: string
+  expire_at?: string | null
   created_at: string
   updated_at: string
 }

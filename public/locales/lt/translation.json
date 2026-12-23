@@ -158,9 +158,6 @@
     },
     "api_keys": {
       "title": "API raktai",
-      "copy_clipboard": "Kopijuoti į iškarpinę",
-      "copy_error": "Nepavyko nukopijuoti API rakto",
-      "copy_success": "Raktas sėkmingai nukopijuotas",
       "create": {
         "title": "Sukurti API raktą"
       }

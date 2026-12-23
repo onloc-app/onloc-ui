@@ -220,9 +220,6 @@
     },
     "api_keys": {
       "title": "API 密钥",
-      "copy_clipboard": "复制到剪贴板",
-      "copy_error": "复制 API 密钥失败",
-      "copy_success": "密钥已成功复制",
       "create": {
         "title": "创建 API 密钥"
       },

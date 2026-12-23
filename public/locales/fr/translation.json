@@ -219,9 +219,6 @@
     },
     "api_keys": {
       "title": "Clés API",
-      "copy_clipboard": "Copier dans le presse-papiers",
-      "copy_error": "Impossible de copier la clé API",
-      "copy_success": "Clé copié avec succès",
       "create": {
         "title": "Créer une clé API"
       },
