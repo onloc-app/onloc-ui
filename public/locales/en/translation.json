@@ -228,7 +228,8 @@
     },
     "api_keys": {
       "title": "API Keys",
-      "expires_in": "Expires in {{time}}",
+      "expires": "Expires {{time}}",
+      "expired": "Expired {{time}}",
       "never_expires": "Never expires",
       "create": {
         "title": "Create an API Key",

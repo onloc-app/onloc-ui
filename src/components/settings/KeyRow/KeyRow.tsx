@@ -15,6 +15,9 @@ dayjs.extend(relativeTime)
 export default function KeyRow({ apiKey }: KeyRowProps) {
   const { t } = useTranslation()
 
+  const expireDate = apiKey.expire_at ? dayjs(apiKey.expire_at) : null
+  const isExpired = expireDate ? expireDate.isBefore(dayjs()) : false
+
   return (
     <Paper withBorder>
       <div className={classes["container"]}>
@@ -24,10 +27,15 @@ export default function KeyRow({ apiKey }: KeyRowProps) {
               {apiKey.name}
             </Title>
             <Text className={classes["header__information__date"]}>
-              {apiKey.expire_at
-                ? t("settings.api_keys.expires_in", {
-                    time: dayjs(apiKey.expire_at).fromNow(true),
-                  })
+              {expireDate
+                ? t(
+                    isExpired
+                      ? "settings.api_keys.expired"
+                      : "settings.api_keys.expires",
+                    {
+                      time: expireDate.fromNow(),
+                    },
+                  )
                 : t("settings.api_keys.never_expires")}
             </Text>
           </div>
