@@ -1,11 +1,11 @@
 import MapControlBar from "../MapControlBar"
+import TimeRangePicker from "../TimeRangePicker"
 import {
   FirstLocationButton,
   LastLocationButton,
   NextLocationButton,
   PreviousLocationButton,
-  TimeRangePicker,
-} from "../controls"
+} from "../buttons"
 import type { Device, Location } from "@/types/types"
 import classes from "./BottomActions.module.css"
 

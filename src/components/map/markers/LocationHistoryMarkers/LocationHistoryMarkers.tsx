@@ -9,7 +9,7 @@ import Supercluster, {
 } from "supercluster"
 import AccuracyMarker from "../AccuracyMarker"
 import ClusterMarker from "../ClusterMarker"
-import DirectionLines from "../DirectionLines"
+import DirectionLines from "../../DirectionLines"
 import PastLocationMarker from "../PastLocationMarker"
 import { useSettings } from "@/hooks/useSettings"
 

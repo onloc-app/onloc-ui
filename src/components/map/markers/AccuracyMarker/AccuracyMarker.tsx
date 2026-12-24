@@ -2,8 +2,8 @@ import type { Avatar, Location } from "@/types/types"
 import { circle, destination } from "@turf/turf"
 import { memo } from "react"
 import { Layer, Marker, Source } from "react-map-gl/maplibre"
-import LatestLocationShape from "../LatestLocationShape/LatestLocationShape"
-import SharedDeviceShape from "../SharedDeviceShape"
+import LatestLocationShape from "../../LatestLocationShape/LatestLocationShape"
+import SharedDeviceShape from "../../SharedDeviceShape"
 import useAnimatedCoordinates from "@/hooks/useAnimatedCoordinates"
 
 interface AccuracyMarkerProps {

@@ -6,7 +6,7 @@ import {
   ToggleAutoFocusButton,
   ToggleAvatarsButton,
   TuningButton,
-} from "../controls"
+} from "../buttons"
 import classes from "./EndActions.module.css"
 
 interface EndActionsProps {

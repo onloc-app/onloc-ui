@@ -6,7 +6,7 @@ import {
   ResetHeadingPitchButton,
   ZoomInButton,
   ZoomOutButton,
-} from "../controls"
+} from "../buttons"
 import type { Location } from "@/types/types"
 import classes from "./StartActions.module.css"
 

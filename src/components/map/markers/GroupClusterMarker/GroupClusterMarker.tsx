@@ -2,8 +2,8 @@ import { stringToHexColor } from "@/helpers/utils"
 import type { Device, User } from "@/types/types"
 import { Card } from "@mantine/core"
 import { Marker } from "react-map-gl/maplibre"
-import LatestLocationShape from "../LatestLocationShape"
-import SharedDeviceShape from "../SharedDeviceShape"
+import LatestLocationShape from "../../LatestLocationShape"
+import SharedDeviceShape from "../../SharedDeviceShape"
 import classes from "./GroupClusterMarker.module.css"
 
 interface GroupClusterMarkerProps {
