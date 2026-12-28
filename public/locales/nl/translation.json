@@ -6,7 +6,10 @@
       "save": "Opslaan",
       "reset": "Reset",
       "create": "Creëer",
-      "send": "Verstuur"
+      "send": "Verstuur",
+      "confirm": "Bevestig",
+      "delete": "Verwijder",
+      "close": "Sluit"
     },
     "fields": {
       "name": "Naam",
@@ -200,7 +203,12 @@
       "new_password_confirmation": "Bevestig nieuw wachtwoord",
       "change": "Verander"
     },
-    "updated": "Gebruiker gepatcht"
+    "updated": "Gebruiker gepatcht",
+    "delete_account": {
+      "title": "Verwijder account",
+      "description": "Deze actie is onomkeerbaar. Je account en alle bijbehorende gegevens worden definitief verwijderd. Weet je zeker dat je wilt doorgaan?",
+      "error": "Kon account niet verwijderen"
+    }
   },
   "settings": {
     "map": {
@@ -208,7 +216,8 @@
       "projection": "Standaard projectiemethode",
       "mercator": "Mercator",
       "globe": "Wereldbol",
-      "animations": "Kaartanimaties"
+      "animations": "Kaartanimaties",
+      "cluster_locations": "Clusterlocaties"
     },
     "sessions": {
       "title": "Sessies",
@@ -220,11 +229,22 @@
     "api_keys": {
       "title": "API-sleutels",
       "create": {
-        "title": "Creëer een API-sleutel"
+        "title": "Creëer een API-sleutel",
+        "expires_on": "Verloopt op",
+        "copy_clipboard": "Kopiëren naar klembord",
+        "copy_error": "Kopiëren van API-sleutel mislukt",
+        "copy_success": "Sleutel succesvol gekopieerd",
+        "success": {
+          "title": "API-sleutel voor {{name}} is succesvol aangemaakt",
+          "description": "Zorg dat je het token nu kopieert. Je zult het daarna niet meer kunnen bekijken."
+        }
       },
       "delete": {
         "title": "De API-sleutel voor {{name}} verwijderen?"
-      }
+      },
+      "expires": "Verloopt {{time}}",
+      "expired": "Verlopen {{time}}",
+      "never_expires": "Verloopt nooit"
     }
   },
   "admin": {
