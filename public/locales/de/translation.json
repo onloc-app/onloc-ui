@@ -7,7 +7,9 @@
       "reset": "Zurücksetzen",
       "create": "Erstellen",
       "send": "Senden",
-      "delete": "Löschen"
+      "delete": "Löschen",
+      "confirm": "Bestätig",
+      "close": "Schließen"
     },
     "fields": {
       "name": "Name",
@@ -201,7 +203,12 @@
       "new_password_confirmation": "Neues Passwort bestätigen",
       "change": "Ändern"
     },
-    "updated": "Nutzerdaten wurden aktualisiert"
+    "updated": "Nutzerdaten wurden aktualisiert",
+    "delete_account": {
+      "title": "Konto löschen",
+      "description": "Dieser Vorgang ist nicht rückgängig zu machen. Ihr Konto sowie alle damit verbundenen Daten werden dauerhaft gelöscht. Sind Sie sicher, dass Sie fortfahren möchten?",
+      "error": "Konto konnte nicht gelöscht werden"
+    }
   },
   "settings": {
     "map": {
@@ -209,7 +216,8 @@
       "projection": "Standard Anzeigeoption",
       "mercator": "Mercator",
       "globe": "Globus",
-      "animations": "Kartenanimationen"
+      "animations": "Kartenanimationen",
+      "cluster_locations": "Cluster Standorte"
     },
     "sessions": {
       "title": "Sitzungen",
@@ -221,11 +229,22 @@
     "api_keys": {
       "title": "API-Schlüssel",
       "create": {
-        "title": "API-Schlüssel erstellen"
+        "title": "API-Schlüssel erstellen",
+        "expires_on": "Läuft ab am",
+        "copy_clipboard": "In die Zwischenablage kopieren",
+        "copy_error": "Kopieren des API-Schlüssels fehlgeschlagen",
+        "copy_success": "Schlüssel erfolgreich kopiert",
+        "success": {
+          "title": "Der API-Schlüssel für {{name}} wurde erfolgreich erstellt",
+          "description": "Stelle sicher, dass du das Token jetzt kopierst. Du wirst es später nicht mehr sehen können."
+        }
       },
       "delete": {
         "title": "API-Schlüssel für {{name}} löschen?"
-      }
+      },
+      "expires": "Läuft um {{time}} ab",
+      "expired": "Abgelaufen {{time}}",
+      "never_expires": "Läuft nie ab"
     }
   },
   "admin": {
