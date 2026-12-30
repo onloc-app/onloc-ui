@@ -1,12 +1,15 @@
 {
   "common": {
     "actions": {
+      "confirm": "Confirmar",
       "cancel": "Cancelar",
+      "delete": "Eliminar",
       "add": "Añadir",
       "save": "Guardar",
-      "reset": "Reset",
+      "reset": "Restablecer",
       "create": "Crear",
-      "send": "Enviar"
+      "send": "Enviar",
+      "close": "Cerrar"
     },
     "fields": {
       "name": "Nombre",
@@ -14,18 +17,22 @@
       "password": "Contraseña"
     },
     "validation": {
-      "name_required": "El nombre es necesario",
-      "username_required": "Se requiere el nombre de usuario",
-      "password_required": "Se requiere contraseña",
-      "password_confirmation_required": "Se requiere confirmación de contraseña",
+      "name_required": "El nombre es obligatorio",
+      "username_required": "El nombre de usuario es obligatorio",
+      "password_required": "La contraseña es obligatoria",
+      "password_confirmation_required": "La confirmación de contraseña es obligatoria",
       "passwords_dont_match": "Las contraseñas no coinciden"
     },
     "errors": {
-      "generic": "Se produjo un error"
+      "generic": "Se produjo un error",
+      "webgl_unsupported": "WebGL está deshabilitado o no es compatible con este navegador."
+    },
+    "warnings": {
+      "server_outdated": "Esta versión del servidor está desactualizada. Hay una nueva versión de Onloc disponible."
     }
   },
   "nav": {
-    "dashboard": "Salpicadero",
+    "dashboard": "Panel de control",
     "map": "Mapa",
     "devices": "Dispositivos",
     "connections": "Conexiones",
@@ -34,59 +41,59 @@
     "logout": "Cerrar sesión"
   },
   "auth": {
-    "username_taken": "Nombre de usuario ya tomado",
-    "invalid_credentials": "Credenciales inválidos",
+    "username_taken": "El nombre de usuario ya está en uso",
+    "invalid_credentials": "Credenciales inválidas",
     "login": {
       "title": "Iniciar sesión",
-      "description": "Inicie sesión para iniciar el seguimiento de sus dispositivos"
+      "description": "Inicie sesión para comenzar a rastrear sus dispositivos"
     },
     "register": {
-      "title": "Registro",
+      "title": "Registrarse",
       "password_confirmation": "Confirmación de contraseña",
       "description": "Registrar una cuenta",
-      "setup_description": "Configurar este servidor registrando una cuenta de administrador"
+      "setup_description": "Configure este servidor registrando una cuenta de administrador"
     }
   },
   "dashboard": {
     "devices": "Dispositivos",
-    "no_device_found": "No hay dispositivo encontrado",
+    "no_device_found": "No se encontró ningún dispositivo",
     "manage_devices": "Gestionar dispositivos",
     "device_row": {
-      "latest_location": "Ubicación más reciente",
-      "locate_device": "Localizar el dispositivo",
-      "go_to_details": "Ir a detalles"
+      "latest_location": "Última ubicación",
+      "locate_device": "Localizar dispositivo",
+      "go_to_details": "Ir a los detalles"
     }
   },
   "map": {
     "controls": {
-      "go_to_current_location": "Vaya a la ubicación actual",
-      "geolocation_error": "No podía conseguir la ubicación actual",
+      "go_to_current_location": "Ir a la ubicación actual",
+      "geolocation_error": "No se pudo obtener la ubicación actual",
       "change_map_projection": "Cambiar la proyección del mapa",
-      "zoom_in": "Zoom en",
-      "zoom_out": "Reducir zoom",
+      "zoom_in": "Acercar",
+      "zoom_out": "Alejar",
       "fit_bounds": "Ajustar al área",
-      "reset_heading_pitch": "Reiniciar el rumbo y el campo",
-      "tune_location_settings": "Ajustes de ubicación de tune",
+      "reset_heading_pitch": "Restablecer orientación e inclinación",
+      "tune_location_settings": "Ajustar la configuración de ubicación",
       "date": "Fecha",
-      "latest_location": "Ubicación más reciente",
+      "latest_location": "Última ubicación",
       "export_to_gpx": "Exportar a GPX",
       "go_to": {
-        "first_location": "Vaya a la primera ubicación",
-        "last_location": "Vaya a la última ubicación",
-        "next_location": "Vaya a la siguiente ubicación",
-        "previous_location": "Vaya a la ubicación anterior"
+        "first_location": "Ir a la primera ubicación",
+        "last_location": "Ir a la última ubicación",
+        "next_location": "Ir a la siguiente ubicación",
+        "previous_location": "Ir a la ubicación anterior"
       },
       "show_avatars": "Mostrar avatares",
       "hide_avatars": "Ocultar avatares",
-      "enable_auto_focus": "Siga la última ubicación",
-      "disable_auto_focus": "La parón que sigue la ubicación más tardía"
+      "enable_auto_focus": "Seguir la última ubicación",
+      "disable_auto_focus": "Dejar de seguir la última ubicación"
     },
     "location_details": {
       "details": "Detalles",
-      "latest_location": "(la última ubicación)",
+      "latest_location": "(última ubicación)",
       "tooltip_labels": {
         "timestamp": "Marca de tiempo",
-        "coordinates": "Coordinaciones",
+        "coordinates": "Coordenadas",
         "accuracy": "Precisión",
         "altitude": "Altitud",
         "speed": "Velocidad",
@@ -96,14 +103,14 @@
   },
   "devices": {
     "title": "Dispositivos",
-    "shared": "Compartida",
+    "shared": "Compartidos",
     "accordion": {
-      "latest_location": "Ubicación más reciente",
+      "latest_location": "Última ubicación",
       "see_on_map": "Ver en el mapa"
     },
-    "icon_label": "Icon",
+    "icon_label": "Icono",
     "add": {
-      "title": "Agregar un dispositivo",
+      "title": "Añadir un dispositivo",
       "type": "Tipo",
       "added": "Dispositivo añadido"
     },
@@ -111,31 +118,35 @@
       "title": "Editar {{name}}"
     },
     "delete": {
-      "description": "El dispositivo y todos sus datos asociados serán eliminados permanentemente.",
+      "title": "Eliminar {{name}}",
+      "description": "El dispositivo y todos sus datos asociados se eliminarán permanentemente.",
       "deleted": "Dispositivo eliminado"
     },
     "ring": {
-      "sent": "La red envió",
-      "queued": "Llamada en espera",
-      "label": "Anillo"
+      "sent": "Sonido enviado",
+      "queued": "Sonido en cola",
+      "label": "Hacer sonar",
+      "tooltip": "Hacer sonar {{name}}"
     },
     "lock": {
-      "sent": "La cerradura envió",
-      "queued": "Bloqueo en espera",
-      "label": "Cerradura",
+      "sent": "Bloqueo enviado",
+      "queued": "Bloqueo en cola",
+      "label": "Bloquear",
+      "tooltip": "Bloquear {{name}}",
       "message_label": "Mensaje"
     },
     "flash": {
-      "sent": "Señal enviada",
-      "queued": "Señal en cola",
-      "label": "Hacer parpadear"
+      "sent": "Destello enviado",
+      "queued": "Destello en cola",
+      "label": "Destello",
+      "tooltip": "Hacer parpadear {{name}}"
     },
     "select": {
       "devices": "Dispositivos",
-      "personal": "Personal"
+      "personal": "Personales"
     },
     "sort": {
-      "inverse_list": "Lista inversa"
+      "inverse_list": "Invertir la lista"
     },
     "fields": {
       "color": "Color"
@@ -143,41 +154,41 @@
     "permissions": {
       "can_ring": "Puede hacer sonar",
       "can_lock": "Puede bloquear",
-      "can_flash": "Puede parpadear"
+      "can_flash": "Puede hacer parpadear"
     }
   },
   "connections": {
     "title": "Conexiones",
     "tabs": {
       "connections": "Conexiones",
-      "pending": "Pendiente",
-      "sent": "Enviado"
+      "pending": "Pendientes",
+      "sent": "Enviadas"
     },
     "card": {
       "shared_devices": "Dispositivos compartidos"
     },
     "add": {
-      "title": "Agregar una conexión",
+      "title": "Añadir una conexión",
       "select_label": "Usuario",
       "added": "Solicitud de conexión enviada",
-      "exists": "Ya existe conexión"
+      "exists": "La conexión ya existe"
     },
     "accept": {
       "accepted": "Solicitud de conexión aceptada",
-      "error": "No se puede aceptar la solicitud de conexión"
+      "error": "No se pudo aceptar la solicitud de conexión"
     },
     "reject": {
       "rejected": "Solicitud de conexión rechazada",
       "canceled": "Solicitud de conexión cancelada",
-      "removed": "Conexión retirada",
+      "removed": "Conexión eliminada",
       "errors": {
-        "rejected": "No se puede rechazar la solicitud de conexión",
-        "canceled": "No se puede cancelar la solicitud de conexión",
-        "removed": "No se puede eliminar la conexión"
+        "rejected": "No se pudo rechazar la solicitud de conexión",
+        "canceled": "No se pudo cancelar la solicitud de conexión",
+        "removed": "No se pudo eliminar la conexión"
       }
     },
     "share_device": {
-      "title": "Agregar un dispositivo compartido"
+      "title": "Añadir un dispositivo compartido"
     }
   },
   "profile": {
@@ -189,33 +200,50 @@
     "change_password": {
       "title": "Cambiar contraseña",
       "new_password": "Nueva contraseña",
-      "new_password_confirmation": "Nueva confirmación de contraseña",
-      "change": "Cambio"
+      "new_password_confirmation": "Confirmación de la nueva contraseña",
+      "change": "Cambiar"
     },
-    "updated": "Usuario parcheado"
+    "delete_account": {
+      "title": "Eliminar cuenta",
+      "description": "Esta acción es irreversible. Su cuenta y todos los datos asociados se eliminarán permanentemente. ¿Seguro que desea continuar?",
+      "error": "No se pudo eliminar la cuenta"
+    },
+    "updated": "Perfil actualizado"
   },
   "settings": {
     "map": {
       "title": "Mapa",
-      "projection": "Método de proyección predeterminada",
+      "projection": "Método de proyección predeterminado",
       "mercator": "Mercator",
       "globe": "Globo",
-      "animations": "Animaciones de mapa"
+      "cluster_locations": "Agrupar ubicaciones",
+      "animations": "Animaciones del mapa"
     },
     "sessions": {
-      "title": "Período de sesiones",
+      "title": "Sesiones",
       "empty": "No hay sesiones activas",
       "current": "Sesión actual",
-      "last_used": "Último usado",
-      "delete": "13o período de sesiones"
+      "last_used": "Último uso",
+      "delete": "Eliminar sesión"
     },
     "api_keys": {
       "title": "Claves de API",
+      "expires": "Expira {{time}}",
+      "expired": "Expirada {{time}}",
+      "never_expires": "No expira nunca",
       "create": {
-        "title": "Crear una clave de API"
+        "title": "Crear una clave de API",
+        "expires_on": "Expira el",
+        "copy_clipboard": "Copiar al portapapeles",
+        "copy_error": "No se pudo copiar la clave de API",
+        "copy_success": "Clave copiada correctamente",
+        "success": {
+          "title": "La clave de API {{name}} se creó correctamente",
+          "description": "Asegúrese de copiar el token ahora. No podrá volver a verlo."
+        }
       },
       "delete": {
-        "title": "Eliminar la clave de API para {{name}}?"
+        "title": "¿Eliminar la clave de API de {{name}}?"
       }
     }
   },
@@ -223,24 +251,24 @@
     "settings": {
       "title": "Configuración del servidor",
       "registration": {
-        "description": "Permitir nuevo registro de usuarios"
+        "description": "Permitir el registro de nuevos usuarios"
       },
       "default_tier": {
-        "description": "Tier por defecto asignado a nuevos usuarios",
+        "description": "Nivel predeterminado asignado a los nuevos usuarios",
         "placeholder": "Nivel"
       }
     },
     "tiers": {
-      "title": "Tiros",
-      "max_devices": "Dispositivos máximos",
-      "unlimited": "Ilimitados",
+      "title": "Niveles",
+      "max_devices": "Número máximo de dispositivos",
+      "unlimited": "Ilimitado",
       "create": {
         "tooltip": "Crear un nivel",
-        "title": "Crear un Tier"
+        "title": "Crear un nivel"
       },
       "delete": {
-        "title": "Eliminar {{name}} Tier?",
-        "description": "Tier {{name}} será eliminado permanentemente. ¿Seguro que quieres continuar?"
+        "title": "¿Eliminar el nivel {{name}}?",
+        "description": "El nivel {{name}} se eliminará permanentemente. ¿Seguro que desea continuar?"
       }
     },
     "users": {
@@ -248,29 +276,33 @@
       "empty": "No se encontraron usuarios",
       "columns": {
         "id": "ID",
-        "created_at": "Creado en",
-        "updated_at": "Actualizado en",
+        "created_at": "Creado el",
+        "updated_at": "Actualizado el",
         "devices": "Dispositivos",
-        "locations": "Lugares",
-        "actions": "Acciones",
-        "tier": "Nivel"
+        "locations": "Ubicaciones",
+        "tier": "Nivel",
+        "actions": "Acciones"
       },
       "delete": {
-        "title": "Suprimir {{name}}",
-        "description": "Esta acción es irreversible. {{name}} y todos los datos asociados serán eliminados permanentemente. ¿Seguro que quieres continuar?",
-        "error": "No se puede eliminar el usuario"
+        "title": "Eliminar {{name}}",
+        "description": "Esta acción es irreversible. El usuario {{name}} y todos los datos asociados se eliminarán permanentemente. ¿Seguro que desea continuar?",
+        "error": "No se pudo eliminar el usuario"
       },
       "delete_locations": {
-        "tooltip": "Elimina ubicaciones",
-        "title": "Elimina Ubicaciones",
-        "description": "Esta acción es irreversible. Cada ubicación asociada con el usuario {{name}} será eliminada permanentemente. ¿Seguro que quieres continuar?"
+        "tooltip": "Eliminar ubicaciones",
+        "title": "Eliminar ubicaciones",
+        "description": "Esta acción es irreversible. Todas las ubicaciones asociadas con el usuario {{name}} se eliminarán permanentemente. ¿Seguro que desea continuar?"
       }
     }
+  },
+  "not_found": {
+    "title": "404 - Página no encontrada",
+    "go_back": "Volver"
   },
   "enums": {
     "sort": {
       "name": "Nombre",
-      "latest_location": "Ubicación más reciente"
+      "latest_location": "Última ubicación"
     },
     "device_type": {
       "tracker": "Rastreador",

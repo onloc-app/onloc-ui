@@ -1,12 +1,15 @@
 {
   "common": {
     "actions": {
+      "confirm": "Confirmer",
       "cancel": "Annuler",
+      "delete": "Supprimer",
       "add": "Ajouter",
       "save": "Enregistrer",
       "reset": "Réinitialiser",
       "create": "Créer",
-      "send": "Envoyer"
+      "send": "Envoyer",
+      "close": "Fermer"
     },
     "fields": {
       "name": "Nom",
@@ -200,6 +203,11 @@
       "new_password_confirmation": "Confirmation du nouveau mot de passe",
       "change": "Modifier"
     },
+    "delete_account": {
+      "title": "Supprimer le compte",
+      "description": "Cette action est irréversible. Votre compte et toutes les données associées seront définitivement supprimés. Voulez-vous vraiment continuer ?",
+      "error": "Le compte n'a pas pu être supprimé"
+    },
     "updated": "Utilisateur modifié"
   },
   "settings": {
@@ -208,6 +216,7 @@
       "projection": "Méthode de projection par défaut",
       "mercator": "Mercator",
       "globe": "Globe",
+      "cluster_locations": "Regrouper les localisations",
       "animations": "Animations de la carte"
     },
     "sessions": {
@@ -219,8 +228,19 @@
     },
     "api_keys": {
       "title": "Clés API",
+      "expires": "Expire {{time}}",
+      "expired": "Expirée {{time}}",
+      "never_expires": "N'expire jamais",
       "create": {
-        "title": "Créer une clé API"
+        "title": "Créer une clé API",
+        "expires_on": "Expire le",
+        "copy_clipboard": "Copier dans le presse-papiers",
+        "copy_error": "La clé API n'a pas pu être copiée",
+        "copy_success": "Clé copiée avec succès",
+        "success": {
+          "title": "La clé API {{name}} a été créée avec succès",
+          "description": "Assurez-vous de copier le jeton maintenant. Vous ne pourrez plus le revoir."
+        }
       },
       "delete": {
         "title": "Supprimer la clé API pour {{name}} ?"
